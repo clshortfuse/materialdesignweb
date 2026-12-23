@@ -15,19 +15,21 @@
       <section id="demo-section">
         <mdw-headline text-padding=0.5em>Options</mdw-headline>
         <mdw-box grid>
-          <mdw-label>Width: <span id="width">400</span></mdw-label>
+          <mdw-label>Width: <span id="width">400</span>px (<span id="breakpoint">Compact</span>)</mdw-label>
           <mdw-slider aria-label=Width name=width value=400 min=360 max=2400 onchange="updateWidth(this)"></mdw-slider>
           <mdw-listbox id=options multiple onchange="updateURL()" col-span="4" col-span-12="6">
             <mdw-list-option checkbox value=appBar>Top App Bar</mdw-list-option>
             <mdw-list-option checkbox value=navBar>Nav Bar</mdw-list-option>
             <mdw-list-option checkbox value=rail>Nav Rail</mdw-list-option>
             <mdw-list-option checkbox value=drawer>Nav Drawer</mdw-list-option>
+            <mdw-list-option checkbox value=resizable>Resizable Drag Handle</mdw-list-option>
+            <mdw-list-option checkbox value=implicit>Implicit Secondary Pane</mdw-list-option>
           </mdw-listbox>
           <mdw-listbox id=panes onchange="updateURL()" required col-span="4" col-span-12="6">
-            <mdw-list-option radio value=one selected>Single Pane</mdw-list-option>
-            <mdw-list-option radio value=fixed>Fixed/Flexible</mdw-list-option>
-            <mdw-list-option radio value=flexible>Flexible/Fixed</mdw-list-option>
-            <mdw-list-option radio value=split>Flexible/Flexible</mdw-list-option>
+            <mdw-list-option radio value=single selected>Single Pane</mdw-list-option>
+            <mdw-list-option radio value=list-detail>List-Detail (Fixed / Flexible)</mdw-list-option>
+            <mdw-list-option radio value=supporting-pane>Supporting Pane (Flexible / Fixed)</mdw-list-option>
+            <mdw-list-option radio value=split>Split Pane (50 / 50 Flexible)</mdw-list-option>
           </mdw-listbox>
         </mdw-box>
         <section>
@@ -53,9 +55,17 @@
         }
         iframe.height = 640 / scale;
       }
+      function breakpointName(width) {
+        if (width >= 1600) return 'Extra-large';
+        if (width >= 1200) return 'Large';
+        if (width >= 840) return 'Expanded';
+        if (width >= 600) return 'Medium';
+        return 'Compact';
+      }
       function updateWidth(controlElement) {
         iframeWidth = parseInt(controlElement.value, 10);
         document.getElementById('width').textContent = iframeWidth;
+        document.getElementById('breakpoint').textContent = breakpointName(iframeWidth);
         refreshSize();
       }
       function updateURL() {

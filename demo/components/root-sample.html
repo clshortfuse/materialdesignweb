@@ -61,7 +61,7 @@
           Root Sample
           <mdw-icon-button icon=more_vert slot=trailing>More</mdw-icon-button>
         </mdw-top-app-bar>
-        <mdw-grid padding=pane>
+        <mdw-grid padding=16 gap=16>
           <mdw-button ink=secondary onclick="{document.getElementById('page').paneTwoActive = true}">Mark Pane Two
             Active</mdw-button>
           <mdw-card x=center color=tertiary-container col-span=1>1 Col</mdw-card>
@@ -103,7 +103,7 @@
 
       </mdw-pane>
       <mdw-pane id="two" slot="two">
-        <mdw-grid padding=pane>
+        <mdw-grid padding=16 gap=16>
           <mdw-button ink=tertiary onclick="{document.getElementById('page').paneTwoActive = false}" ink=secondary>Mark
             Pane One Active</mdw-button>
           <mdw-card x=center color=secondary-container col-span=1>1 Col</mdw-card>
@@ -161,19 +161,26 @@
     }
     if (!searchParams.has('appBar')) document.getElementById('app-bar').remove();
     if (!searchParams.has('navBar')) document.getElementById('nav-bar').remove();
+    const page = document.getElementById('page');
+    const paneTwo = document.getElementById('two');
+    if (searchParams.has('resizable')) page.resizable = true;
+    if (searchParams.has('implicit')) paneTwo.implicit = true;
     switch (searchParams.get('panes')) {
+      case 'list-detail':
       case 'fixed':
-        document.getElementById('page').paneOne = 'fixed';
-        document.getElementById('page').paneTwo = 'flexible';
+        page.layout = 'list-detail';
         break;
+      case 'supporting-pane':
       case 'flexible':
-        document.getElementById('page').paneTwo = 'fixed';
+        page.layout = 'supporting-pane';
         break;
       case 'split':
-        document.getElementById('page').paneTwo = 'flexible';
+        page.layout = 'split';
         break;
+      case 'single':
       case 'one':
       default:
+        page.layout = 'single';
     }
   </script>
 </body>
