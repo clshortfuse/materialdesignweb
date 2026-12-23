@@ -245,6 +245,18 @@ export default CustomElement
       --mdw-badge__scale: 1;
     }
 
+    :host([active]) #badge:not(:empty) {
+      transform: translateY(-100%) translateY(var(--mdw-nav-item__offset-y)) translateY(2px) scale(var(--mdw-badge__scale));
+    }
+
+    #badge:empty {
+      left: auto;
+      inset-inline-start: calc(50% + 6px);
+      margin: 0;
+
+      transform: translateY(-100%) translateY(var(--mdw-nav-item__offset-y)) translateY(-6px) scale(var(--mdw-badge__scale));
+    }
+
     #ripple {
       opacity: 1;
 
