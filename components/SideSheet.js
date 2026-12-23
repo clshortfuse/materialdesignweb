@@ -85,10 +85,10 @@ export default CustomElement
       type: 'float',
       empty: -1,
     },
-    /** Inline-size breakpoint (px) at which the sheet becomes `fixed`. */
+    /** Inline-size breakpoint (px) at which the sheet becomes `fixed`; -1 disables auto-fixed. */
     fixedBreakpoint: {
       type: 'float',
-      empty: 0,
+      empty: -1,
     },
     /** Internal flag computed from directionality and `inlineEnd`. */
     _isSideSheetRtl: 'boolean',
@@ -102,6 +102,8 @@ export default CustomElement
     _scrim: null,
     /** @type {EventListener} */
     _onWindowResize: null,
+    /** @type {number|null} */
+    _resizeRaf: null,
   })
   .observe({
     /** Computed host style when `fixed` and `fixedColor` are set. */
@@ -145,6 +147,7 @@ export default CustomElement
     checkForScrim(animate = false) {
       let { open, fixed, _scrim } = this;
       if (open && !fixed) {
+        if (!this.isConnected) return;
         if (!_scrim) {
           _scrim = new Scrim();
           _scrim.addEventListener('click', () => {
@@ -174,7 +177,7 @@ export default CustomElement
         // Should close
         this._animationDuration = 200 * visibility;
         this._animationEasing = 'ease-out';
-        this._translateX = _isSideSheetRtl ? '-100%' : '100%';
+        this._translateX = _isSideSheetRtl ? '100%' : '-100%';
         this.open = false;
         this.dispatchEvent(new Event('close', { cancelable: false }));
       } else {
@@ -188,16 +191,29 @@ export default CustomElement
     onWindowResize() {
       const { autoOpen, fixedBreakpoint, autoClose } = this;
       const containerWidth = window.innerWidth;
-      const fixed = (containerWidth >= fixedBreakpoint);
-      this.open = fixed
-        && autoOpen >= 0
-        && (containerWidth >= autoOpen && (autoClose === -1 || containerWidth < autoClose));
-      this.fixed = fixed;
+      if (fixedBreakpoint >= 0) {
+        this.fixed = (containerWidth >= fixedBreakpoint);
+      }
+      if (autoOpen >= 0) {
+        this.open = this.fixed
+          && containerWidth >= autoOpen
+          && (autoClose === -1 || containerWidth < autoClose);
+      } else if (autoClose >= 0 && containerWidth >= autoClose) {
+        this.open = false;
+      }
     },
   })
   .overrides({
     onResizeObserved(entry) {
-      this._lastComputedInlineSize = entry.borderBoxSize[0]?.inlineSize;
+      const inlineSize = entry.borderBoxSize[0]?.inlineSize;
+      if (inlineSize == null || inlineSize === this._lastComputedInlineSize) return;
+      if (this._resizeRaf != null) {
+        cancelAnimationFrame(this._resizeRaf);
+      }
+      this._resizeRaf = requestAnimationFrame(() => {
+        this._resizeRaf = null;
+        this._lastComputedInlineSize = inlineSize;
+      });
     },
   })
   .events({
@@ -249,9 +265,9 @@ export default CustomElement
   })
   .on({
     openChanged(previous, open) {
-      // No longer using initial animation timing of 0
-      this._animationDuration = open ? 250 : 200;
-      this._translateX = open ? '0' : (this.inlineEnd ? '100%' : '-100%');
+      // No longer using initial animation timing of 0 once connected
+      this._animationDuration = this.isConnected ? (open ? 250 : 200) : 0;
+      this._translateX = open ? '0' : (this._isSideSheetRtl ? '100%' : '-100%');
       this._animationEasing = open ? 'ease-in' : 'ease-out';
       this.checkForScrim(true);
       this.dispatchEvent(new Event('toggle'));
@@ -260,19 +276,42 @@ export default CustomElement
       this._animationDuration = 0;
       this.checkForScrim(false);
     },
+    fixedBreakpointChanged() {
+      if (this.isConnected) {
+        this.onWindowResize();
+      }
+    },
+    autoOpenChanged() {
+      if (this.isConnected) {
+        this.onWindowResize();
+      }
+    },
+    autoCloseChanged() {
+      if (this.isConnected) {
+        this.onWindowResize();
+      }
+    },
     constructed() {
       this._onWindowResize = this.onWindowResize.bind(this);
     },
     connected() {
+      this._isSideSheetRtl = isRtl(this) ? !this.inlineEnd : this.inlineEnd;
+      this._translateX = this.open ? '0' : (this._isSideSheetRtl ? '100%' : '-100%');
       window.addEventListener('resize', this._onWindowResize);
       this.onWindowResize();
+      this.checkForScrim(false);
     },
     disconnected() {
       window.removeEventListener('resize', this._onWindowResize);
+      if (this._resizeRaf != null) {
+        cancelAnimationFrame(this._resizeRaf);
+        this._resizeRaf = null;
+      }
+      this._scrim?.remove();
     },
     inlineEndChanged(previous, inlineEnd) {
       this._isSideSheetRtl = isRtl(this) ? !inlineEnd : inlineEnd;
-      this._translateX = this.open ? '0' : (this.inlineEnd ? '100%' : '-100%');
+      this._translateX = this.open ? '0' : (this._isSideSheetRtl ? '100%' : '-100%');
     },
   })
   .css`
@@ -321,7 +360,7 @@ export default CustomElement
       transition-delay: 0s;
     }
 
-    :host(:where[inline-end]) {
+    :host(:where([inline-end])) {
       inset-inline: auto 0;
 
       transform: translateX(100%);
@@ -332,6 +371,7 @@ export default CustomElement
       inset-inline: auto;
 
       max-inline-size: none;
+      flex: none;
 
       transform: none;
       z-index: auto;
