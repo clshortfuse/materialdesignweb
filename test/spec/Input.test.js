@@ -159,6 +159,71 @@ describe('mdw-input', () => {
     assert.equal(changeEvents, 2);
   });
 
+  it('preserves select-one option value instead of overwriting with display label on control events or attribute changes', async () => {
+    /** @type {HTMLFormElement} */
+    const form = html`
+      <form>
+        <mdw-input name="client" label="Client" type="select-one" value="alpha">
+          <mdw-listbox>
+            <mdw-list-option value="alpha">Alpha Corp</mdw-list-option>
+            <mdw-list-option value="beta">Beta LLC</mdw-list-option>
+          </mdw-listbox>
+        </mdw-input>
+      </form>
+    `;
+    await wait();
+    /** @type {InstanceType<Input>} */
+    const element = form.querySelector('mdw-input');
+    const control = /** @type {HTMLInputElement} */ (element.refs.control);
+
+    assert.equal(element.value, 'alpha');
+    assert.equal(control.value, 'Alpha Corp');
+    assert.equal(new FormData(form).get('client'), 'alpha');
+
+    // Control input/change events must not overwrite select-one value with display label
+    control.dispatchEvent(new InputEvent('input', { bubbles: true }));
+    control.dispatchEvent(new Event('input', { bubbles: true }));
+    control.dispatchEvent(new Event('change', { bubbles: true }));
+    assert.equal(element.value, 'alpha');
+    assert.equal(control.value, 'Alpha Corp');
+    assert.equal(new FormData(form).get('client'), 'alpha');
+
+    // Attribute changes that invoke onValueChangingContentAttribute must preserve option value
+    element.setAttribute('min', '0');
+    assert.equal(element.value, 'alpha');
+    assert.equal(control.value, 'Alpha Corp');
+
+    // Programmatic update and clear/reset keep control label synced with option value
+    element.value = 'beta';
+    assert.equal(element.value, 'beta');
+    assert.equal(control.value, 'Beta LLC');
+    assert.equal(new FormData(form).get('client'), 'beta');
+
+    element.value = '';
+    assert.equal(element.value, '');
+    assert.equal(control.value, '');
+
+    form.reset();
+    assert.equal(element.value, 'alpha');
+    assert.equal(control.value, 'Alpha Corp');
+    assert.equal(new FormData(form).get('client'), 'alpha');
+  });
+
+  it('populates select-one label regardless of value/type attribute order', async () => {
+    /** @type {InstanceType<Input>} */
+    const element = html`
+      <mdw-input value="beta" type="select-one" label="Client">
+        <mdw-listbox>
+          <mdw-list-option value="alpha">Alpha Corp</mdw-list-option>
+          <mdw-list-option value="beta">Beta LLC</mdw-list-option>
+        </mdw-listbox>
+      </mdw-input>
+    `;
+    await wait();
+    assert.equal(element.value, 'beta');
+    assert.equal(/** @type {HTMLInputElement} */ (element.refs.control).value, 'Beta LLC');
+  });
+
   it('selects first navigated option with Enter', async () => {
     /** @type {HTMLInputElement} */
     const element = html`

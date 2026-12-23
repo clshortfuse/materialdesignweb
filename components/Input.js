@@ -496,6 +496,9 @@ export default CustomElement
       if (option) {
         this._input.value = option.label;
         this._draftInput = option.label;
+      } else if (!this._value) {
+        this._input.value = '';
+        this._draftInput = '';
       }
     },
     /** @param {CloseEvent & {currentTarget: HTMLElement}} event */
@@ -531,7 +534,7 @@ export default CustomElement
           detail: event.detail,
           inputType: event.inputType,
           view: event.view,
-          targetRanges: event.getTargetRanges(),
+          targetRanges: event.getTargetRanges?.(),
           isComposing: event.isComposing,
         }));
         if (!performDefault) {
@@ -829,10 +832,21 @@ export default CustomElement
         }
         return;
       }
+      if (this._isSelect) return;
       this._value = value;
     },
   })
   .on({
+    defaultValueChanged() {
+      if ((this._isSelect || this.multiple) && !this._valueDirty) {
+        this._onSetValue(this.defaultValue);
+      }
+    },
+    _isSelectChanged(previous, current) {
+      if (current) {
+        this.populateInputFromListbox();
+      }
+    },
     _valueChanged(previous, current) {
       if (this.multiple) return; // Handled by _values
       if (this._isSelect) {
