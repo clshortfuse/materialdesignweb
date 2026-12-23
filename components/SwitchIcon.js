@@ -1,3 +1,4 @@
+import './Box.js';
 import './Icon.js';
 import './Shape.js';
 import CustomElement from '../core/CustomElement.js';
