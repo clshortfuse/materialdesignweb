@@ -485,12 +485,6 @@ function verify(manifest) {
   // --- Guard focused List/Menu public contracts added by the interaction work.
   const COMPONENT_CONTRACTS = [
     {
-      module: 'components/List.js',
-      name: 'List',
-      members: { multiAction: 'boolean' },
-      attributes: { 'multi-action': 'boolean' },
-    },
-    {
       module: 'components/ListItem.js',
       name: 'ListItem',
       members: { actionable: 'boolean', onaction: 'EventListener' },
@@ -507,8 +501,8 @@ function verify(manifest) {
       module: 'components/Listbox.js',
       name: 'Listbox',
       members: {
-        options: 'HTMLCollectionOf<InstanceType<typeof ListOption>> & HTMLOptionsCollection',
-        selectedOptions: 'HTMLCollectionOf<InstanceType<typeof ListOption>>',
+        options: 'ListOptionsCollection',
+        selectedOptions: 'HTMLCollectionOf<ListOptionElement>',
         selectedIndex: 'number',
       },
       events: ['input', 'change'],
@@ -552,13 +546,23 @@ function verify(manifest) {
 
   const listDeclaration = declarationFor('components/List.js', 'List');
   const listboxDeclaration = declarationFor('components/Listbox.js', 'Listbox');
-  if (!(listDeclaration?.members || []).some((member) => member.name === 'multiAction')
-      || !(listDeclaration?.attributes || []).some((attribute) => attribute.name === 'multi-action')) {
-    errors.push('List must expose its multiAction property and multi-action attribute');
+  for (const [modulePath, name] of [
+    ['components/ListGrid.js', 'ListGrid'],
+    ['components/ListRow.js', 'ListRow'],
+    ['components/ListCell.js', 'ListCell'],
+    ['components/ListTreeItem.js', 'ListTreeItem'],
+  ]) {
+    if (!declarationFor(modulePath, name)) {
+      errors.push(`${modulePath} declaration ${name} missing`);
+    }
+  }
+  if ((listDeclaration?.members || []).some((member) => member.name === 'multiAction')
+      || (listDeclaration?.attributes || []).some((attribute) => attribute.name === 'multi-action')) {
+    errors.push('List must not expose legacy multiAction property or multi-action attribute');
   }
   if ((listboxDeclaration?.members || []).some((member) => member.name === 'multiAction')
       || (listboxDeclaration?.attributes || []).some((attribute) => attribute.name === 'multi-action')) {
-    errors.push('Listbox must honor .undefine(\'multiAction\') in its effective API');
+    errors.push('Listbox must not expose legacy multiAction property or multi-action attribute');
   }
 
   const listItemDeclaration = declarationFor('components/ListItem.js', 'ListItem');

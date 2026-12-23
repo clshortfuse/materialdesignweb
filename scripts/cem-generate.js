@@ -1538,16 +1538,45 @@ function walkTypeForSymbols(t, discovered = new Map()) {
 }
 
 /**
+ * Resolve an exported identifier or function expression to its underlying
+ * factory function node when present.
+ * @param {ts.Node|null|undefined} expr
+ * @param {ts.TypeChecker} checker
+ * @return {ts.Node|null|undefined}
+ */
+function resolveFactoryFunction(expr, checker) {
+  if (!expr || !ts.isIdentifier(expr)) return expr;
+  if (expr.parent && (ts.isFunctionDeclaration(expr.parent) || ts.isFunctionExpression(expr.parent))) {
+    return expr.parent;
+  }
+  const sym = checker.getSymbolAtLocation(expr);
+  const declNode = sym?.valueDeclaration;
+  if (declNode && (
+    ts.isFunctionDeclaration(declNode)
+    || ts.isFunctionExpression(declNode)
+    || ts.isArrowFunction(declNode)
+  )) {
+    return declNode;
+  }
+  if (declNode && ts.isVariableDeclaration(declNode) && declNode.initializer) {
+    return declNode.initializer;
+  }
+  return expr;
+}
+
+/**
  * Collect `.mixin(...)`-style arguments from a chained export expression.
  * Uses the TypeScript checker to detect mixin-like call arguments (functions
  * whose return type looks like a constructor/class).
- * @param {ts.Node} expr
+ * @param {ts.Node|null|undefined} expr
  * @return {CEMReference[]}
  */
 function collectMixins(expr) {
   /** @type {CEMReference[]} */
   const out = [];
   if (!expr) return out;
+  const checker = getTypeChecker();
+  expr = resolveFactoryFunction(expr, checker);
   // If the export is a function that returns a chained expression
   // (eg `export default function(Base) { return Base.mixin(...).observe(...) }`)
   // prefer the returned expression for mixin collection.
@@ -1565,7 +1594,6 @@ function collectMixins(expr) {
       expr = body;
     }
   }
-  const checker = getTypeChecker();
   let cur = expr;
   while (cur && (
     ts.isCallExpression(cur)
@@ -1735,12 +1763,31 @@ async function buildMixinDeclarationFromRef(ref, seen = new Set()) {
     }
   }
 
-  // If no nested mixins were discoverable via the export expression, attempt
-  // to detect applied mixins from the mixin's return type using TypeScript
-  // symbols. This is TS-symbol-driven (no import-text scanning) and helps
-  // catch cases where the mixin application is expressed via type-level
-  // intersections/`Class<>` shapes.
-  if (!decl.mixins?.length && _retTypeForDetection) {
+  // Include nested mixin references in the parent's `mixins` list so the
+  // synthesized mixin declaration records its applied mixins.
+  if (nested.length) {
+    const currentRelForSelfCheck = getRelativeModulePath(ref.module);
+    for (const n of nested) {
+      const nm = normalizeExportName(n.name);
+      const relChild = getRelativeModulePath(n.module);
+      // Skip HTMLElement, CustomElement base, and self-references
+      if (shouldSkipMixinReference(n, relChild, nm, currentRelForSelfCheck, decl.name)) continue;
+      // Normalize module path to project-relative form (matches module `path` entries)
+      decl.mixins.push({ module: relChild, name: nm });
+    }
+  }
+
+  // Only fall back to TypeScript return-type symbol walking when the exported
+  // mixin is not a concrete factory function body; otherwise `@param` type
+  // constraints on `Base` (such as `StateMixin` on `ShapeMixin`) would be
+  // misclassified as applied runtime mixins.
+  const factoryNode = resolveFactoryFunction(exportExprLocal, checker);
+  const hasFactoryBody = Boolean(factoryNode && (
+    ts.isFunctionDeclaration(factoryNode)
+    || ts.isFunctionExpression(factoryNode)
+    || ts.isArrowFunction(factoryNode)
+  ));
+  if (!hasFactoryBody && !decl.mixins?.length && _retTypeForDetection) {
     const discovered = walkTypeForSymbols(_retTypeForDetection);
     const currentRelForSelfCheck = getRelativeModulePath(ref.module);
     for (const childRef of discovered.values()) {
@@ -1754,19 +1801,6 @@ async function buildMixinDeclarationFromRef(ref, seen = new Set()) {
       if (!decl.mixins.some((m) => m.module === relChild && m.name === nm)) {
         decl.mixins.push({ module: relChild, name: nm });
       }
-    }
-  }
-  // Include nested mixin references in the parent's `mixins` list so the
-  // synthesized mixin declaration records its applied mixins.
-  if (nested.length) {
-    const currentRelForSelfCheck = getRelativeModulePath(ref.module);
-    for (const n of nested) {
-      const nm = normalizeExportName(n.name);
-      const relChild = getRelativeModulePath(n.module);
-      // Skip HTMLElement, CustomElement base, and self-references
-      if (shouldSkipMixinReference(n, relChild, nm, currentRelForSelfCheck, decl.name)) continue;
-      // Normalize module path to project-relative form (matches module `path` entries)
-      decl.mixins.push({ module: relChild, name: nm });
     }
   }
 
