@@ -137,7 +137,7 @@ export default CustomElement
     <div id=row>
       <mdw-checkbox-icon id=checkbox mdw-if={checkbox} aria-hidden=true class={checkboxClass} color={selectionColor} disabled={disabledState} icon=check selected={selected}></mdw-checkbox-icon>
       <mdw-radio-icon id=radio mdw-if={radio} aria-hidden=true class={radioClass} disabled={disabledState} ink={selectionColor} selected={selected}></mdw-radio-icon>
-      <mdw-box mdw-if={avatar} id=avatar color={avatarColor} x=center y=center type-style=title-medium src={AvatarSrc}
+      <mdw-box mdw-if={avatar} id=avatar color={avatarColor} x=center y=center type-style=title-medium src={avatarSrc}
         aria-hidden=true>{avatar}</mdw-box>
       <mdw-icon mdw-if={icon} id=icon ink={iconInk} src={iconSrc} aria-hidden=true icon={icon} variation={computedIconVariation}></mdw-icon>
       <img id=img mdw-if={src} src={src} alt={alt} video={video} />
@@ -200,8 +200,14 @@ export default CustomElement
       align-items: center;
       gap: 16px;
 
+      box-sizing: border-box;
+      min-block-size: 48px;
+      overflow: hidden;
+
       padding-block: 8px;
       padding-inline: 16px;
+
+      border-radius: inherit;
     }
 
     :host(:where([color])) {
@@ -241,7 +247,7 @@ export default CustomElement
     :host([lines="3"]) #row {
       align-items: flex-start;
 
-      padding-block: 12px;
+      padding-block: calc(12px + (var(--mdw-density, 0) * 2px));
     }
 
     #content {
@@ -252,19 +258,21 @@ export default CustomElement
 
       flex: 1;
 
-      padding-block: calc(8px + (var(--mdw-density) * 2px));
+      box-sizing: border-box;
+      min-block-size: calc(40px + (var(--mdw-density, 0) * 4px));
+      min-inline-size: 0;
+
+      padding-block: calc(8px + (var(--mdw-density, 0) * 2px));
     }
 
     #content:is([has-supporting], [lines="2"]) {
-      box-sizing: border-box;
-      min-block-size: calc(8px + calc(48px + var(--mdw-density) * 2px));
-      padding-block: calc(4px + var(--mdw-density) * 2px);
+      min-block-size: calc(56px + var(--mdw-density, 0) * 2px);
+      padding-block: calc(4px + var(--mdw-density, 0) * 2px);
     }
 
     #content:is([lines="3"]) {
-      box-sizing: border-box;
-      min-block-size: calc(8px + calc(48px + var(--mdw-density) * 2px));
-      padding-block: calc(0 + var(--mdw-density) * 2px);
+      min-block-size: calc(56px + var(--mdw-density, 0) * 2px);
+      padding-block: calc(var(--mdw-density, 0) * 2px);
     }
 
     #icon,
@@ -291,7 +299,7 @@ export default CustomElement
 
       /* background-color: rgba(255,0,0,0.10); */
 
-      color: var(--mdw-color__on-surface);
+      color: rgb(var(--mdw-ink, var(--mdw-color__on-surface)));
 
       font: var(--mdw-typescale__body-large__font);
       letter-spacing: var(--mdw-typescale__body-large__letter-spacing);
@@ -302,14 +310,14 @@ export default CustomElement
 
       /* background-color: rgba(0,255,0,0.10); */
 
-      color: var(--mdw-color__on-surface-variant);
+      color: rgb(var(--mdw-color__on-surface-variant));
 
       font: var(--mdw-typescale__body-medium__font);
       letter-spacing: var(--mdw-typescale__body-medium__letter-spacing);
     }
 
     #trailing {
-      color: var(--mdw-color__on-surface-variant);
+      color: rgb(var(--mdw-color__on-surface-variant));
 
       font: var(--mdw-typescale__label-small__font);
       letter-spacing: var(--mdw-typescale__label-small__letter-spacing);
@@ -335,6 +343,8 @@ export default CustomElement
     #supporting[lines="3"] {
       min-block-size: calc(var(--mdw-typescale__body-medium__line-height) * 2);
       max-block-size: calc(var(--mdw-typescale__body-medium__line-height) * 2);
+
+      white-space: pre-line;
     }
 
     @supports(width: 1lh) {
