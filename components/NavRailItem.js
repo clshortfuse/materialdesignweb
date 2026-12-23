@@ -36,5 +36,13 @@ export default NavItem
       max-inline-size:40px;
       grid-column: 1 / 2;
     }
+
+    :host([show-label="never"]) {
+      --mdw-nav-item__offset-y: 0;
+    }
+
+    #slot[show-label="never"] {
+      display: none;
+    }
   `
   .autoRegister('mdw-nav-rail-item');
