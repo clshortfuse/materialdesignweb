@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Material 3 Buttons — buttons-overview-img-002</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <link rel="stylesheet" href="../../../theme.css" />
+  <link rel="stylesheet" href="../../comparison.css" />
+  <script src="../../../demo.min.js"></script>
+  <style data-material3-fixture-style>
+    #fixture {
+      --mdw-color__on-primary: 255, 255, 255;
+      --mdw-color__on-secondary-container: 68, 69, 89;
+      --mdw-color__on-surface: 50, 47, 53;
+      --mdw-color__on-surface-variant: 73, 69, 78;
+      --mdw-color__outline: 121, 116, 126;
+      --mdw-color__primary: 103, 84, 150;
+      --mdw-color__secondary-container: 226, 224, 249;
+      --mdw-color__surface-container-low: 245, 239, 247;
+
+      position: relative;
+
+      box-sizing: border-box;
+      inline-size: 1024px;
+      block-size: 300px;
+      overflow: hidden;
+
+      background: rgb(248, 242, 250);
+      color-scheme: light;
+      direction: ltr;
+    }
+
+    #fixture mdw-button {
+      position: absolute;
+      inset-block-start: 96px;
+      transform: translateX(-50%);
+    }
+
+    #elevated {
+      inset-inline-start: 159.5px;
+      padding-inline: 17px;
+    }
+
+    #filled {
+      inset-inline-start: 342.5px;
+      padding-inline: 16.5px;
+    }
+
+    #tonal {
+      inset-inline-start: 515px;
+      padding-inline: 16px;
+    }
+
+    #outlined {
+      inset-inline-start: 698.5px;
+      padding-inline: 17.5px;
+    }
+
+    #text {
+      inset-block-start: 95px;
+      inset-inline-start: 876.5px;
+    }
+
+    .callout {
+      position: absolute;
+      inset-block-start: 168px;
+      transform: translateX(-50%);
+
+      display: grid;
+      place-items: center;
+      inline-size: 40px;
+      block-size: 40px;
+
+      border-radius: 50%;
+      background: rgb(50, 47, 53);
+      color: white;
+
+      font: 500 14px/20px Roboto, Arial, sans-serif;
+    }
+
+    #callout-1 {
+      inset-inline-start: 159px;
+    }
+
+    #callout-2 {
+      inset-inline-start: 339px;
+    }
+
+    #callout-3 {
+      inset-inline-start: 519px;
+    }
+
+    #callout-4 {
+      inset-inline-start: 699px;
+    }
+
+    #callout-5 {
+      inset-inline-start: 879px;
+    }
+  </style>
+</head>
+
+<body>
+  <!--
+    Material source: https://m3.material.io/components/buttons/overview
+    Media ID: buttons-overview-img-002
+    Official asset: mmm1qv5u-01.png, 2048x600 at 2x density
+    SHA-256: caa575844a08fd1c5d60a557cea750727aca97068f1840c6094b8ce4a19f1dfc
+  -->
+  <main class="review">
+    <header class="review-header">
+      <div>
+        <h1 class="review-heading">Five button variants</h1>
+        <p class="review-source">
+          <a href="../../../material3/">All comparisons</a>
+          ·
+          Material 3 source:
+          <a href="https://m3.material.io/components/buttons/overview">Buttons overview</a>
+          · <code>buttons-overview-img-002</code>
+        </p>
+      </div>
+
+      <nav class="review-controls" aria-label="Comparison mode">
+        <button type="button" data-mode="side-by-side" aria-pressed="true">Side by side</button>
+        <button type="button" data-mode="overlay" aria-pressed="false">Overlay</button>
+        <button type="button" data-mode="recreation" aria-pressed="false">Recreation only</button>
+      </nav>
+    </header>
+
+    <section class="comparison" data-material3-comparison data-mode="side-by-side" data-preview-scale
+      style="--preview-inline-size: 512px; --preview-block-size: 150px; --preview-scale: 0.5;"
+      aria-label="Official reference and MDW recreation">
+      <label class="opacity-control">
+        Reference opacity
+        <input type="range" min="0" max="1" value="0.5" step="0.05" />
+        <output>50%</output>
+      </label>
+
+      <div class="comparison-stage">
+        <figure class="comparison-panel reference-panel">
+          <figcaption>Official Material 3 reference (50% scale)</figcaption>
+          <div class="comparison-visual">
+            <img class="reference-image comparison-visual-content"
+              src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmm1qv5u-01.png?alt=media&amp;token=70d30001-94b9-4bc2-a894-3b71a78dfb2e"
+              width="1024" height="300" alt="Official Material 3 sample showing five button variants" />
+          </div>
+        </figure>
+
+        <figure class="comparison-panel recreation-panel">
+          <figcaption>MaterialDesignWeb recreation (50% scale)</figcaption>
+          <div class="comparison-visual">
+            <div id="fixture" class="comparison-visual-content" data-material3-media-id="buttons-overview-img-002" inert
+              aria-label="Material 3 five button variants reference recreation">
+              <mdw-button id="elevated" elevated>Elevated</mdw-button>
+              <mdw-button id="filled" filled>Filled</mdw-button>
+              <mdw-button id="tonal" filled="tonal">Tonal</mdw-button>
+              <mdw-button id="outlined" outlined>Outlined</mdw-button>
+              <mdw-button id="text">Text</mdw-button>
+              <span id="callout-1" class="callout" aria-hidden="true">1</span>
+              <span id="callout-2" class="callout" aria-hidden="true">2</span>
+              <span id="callout-3" class="callout" aria-hidden="true">3</span>
+              <span id="callout-4" class="callout" aria-hidden="true">4</span>
+              <span id="callout-5" class="callout" aria-hidden="true">5</span>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="../../comparison.js"></script>
+</body>
+
+</html>

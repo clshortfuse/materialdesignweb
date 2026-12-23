@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Material 3 · Developer comparison</title>
+  <style>
+    /* REPORT_THEME */
+  </style>
+  <style>
+    :root { color: rgb(var(--mdw-color__on-surface)); background: rgb(var(--mdw-color__surface)); font: var(--mdw-typescale__body-medium__font); letter-spacing: var(--mdw-typescale__body-medium__letter-spacing); }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    :where(p, h1, h2, h3, figure, pre) { margin: 0; }
+    p + p { margin-block-start: 8px; }
+    mdw-top-app-bar { --mdw-pane__padding-inline: max(16px, calc((100% - 768px) / 2)); }
+    h1 { margin: 0; font: var(--mdw-typescale__headline-medium__font); letter-spacing: var(--mdw-typescale__headline-medium__letter-spacing); }
+    h2 { margin: 0 0 12px; font: var(--mdw-typescale__title-large__font); letter-spacing: var(--mdw-typescale__title-large__letter-spacing); }
+    h3 { margin: 0; font: var(--mdw-typescale__title-medium__font); letter-spacing: var(--mdw-typescale__title-medium__letter-spacing); }
+    main { max-width: 832px; padding: clamp(16px, 3vw, 32px); margin: auto; }
+    section, details { background: rgb(var(--mdw-color__surface-container-low)); border: 1px solid rgb(var(--mdw-color__outline-variant)); border-radius: var(--mdw-shape__large); padding: clamp(16px, 2vw, 24px); }
+    .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 20px; margin: 24px 0; }
+    label { display: grid; gap: 4px; font-weight: 600; }
+    input { font: inherit; }
+    fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+    legend { margin-bottom: 4px; font-weight: 600; }
+    .segments { display: flex; flex-wrap: wrap; gap: 4px; }
+    .segment { position: relative; display: block; }
+    .segment input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .segment span { display: block; padding: 8px 12px; border: 1px solid rgb(var(--mdw-color__outline)); border-radius: var(--mdw-shape__full); color: rgb(var(--mdw-color__on-surface)); cursor: pointer; font: var(--mdw-typescale__label-large__font); }
+    .segment input:checked + span { background: rgb(var(--mdw-color__secondary-container)); border-color: rgb(var(--mdw-color__secondary-container)); color: rgb(var(--mdw-color__on-secondary-container)); }
+    .segment input:focus-visible + span { outline: 3px solid rgb(var(--mdw-color__primary)); outline-offset: 2px; }
+    figure { margin: 0; } figcaption { color: #5b536e; margin-bottom: 6px; font-weight: 600; text-align: start; }
+    .comparison-view { position: relative; width: min(100%, var(--view-width)); margin-inline: auto; border: 1px solid rgb(var(--mdw-color__outline-variant)); border-radius: var(--mdw-shape__small); overflow: hidden; }
+    canvas { display: block; width: 100%; height: auto; background: #eee; }
+    #right { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--split)); }
+    .mask-layer { position: absolute; inset: 0; pointer-events: none; }
+    .mask-region { position: absolute; border: 2px solid #a83d19; background: repeating-linear-gradient(135deg, #d76b392e 0 5px, transparent 5px 10px); }
+    .mask-region::before { content: attr(data-number); position: absolute; inset: 0 auto auto 0; padding: 1px 4px; background: #a83d19; color: white; font: 600 11px/14px sans-serif; }
+    .mask-toggle { display: flex; align-items: center; gap: 8px; margin-block: 8px; font-weight: 600; }
+    .divider { position: absolute; top: 0; bottom: 0; left: var(--split); width: 3px; transform: translateX(-50%); background: white; box-shadow: 0 0 4px #000; pointer-events: none; }
+    .divider::after { content: '↔'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); border-radius: 50%; padding: 5px 9px; background: white; color: #27223c; box-shadow: 0 1px 5px #0008; }
+    #split { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; cursor: ew-resize; opacity: 0; }
+    .comparison-view:focus-within { outline: 3px solid #6047a6; outline-offset: 3px; }
+    table { border-collapse: collapse; width: 100%; } th, td { text-align: left; padding: 8px; border-bottom: 1px solid #eeeaf2; }
+    .pass { color: #14683d; } .fail { color: rgb(var(--mdw-color__error)); } .note { color: rgb(var(--mdw-color__on-surface-variant)); }
+    a { color: rgb(var(--mdw-color__primary)); } code { overflow-wrap: anywhere; } #message { white-space: pre-wrap; }
+    #message:empty, #scenario-notes:empty { display: none; }
+    [hidden] { display: none !important; }
+    .overview-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .overview-heading { margin-bottom: 8px; }
+    .overview-heading p { margin: 0; }
+    .comparison-list { min-width: 0; }
+    .catalog-navigation { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-block: 16px; }
+    .catalog-navigation input { flex: 1 1 240px; min-width: 0; padding: 10px 12px; border: 1px solid rgb(var(--mdw-color__outline)); border-radius: var(--mdw-shape__small); background: rgb(var(--mdw-color__surface-container-lowest)); color: inherit; }
+    .catalog-links { display: flex; flex-wrap: wrap; gap: 12px; }
+    .component-group { margin-top: 28px; }
+    .scenario { padding: 16px; background: rgb(var(--mdw-color__surface-container)); border-radius: var(--mdw-shape__medium); }
+    .scenario-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin-bottom: 12px; }
+    .scenario-heading p { margin: 0; font: var(--mdw-typescale__label-medium__font); color: rgb(var(--mdw-color__on-surface-variant)); }
+    .reset-panel { flex: 1 1 300px; min-width: 0; overflow: hidden; border: 1px solid rgb(var(--mdw-color__outline-variant)); border-radius: var(--mdw-shape__small); background: white; }
+    .reset-panel h3 { padding: 12px; background: rgb(var(--mdw-color__surface-container)); }
+    .reset-panel iframe { display: block; width: 100%; height: 760px; border: 0; }
+    .preview { display: block; flex: 1 1 260px; min-width: 0; padding: 0; border: 1px solid rgb(var(--mdw-color__outline-variant)); border-radius: var(--mdw-shape__small); overflow: hidden; background: rgb(var(--mdw-color__surface-container-lowest)); color: inherit; text-align: left; font: inherit; }
+    button.preview { cursor: pointer; }
+    button.preview:hover, button.preview:focus-visible { border-color: #6047a6; outline: 2px solid #6047a6; outline-offset: 2px; }
+    .preview-label { display: block; padding: 10px 12px; background: rgb(var(--mdw-color__surface-container-lowest)); font: var(--mdw-typescale__label-large__font); }
+    .preview img { display: block; width: 100%; aspect-ratio: var(--aspect); object-fit: contain; }
+    .preview-missing { display: grid; place-items: center; aspect-ratio: var(--aspect); padding: 12px; color: #675d72; text-align: center; }
+    .back { display: grid; place-items: center; width: 48px; height: 48px; font: 24px/1 system-ui, sans-serif; color: rgb(var(--mdw-color__on-surface)); background: transparent; border: 0; border-radius: 50%; cursor: pointer; }
+    .back:hover { background: rgb(var(--mdw-color__surface-container-highest)); }
+    .back:focus-visible { outline: 3px solid rgb(var(--mdw-color__primary)); outline-offset: -3px; }
+    details summary { cursor: pointer; font: var(--mdw-typescale__title-medium__font); }
+    details[open] summary { margin-bottom: 12px; }
+    details p + pre { margin-top: 12px; }
+    #dimensions, #message, #metric, #split-hint { margin-block: 8px; }
+    pre { overflow: auto; padding: 16px; border-radius: var(--mdw-shape__small); background: rgb(var(--mdw-color__inverse-surface)); color: rgb(var(--mdw-color__inverse-on-surface)); font-size: 13px; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <mdw-top-app-bar id="app-bar" headline="Material 3 comparison workspace" size="small" color="surface-container">
+    <button id="back" class="back" slot="leading" type="button" aria-label="All comparisons" hidden>←</button>
+  </mdw-top-app-bar>
+  <main>
+    <mdw-box gap="16">
+    <section id="overview" aria-labelledby="overview-title">
+      <div class="overview-heading"><h2 id="overview-title">Comparisons by component</h2><p class="note">Select a preview to inspect</p></div>
+      <p class="note">Reference and browser captures are shown at the same scale.</p>
+      <div class="catalog-navigation"><label for="catalog-search">Find a comparison</label><input id="catalog-search" type="search" placeholder="Component or scenario"><nav class="catalog-links" id="catalog-links" aria-label="Components"></nav></div>
+      <p class="note" id="catalog-summary" role="status"></p>
+      <p class="note">Only indexed fixtures are shown; missing components are not verified. See <code>docs/MATERIAL3_COVERAGE.md</code> for the wider inventory.</p>
+      <div id="comparison-list"></div>
+    </section>
+    <section id="reset-section" aria-labelledby="reset-title">
+      <h2 id="reset-title">Native element reset comparison</h2>
+      <p class="note">The same HTML rendered in this browser with browser defaults and the current MDW reset.</p>
+      <p class="note">Frames are isolated; only the MDW reset column modifies native element styles.</p>
+      <mdw-box row wrap gap="12" id="reset-comparison"></mdw-box>
+    </section>
+    <mdw-box id="detail" gap="16" hidden>
+    <section>
+      <h2 id="detail-title" tabindex="-1"></h2>
+      <p class="note"><a id="source-page">Material source page</a> · <a id="spec-page">Material specifications</a></p>
+      <div class="controls">
+        <fieldset><legend>Actual browser</legend><div class="segments" id="actual"></div></fieldset>
+        <fieldset><legend>Compare against</legend><div class="segments" id="baseline"></div></fieldset>
+        <fieldset><legend>View</legend><div class="segments" id="mode"></div></fieldset>
+        <label id="opacity-label" hidden>Overlay opacity <input id="opacity" type="range" min="0" max="1" step="0.05" value="0.5"></label>
+      </div>
+      <p class="note" id="dimensions"></p>
+      <p class="note" id="scenario-notes"></p>
+      <p class="note" id="mask-info"></p>
+      <label class="mask-toggle" id="mask-toggle" hidden><input id="show-masks" type="checkbox" checked> Show excluded regions</label>
+      <p id="message" role="status"></p>
+      <figure><figcaption id="left-label"></figcaption><div class="comparison-view" id="comparison-view" style="--split: 50%; --view-width: 502px"><canvas id="left" width="502" height="372"></canvas><canvas id="right" width="502" height="372"></canvas><div id="mask-layer" class="mask-layer" aria-hidden="true"></div><div class="divider" id="divider" aria-hidden="true"></div><input id="split" type="range" min="0" max="100" value="50" aria-label="Comparison divider: baseline on left, actual on right"></div></figure>
+      <p id="split-hint" class="note">Drag the divider or use arrow keys: baseline on the left, actual on the right.</p>
+      <p id="metric" class="note"></p>
+    </section>
+    <section><h2>Geometry checks · <span id="engine"></span></h2><p id="check-coverage" class="note"></p><div style="overflow:auto"><table><thead><tr><th>Check</th><th>Expected ± 0.5 px</th><th>Measured (px)</th><th>Result</th></tr></thead><tbody id="checks"></tbody></table></div></section>
+    <details open><summary>OCR comparison · Tesseract.js</summary><p class="note">English OCR runs on the official image and the browser capture scaled to the reference density. Recognition can miss text or read decorative shapes; review the images before drawing conclusions.</p><p id="ocr-match" class="note"></p><p id="ocr-baseline-label"></p><pre><code id="ocr-baseline"></code></pre><p id="ocr-actual-label"></p><pre><code id="ocr-actual"></code></pre></details>
+    <details open><summary>Fixture HTML</summary><p class="note">Fixture markup before custom-element upgrades, formatted for readability. Mixed text and element content stays inline. Fixture-specific styles and required component imports are in the source file.</p><p><code id="fixture-source"></code></p><pre><code id="fixture-html"></code></pre></details>
+    <details><summary>Evidence and limitations</summary><p>Source: <a id="source">Material overview</a> · Media: <code id="media-id"></code> · <a id="asset">official image</a></p><p id="provenance" class="note"></p><p class="note">Playwright WebKit is not a capture of Safari. Fixtures may substitute artwork and approximate styles. Pixel differences include typography, antialiasing and rendering differences; they are diagnostic only. Behavior, accessibility, tokens and full Material coverage require separate evidence. See the component audit in <code>docs/material3/components/</code>.</p></details>
+    </mdw-box>
+    </mdw-box>
+  </main>
+  <script>/* REPORT_BOX */</script>
+  <script>
+    /* REPORT_DATA */
+    const actual = document.querySelector('#actual');
+    const baseline = document.querySelector('#baseline');
+    const mode = document.querySelector('#mode');
+    const opacity = document.querySelector('#opacity');
+    const split = document.querySelector('#split');
+    const comparisonView = document.querySelector('#comparison-view');
+    const maskLayer = document.querySelector('#mask-layer');
+    const showMasks = document.querySelector('#show-masks');
+    const left = document.querySelector('#left');
+    const right = document.querySelector('#right');
+    const message = document.querySelector('#message');
+    const metric = document.querySelector('#metric');
+    const checks = document.querySelector('#checks');
+    let comparison;
+    let available = [];
+    const overview = document.querySelector('#overview');
+    const resetSection = document.querySelector('#reset-section');
+    const detail = document.querySelector('#detail');
+    const appBar = document.querySelector('#app-bar');
+    const backButton = document.querySelector('#back');
+    const comparisonList = document.querySelector('#comparison-list');
+    const resetExample = '<h1>Heading 1</h1><p>A paragraph introduces the page and its content.</p><p>A second paragraph shows the spacing between paragraphs.</p><h2>Heading 2</h2><p>Section information.</p><h3>Heading 3</h3><p>Subsection information.</p><h4>Heading 4</h4><p>Supporting information.</p><h5>Heading 5</h5><p>Further detail.</p><h6>Heading 6</h6><p>Final detail.</p>';
+    for (const [title, css] of [
+      ['Browser defaults', ''],
+      ['Current MDW reset', report.resetCSS],
+    ]) {
+      const panel = document.createElement('div');
+      panel.className = 'reset-panel';
+      const heading = document.createElement('h3');
+      heading.textContent = title;
+      const frame = document.createElement('iframe');
+      frame.title = `${title} typography example`;
+      frame.setAttribute('sandbox', '');
+      frame.srcdoc = `<!doctype html><html lang="en"><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>${report.themeCSS}\n${css}</style></head><body>${resetExample}</body></html>`;
+      panel.append(heading, frame);
+      document.querySelector('#reset-comparison').append(panel);
+    }
+    function setSegments(container, name, options, selected) {
+      container.replaceChildren();
+      for (const [value, label] of options) {
+        const wrapper = document.createElement('label');
+        wrapper.className = 'segment';
+        const input = document.createElement('input');
+        input.type = 'radio';
+        input.name = name;
+        input.value = value;
+        input.checked = value === selected;
+        const text = document.createElement('span');
+        text.textContent = label;
+        wrapper.append(input, text);
+        container.append(wrapper);
+      }
+    }
+    const selectedValue = (container) => container.querySelector('input:checked')?.value;
+    setSegments(mode, 'view', [['slider', 'Slider'], ['overlay', 'Overlay'], ['diff', 'Heatmap']], 'slider');
+    let lastPreview;
+    function addPreview(row, item, label, image, browser, status) {
+      const preview = document.createElement(image ? 'button' : 'div');
+      preview.className = 'preview';
+      if (image) {
+        preview.type = 'button';
+        preview.setAttribute('aria-label', `Inspect ${item.component} ${item.title} · ${label}`);
+        preview.addEventListener('click', () => {
+          lastPreview = preview;
+          const params = new URLSearchParams({ comparison: item.id });
+          if (browser) params.set('browser', browser);
+          history.pushState({ mdwComparison: true, fromOverview: true }, '', `#${params}`);
+          syncNavigation();
+        });
+      }
+      const heading = document.createElement('span');
+      heading.className = 'preview-label';
+      heading.textContent = label;
+      preview.append(heading);
+      if (image) {
+        const thumbnail = document.createElement('img');
+        thumbnail.src = image;
+        thumbnail.alt = '';
+        preview.append(thumbnail);
+      } else {
+        const missing = document.createElement('span');
+        missing.className = 'preview-missing';
+        missing.textContent = status;
+        preview.append(missing);
+      }
+      row.append(preview);
+    }
+    let component;
+    let group;
+    for (const item of report.comparisons) {
+      if (component !== item.component) {
+        component = item.component;
+        group = document.createElement('mdw-box');
+        group.className = 'component-group';
+        group.id = `component-${component.toLowerCase()}`;
+        group.setAttribute('gap', '16');
+        const heading = document.createElement('h2');
+        heading.textContent = component;
+        group.append(heading);
+        comparisonList.append(group);
+        const link = document.createElement('a');
+        link.href = `#${group.id}`;
+        link.textContent = component;
+        document.querySelector('#catalog-links').append(link);
+      }
+      const scenario = document.createElement('article');
+      scenario.className = 'scenario';
+      scenario.dataset.search = `${item.component} ${item.title} ${item.id}`.toLowerCase();
+      const heading = document.createElement('div');
+      heading.className = 'scenario-heading';
+      const title = document.createElement('h3');
+      title.textContent = item.title;
+      const id = document.createElement('p');
+      id.textContent = item.id;
+      heading.append(title, id);
+      scenario.append(heading);
+      const wrapper = document.createElement('div');
+      wrapper.className = 'comparison-list';
+      const row = document.createElement('mdw-box');
+      row.className = 'comparison-row';
+      row.setAttribute('row', '');
+      row.setAttribute('wrap', '');
+      row.setAttribute('gap', '12');
+      row.setAttribute('y', 'stretch');
+      row.style.setProperty('--aspect', `${item.width} / ${item.height}`);
+      wrapper.append(row);
+      scenario.append(wrapper);
+      group.append(scenario);
+      addPreview(row, item, 'Material reference', item.reference, null, item.referenceError || 'Reference unavailable');
+      for (const name of ['chromium', 'firefox', 'webkit']) {
+        const result = item.results.find((entry) => entry.name === name);
+        const title = name === 'webkit' ? 'WebKit' : name[0].toUpperCase() + name.slice(1);
+        addPreview(row, item, title, result?.image, name, result?.error ? 'Capture failed' : 'Not captured');
+      }
+    }
+    function filterCatalog() {
+      const query = document.querySelector('#catalog-search').value.trim().toLowerCase();
+      let visible = 0;
+      for (const groupElement of comparisonList.querySelectorAll('.component-group')) {
+        let groupVisible = 0;
+        for (const scenario of groupElement.querySelectorAll('.scenario')) {
+          scenario.hidden = !scenario.dataset.search.includes(query);
+          if (!scenario.hidden) { visible++; groupVisible++; }
+        }
+        groupElement.hidden = groupVisible === 0;
+      }
+      document.querySelector('#catalog-summary').textContent = `${visible} of ${report.comparisons.length} indexed comparisons shown`;
+    }
+    document.querySelector('#catalog-search').addEventListener('input', filterCatalog);
+    filterCatalog();
+    function syncNavigation() {
+      const params = new URLSearchParams(location.hash.slice(1));
+      const item = report.comparisons.find((entry) => entry.id === params.get('comparison'));
+      if (item) {
+        const browser = params.get('browser');
+        const availableBrowser = item.results.some((result) => result.name === browser && !result.error) ? browser : null;
+        selectComparison(item, availableBrowser);
+        overview.hidden = true;
+        resetSection.hidden = true;
+        detail.hidden = false;
+        backButton.hidden = false;
+        appBar.setAttribute('headline', item.component);
+        document.title = `${item.title} · Material 3 comparison`;
+        render();
+        document.querySelector('#detail-title').focus();
+        return;
+      }
+      detail.hidden = true;
+      overview.hidden = false;
+      resetSection.hidden = false;
+      backButton.hidden = true;
+      appBar.setAttribute('headline', 'Material 3 comparison workspace');
+      document.title = 'Material 3 · Developer comparison';
+      if (lastPreview?.isConnected && !lastPreview.closest('[hidden]')) lastPreview.focus();
+    }
+    window.addEventListener('popstate', syncNavigation);
+    document.querySelector('#back').addEventListener('click', () => {
+      if (history.state?.mdwComparison && history.state.fromOverview) {
+        history.back();
+      } else {
+        history.replaceState(null, '', `${location.pathname}${location.search}`);
+        syncNavigation();
+      }
+    });
+    function formatFixtureHTML(html) {
+      const documentFragment = new DOMParser().parseFromString(html, 'text/html');
+      const root = documentFragment.body.firstElementChild;
+      if (!root) return html;
+      function formatNode(node, depth) {
+        const indent = '  '.repeat(depth);
+        const meaningful = [...node.childNodes].some((child) => child.nodeType === Node.TEXT_NODE && child.textContent.trim());
+        if (!node.children.length || meaningful) return `${indent}${node.outerHTML}`;
+        const serialized = node.outerHTML;
+        const open = serialized.match(/^<(?:[^>"']|"[^"]*"|'[^']*')*>/)?.[0];
+        if (!open) return `${indent}${serialized}`;
+        const children = [...node.childNodes].filter((child) => child.nodeType !== Node.TEXT_NODE || child.textContent.trim());
+        return [
+          `${indent}${open}`,
+          ...children.map((child) => child.nodeType === Node.ELEMENT_NODE
+            ? formatNode(child, depth + 1) : `${'  '.repeat(depth + 1)}<!--${child.textContent}-->`),
+          `${indent}</${node.localName}>`,
+        ].join('\n');
+      }
+      return formatNode(root, 0);
+    }
+    function selectComparison(item, browser) {
+      comparison = item;
+      available = item.results.filter((result) => !result.error);
+      const browserOptions = available.map((result) => [result.name, result.name === 'webkit' ? 'WebKit' : result.name[0].toUpperCase() + result.name.slice(1)]);
+      const baselineOptions = item.reference ? [['reference', 'Material'], ...browserOptions] : browserOptions;
+      setSegments(actual, 'actual-browser', browserOptions, browser || available[0]?.name);
+      setSegments(baseline, 'baseline-browser', baselineOptions, baselineOptions[0]?.[0]);
+      document.querySelector('#detail-title').textContent = `${item.component} · ${item.title}`;
+      document.querySelector('#source').href = item.source;
+      document.querySelector('#source-page').href = item.source;
+      document.querySelector('#spec-page').href = item.source.replace(/\/(overview|guidelines)$/, '/specs');
+      document.querySelector('#asset').href = item.referenceURL;
+      document.querySelector('#media-id').textContent = item.id;
+      document.querySelector('#scenario-notes').textContent = item.notes || '';
+      document.querySelector('#mask-info').textContent = item.masks?.length
+        ? `Excluded from OCR and pixel checks (CSS pixels): ${item.masks.map((rect, index) => `${index + 1}. ${rect.reason}: x ${rect.x}, y ${rect.y}, ${rect.width} × ${rect.height}`).join('; ')}. Toggle outlines to inspect both original images.`
+        : 'No excluded regions.';
+      document.querySelector('#mask-toggle').hidden = !item.masks?.length;
+      maskLayer.replaceChildren();
+      for (const [index, rect] of (item.masks || []).entries()) {
+        const region = document.createElement('span');
+        region.className = 'mask-region';
+        region.dataset.number = index + 1;
+        region.style.left = `${100 * rect.x / item.width}%`;
+        region.style.top = `${100 * rect.y / item.height}%`;
+        region.style.width = `${100 * rect.width / item.width}%`;
+        region.style.height = `${100 * rect.height / item.height}%`;
+        maskLayer.append(region);
+      }
+      maskLayer.hidden = !showMasks.checked || !item.masks?.length;
+      document.querySelector('#check-coverage').textContent = item.checks.length
+        ? `${item.checks.length} scenario-specific checks plus fixture dimensions; passing checks do not establish conformance.`
+        : 'Only fixture dimensions are checked; scenario-specific measurements have not yet been added.';
+      document.querySelector('#fixture-html').textContent = item.fixtureHTML
+        ? formatFixtureHTML(item.fixtureHTML) : 'Fixture HTML unavailable: no successful browser capture.';
+      const fixtureSource = document.querySelector('#fixture-source');
+      fixtureSource.textContent = `demo/material3/components/${item.component.toLowerCase()}/${item.id}.html`;
+      document.querySelector('#dimensions').textContent = `Reference ${item.referenceWidth} × ${item.referenceHeight} at indexed 2× density; capture ${item.width} × ${item.height} CSS pixels. No automatic alignment.`;
+      document.querySelector('#provenance').textContent = `Generated ${report.generated} · Reference SHA-256 ${item.referenceHash} · Viewport 1600 × 1000 · Device scale 1 · Light · Reduced motion`;
+      comparisonView.style.setProperty('--view-width', `${item.width}px`);
+      for (const canvas of [left, right]) {
+        canvas.width = item.width;
+        canvas.height = item.height;
+      }
+    }
+    function loadImage(src) { return new Promise((resolve, reject) => { const img = new Image(); img.onload = () => resolve(img); img.onerror = reject; img.src = src; }); }
+    let generation = 0;
+    async function render() {
+      const current = ++generation;
+      const result = available.find((item) => item.name === selectedValue(actual));
+      const errors = comparison.results.filter((item) => item.error).map((item) => `${item.name}: ${item.error}`);
+      if (comparison.referenceError) errors.unshift(`Reference: ${comparison.referenceError}`);
+      message.textContent = errors.join('\n') || (result ? '' : 'No browser captures available.');
+      checks.replaceChildren();
+      if (!result) return;
+      document.querySelector('#engine').textContent = `${result.name} ${result.version}`;
+      for (const check of result.checks) {
+        const row = checks.insertRow();
+        for (const value of [check.name, check.expected, check.values.map((number) => Number.isFinite(number) ? number.toFixed(2) : 'unavailable').join(', ') || 'missing', check.pass ? 'Pass' : 'Fail']) row.insertCell().textContent = value;
+        row.lastChild.className = check.pass ? 'pass' : 'fail';
+      }
+      const reference = selectedValue(baseline) === 'reference';
+      const compared = reference ? null : available.find((item) => item.name === selectedValue(baseline));
+      const baselineOCR = reference ? comparison.ocr : compared?.ocr;
+      const formatOCR = (ocr) => ocr?.error ? `OCR failed: ${ocr.error}` : (ocr?.text || '(No text recognized)');
+      document.querySelector('#ocr-baseline-label').textContent = reference ? 'Material reference' : `${compared.name} capture`;
+      document.querySelector('#ocr-actual-label').textContent = `${result.name} capture`;
+      document.querySelector('#ocr-baseline').textContent = formatOCR(baselineOCR);
+      document.querySelector('#ocr-actual').textContent = formatOCR(result.ocr);
+      const words = (text) => (text || '').toLocaleLowerCase('en').match(/[\p{L}\p{N}]+/gu) || [];
+      const expectedWords = words(baselineOCR?.text);
+      const actualWords = words(result.ocr?.text);
+      const remaining = [...actualWords];
+      const missing = [];
+      for (const word of expectedWords) {
+        const index = remaining.indexOf(word);
+        if (index < 0) missing.push(word);
+        else remaining.splice(index, 1);
+      }
+      document.querySelector('#ocr-match').textContent = baselineOCR?.error || result.ocr?.error
+        ? 'OCR comparison unavailable.'
+        : expectedWords.length
+          ? `Recognized baseline words present in capture: ${expectedWords.length - missing.length}/${expectedWords.length}. Missing: ${missing.join(', ') || 'none'}. Diagnostic only.`
+          : 'No baseline words recognized; word comparison unavailable.';
+      const [a, b] = await Promise.all([loadImage(result.image), loadImage(reference ? comparison.reference : compared.image)]);
+      if (current !== generation) return;
+      const { width, height } = comparison;
+      const expectedWidth = reference ? comparison.referenceWidth : width;
+      const expectedHeight = reference ? comparison.referenceHeight : height;
+      if (a.width !== width || a.height !== height || b.width !== expectedWidth || b.height !== expectedHeight) { message.textContent = 'Image dimensions do not match the recorded comparison dimensions.'; metric.textContent = ''; return; }
+      const l = left.getContext('2d'); const r = right.getContext('2d');
+      l.clearRect(0, 0, width, height); r.clearRect(0, 0, width, height);
+      l.drawImage(b, 0, 0, width, height); r.drawImage(a, 0, 0);
+      const refPixels = l.getImageData(0, 0, width, height); const actualPixels = r.getImageData(0, 0, width, height);
+      const diffPixels = l.createImageData(width, height);
+      const excluded = window.mdwMaskPixels(refPixels.data, actualPixels.data, width, height, comparison.masks || []);
+      const excludedCount = excluded.reduce((sum, value) => sum + value, 0);
+      const comparedCount = width * height - excludedCount;
+      const mismatched = window.mdwPixelmatch(refPixels.data, actualPixels.data, diffPixels.data, width, height, { threshold: 0.1, includeAA: false });
+      let changed = 0;
+      for (let i = 0; i < refPixels.data.length; i += 4) {
+        if (excluded[i / 4]) {
+          diffPixels.data.set([110, 110, 110, 255], i);
+          continue;
+        }
+        const delta = Math.max(...[0, 1, 2].map((offset) => Math.abs(refPixels.data[i + offset] - actualPixels.data[i + offset])));
+        if (delta > 0) changed++;
+      }
+      const percentage = (count) => comparedCount ? `${(100 * count / comparedCount).toFixed(2)}%` : 'unavailable';
+      metric.textContent = `Pixelmatch differences: ${mismatched.toLocaleString()} / ${comparedCount.toLocaleString()} compared pixels (${percentage(mismatched)}), threshold 0.1, antialiasing excluded. Exact RGB differences: ${changed.toLocaleString()} (${percentage(changed)}). Excluded: ${excludedCount.toLocaleString()} pixels. Diagnostic only; no pass threshold.`;
+      const view = selectedValue(mode);
+      const isSlider = view === 'slider';
+      right.hidden = !isSlider;
+      split.hidden = !isSlider;
+      document.querySelector('#divider').hidden = !isSlider;
+      document.querySelector('#split-hint').hidden = !isSlider;
+      document.querySelector('#opacity-label').hidden = view !== 'overlay';
+      const baselineLabel = reference ? 'Official Material reference' : `${compared.name} capture`;
+      document.querySelector('#left-label').textContent = `${baselineLabel} ← | → ${result.name} capture`;
+      if (view === 'overlay') { l.globalAlpha = Number(opacity.value); l.drawImage(a, 0, 0); l.globalAlpha = 1; document.querySelector('#left-label').textContent = 'Baseline + actual overlay'; }
+      if (view === 'diff') { l.putImageData(diffPixels, 0, 0); document.querySelector('#left-label').textContent = 'Pixelmatch differences (red), antialiasing (yellow), excluded regions (gray)'; }
+    }
+    for (const control of [actual, baseline, mode, opacity]) control.addEventListener('input', render);
+    actual.addEventListener('input', () => {
+      const params = new URLSearchParams(location.hash.slice(1));
+      if (params.get('comparison') !== comparison?.id) return;
+      params.set('browser', selectedValue(actual));
+      history.replaceState(history.state, '', `#${params}`);
+    });
+    split.addEventListener('input', () => comparisonView.style.setProperty('--split', `${split.value}%`));
+    showMasks.addEventListener('change', () => { maskLayer.hidden = !showMasks.checked || !comparison?.masks?.length; });
+    syncNavigation();
+  </script>
+</body>
+</html>

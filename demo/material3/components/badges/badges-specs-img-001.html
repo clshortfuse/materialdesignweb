@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Material 3 badge configurations</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="../../../theme.css">
+  <link rel="stylesheet" href="../../comparison.css">
+  <script src="../../../demo.min.js"></script>
+  <style data-material3-fixture-style>
+    #fixture {
+      --mdw-color__error: 242, 184, 181;
+      --mdw-color__on-error: 96, 20, 16;
+      --mdw-color__on-surface: 230, 224, 233;
+      --mdw-color__on-surface-variant: 202, 196, 208;
+      --mdw-color__secondary-container: 74, 68, 88;
+      --mdw-color__on-secondary-container: 232, 222, 248;
+      box-sizing: border-box;
+      inline-size: 1024px;
+      block-size: 587px;
+      overflow: hidden;
+      background: radial-gradient(rgb(88, 82, 92) 0.5px, transparent 0.6px) 2px 2px / 8px 8px, rgb(20, 18, 24);
+      color: rgb(230, 224, 233);
+      color-scheme: dark;
+      direction: ltr;
+    }
+    .matrix { display: grid; grid-template-columns: 289px 288px 288px; grid-template-rows: 92px 92px 92px 112px 100px; margin: 72px 0 0 144px; }
+    .example { display: grid; grid-template-columns: 24px 80px; column-gap: 44px; align-items: start; }
+    .number { display: grid; place-items: center; box-sizing: border-box; inline-size: 24px; block-size: 24px; border: 1px solid currentColor; border-radius: 50%; font: 12px/1 sans-serif; }
+  </style>
+</head>
+<body>
+  <!-- Material source: https://m3.material.io/components/badges/specs
+       SHA-256: a8e3a4ad3c9d9eb7bff43106ebc55b2161cabd8cd61a2744198df8df9deca27c -->
+  <main class="review">
+    <h1>Navigation badge configurations</h1>
+    <p><a href="https://m3.material.io/components/badges/specs">Material badge specification</a></p>
+    <div data-material3-comparison>
+      <div id="fixture" data-material3-media-id="badges-specs-img-001" inert>
+        <div class="matrix">
+          <div class="example"><span class="number">1</span><mdw-nav-bar-item badge>Label</mdw-nav-bar-item></div>
+          <div class="example"><span class="number">2</span><mdw-nav-bar-item badge="1">Label</mdw-nav-bar-item></div>
+          <div class="example"><span class="number">3</span><mdw-nav-bar-item badge="999+">Label</mdw-nav-bar-item></div>
+          <div class="example"><span class="number">4</span><mdw-nav-bar-item badge show-label="never" aria-label="Small badge"></mdw-nav-bar-item></div>
+          <div class="example"><span class="number">5</span><mdw-nav-bar-item badge="1" show-label="never" aria-label="One notification"></mdw-nav-bar-item></div>
+          <div class="example"><span class="number">6</span><mdw-nav-bar-item badge="999+" show-label="never" aria-label="Many notifications"></mdw-nav-bar-item></div>
+          <div class="example"><span class="number">7</span><mdw-nav-bar-item badge active>Label</mdw-nav-bar-item></div>
+          <div class="example"><span class="number">8</span><mdw-nav-bar-item badge="1" active>Label</mdw-nav-bar-item></div>
+          <div class="example"><span class="number">9</span><mdw-nav-bar-item badge="999+" active>Label</mdw-nav-bar-item></div>
+          <div class="example"><span class="number">10</span><mdw-nav-bar-item badge active show-label="never" aria-label="Small badge"></mdw-nav-bar-item></div>
+          <div class="example"><span class="number">11</span><mdw-nav-bar-item badge="1" active show-label="never" aria-label="One notification"></mdw-nav-bar-item></div>
+          <div class="example"><span class="number">12</span><mdw-nav-bar-item badge="999+" active show-label="never" aria-label="Many notifications"></mdw-nav-bar-item></div>
+          <div class="example"><span class="number">13</span><mdw-nav-rail-item badge active show-label="never" aria-label="Small badge"></mdw-nav-rail-item></div>
+          <div class="example"><span class="number">14</span><mdw-nav-rail-item badge="3" active show-label="never" aria-label="Three notifications"></mdw-nav-rail-item></div>
+          <div class="example"><span class="number">15</span><mdw-nav-rail-item badge="999+" active show-label="never" aria-label="Many notifications"></mdw-nav-rail-item></div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script>
+    const icon = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#cac4d0" d="M12 7.77 18.39 19H5.61L12 7.77M12 4 2 21h20L12 4z"/></svg>')}`;
+    document.querySelectorAll('#fixture mdw-nav-bar-item, #fixture mdw-nav-rail-item').forEach((element) => element.setAttribute('src', icon));
+  </script>
+</body>
+</html>

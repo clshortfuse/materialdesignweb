@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Material 3 Lists — lists-overview-img-002</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <link rel="stylesheet" href="../../../theme.css" />
+  <link rel="stylesheet" href="../../comparison.css" />
+  <script src="../../../demo.min.js"></script>
+  <style data-material3-fixture-style>
+    #fixture {
+      --mdw-color__on-secondary-container: 68, 69, 89;
+      --mdw-color__on-surface: 29, 27, 32;
+      --mdw-color__on-surface-variant: 73, 69, 78;
+      --mdw-color__primary: 103, 84, 150;
+      --mdw-color__secondary-container: 226, 224, 249;
+      --mdw-color__surface: 254, 247, 255;
+      --mdw-shape__full: 24px;
+
+      box-sizing: border-box;
+      inline-size: 676px;
+      block-size: 300px;
+      overflow: hidden;
+      gap: 24px;
+      padding: 41px 0 0 51px;
+
+      background: rgb(var(--mdw-color__secondary-container));
+      color: rgb(var(--mdw-color__on-surface));
+      color-scheme: light;
+      direction: ltr;
+    }
+
+    .planner-card {
+      flex: none;
+
+      box-sizing: border-box;
+      block-size: 300px;
+      overflow: hidden;
+
+      border: 8px solid rgb(172, 171, 185);
+      border-radius: 32px;
+    }
+
+    .original-card {
+      inline-size: 277px;
+    }
+
+    .expressive-card {
+      inline-size: 400px;
+    }
+
+    .task-list {
+      flex: none;
+    }
+
+    .original-list {
+      inline-size: 340px;
+    }
+
+    .expressive-list {
+      gap: 1px;
+    }
+
+    .planner-header {
+      flex: none;
+
+      box-sizing: border-box;
+    }
+
+    .original-header {
+      block-size: 99px;
+      gap: 32px;
+      padding-block-start: 29px;
+      padding-inline: 16px;
+    }
+
+    .expressive-header {
+      block-size: 90px;
+      gap: 20px;
+      padding-block-start: 31px;
+      padding-inline: 24px;
+    }
+  </style>
+</head>
+
+<body>
+  <!--
+    Material source: https://m3.material.io/components/lists/overview
+    Media ID: lists-overview-img-002
+    Official asset: mi8pwbjv-02.png, 1352x600 at 2x density
+    SHA-256: 0f5af2c3f520636b61b0ce6cfa89307198691c3a5c08cc41c03999ccbbd95fc9
+  -->
+  <main class="review">
+    <header class="review-header">
+      <div>
+        <h1 class="review-heading">Expressive list selection</h1>
+        <p class="review-source">
+          <a href="../../../material3/">All comparisons</a>
+          · Material 3 source:
+          <a href="https://m3.material.io/components/lists/overview">Lists overview</a>
+          · <code>lists-overview-img-002</code>
+        </p>
+      </div>
+      <nav class="review-controls" aria-label="Comparison mode">
+        <button type="button" data-mode="side-by-side" aria-pressed="true">Side by side</button>
+        <button type="button" data-mode="overlay" aria-pressed="false">Overlay</button>
+        <button type="button" data-mode="recreation" aria-pressed="false">Recreation only</button>
+      </nav>
+    </header>
+
+    <section class="comparison" data-material3-comparison data-mode="side-by-side"
+      aria-label="Official reference and MDW recreation">
+      <label class="opacity-control">Reference opacity
+        <input type="range" min="0" max="1" value="0.5" step="0.05" /><output>50%</output>
+      </label>
+      <div class="comparison-stage">
+        <figure class="comparison-panel reference-panel">
+          <figcaption>Official Material 3 reference (50% scale)</figcaption>
+          <div class="comparison-visual">
+            <img class="reference-image comparison-visual-content"
+              src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmi8pwbjv-02.png?alt=media&amp;token=dc992ed3-06fd-4d06-aaab-249562097efc"
+              width="676" height="300" alt="Official original and expressive highlighted task lists" />
+          </div>
+        </figure>
+        <figure class="comparison-panel recreation-panel">
+          <figcaption>MaterialDesignWeb recreation (50% scale)</figcaption>
+          <div class="comparison-visual">
+            <mdw-box id="fixture" row class="comparison-visual-content"
+              data-material3-media-id="lists-overview-img-002"
+              aria-label="Original and expressive highlighted list selection examples">
+              <mdw-box class="planner-card original-card" color="surface" flex-none>
+                <mdw-box class="planner-header original-header" flex-none>
+                  <mdw-headline size="small" text-padding="0">My tasks</mdw-headline>
+                  <mdw-body size="small" text-padding="0">Party planning</mdw-body>
+                </mdw-box>
+                <mdw-list class="task-list original-list" padding="0"
+                  aria-label="Original party planning tasks">
+                  <mdw-list-item checkbox selected>Mail out invitations</mdw-list-item>
+                  <mdw-list-item checkbox>Order a gluten free dessert for 12</mdw-list-item>
+                  <mdw-list-item checkbox selected>Karaoke venue reservation</mdw-list-item>
+                </mdw-list>
+              </mdw-box>
+
+              <mdw-box class="planner-card expressive-card" color="surface" flex-none>
+                <mdw-box class="planner-header expressive-header" flex-none>
+                  <mdw-headline size="small" text-padding="0">My tasks</mdw-headline>
+                  <mdw-body size="small" text-padding="0">Party planning</mdw-body>
+                </mdw-box>
+                <mdw-list class="task-list expressive-list" density="-2" padding-x="8" padding-y="0"
+                  aria-label="Expressive highlighted party planning tasks">
+                  <mdw-list-item checkbox selected color="secondary-container" shape-style="full">
+                    Mail out invitations
+                  </mdw-list-item>
+                  <mdw-list-item checkbox>Order a gluten free dessert for 12</mdw-list-item>
+                  <mdw-list-item checkbox selected color="secondary-container" shape-style="full">
+                    Karaoke venue reservation
+                  </mdw-list-item>
+                </mdw-list>
+              </mdw-box>
+            </mdw-box>
+          </div>
+        </figure>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="../../comparison.js"></script>
+</body>
+
+</html>

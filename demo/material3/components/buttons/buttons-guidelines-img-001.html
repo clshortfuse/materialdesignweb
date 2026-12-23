@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Material 3 Buttons — buttons-guidelines-img-001</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <link rel="stylesheet" href="../../../theme.css" />
+  <link rel="stylesheet" href="../../comparison.css" />
+  <script src="../../../demo.min.js"></script>
+  <style data-material3-fixture-style>
+    #fixture {
+      --mdw-color__on-primary: 255, 255, 255;
+      --mdw-color__on-secondary-container: 68, 69, 89;
+      --mdw-color__on-surface: 50, 47, 53;
+      --mdw-color__on-surface-variant: 73, 69, 78;
+      --mdw-color__outline: 202, 196, 207;
+      --mdw-color__primary: 103, 84, 150;
+      --mdw-color__secondary-container: 226, 224, 249;
+      --mdw-color__surface-container-highest: 226, 224, 249;
+
+      position: relative;
+      box-sizing: border-box;
+      inline-size: 1024px;
+      block-size: 300px;
+      overflow: hidden;
+
+      background: rgb(248, 242, 250);
+      color-scheme: light;
+      direction: ltr;
+    }
+
+    #fixture > .placement {
+      position: absolute;
+      inset-inline-start: var(--x);
+      inset-block-start: var(--y);
+      transform: translate(-50%, -50%);
+    }
+  </style>
+</head>
+
+<body>
+  <!--
+    Material source: https://m3.material.io/components/buttons/guidelines
+    Media ID: buttons-guidelines-img-001
+    Official asset: mmlqkp7g-01.png, 2048x600 at 2x density
+    SHA-256: dea3db2aea345deb1fe015f7f41cde95802d7e0909e141cab031321459464390
+  -->
+  <main class="review">
+    <header class="review-header">
+      <div>
+        <h1 class="review-heading">Buttons in many shapes and sizes</h1>
+        <p class="review-source">
+          <a href="../../../material3/">All comparisons</a>
+          ·
+          Material 3 source:
+          <a href="https://m3.material.io/components/buttons/guidelines">Buttons guidelines</a>
+          · <code>buttons-guidelines-img-001</code>
+        </p>
+      </div>
+
+      <nav class="review-controls" aria-label="Comparison mode">
+        <button type="button" data-mode="side-by-side" aria-pressed="true">Side by side</button>
+        <button type="button" data-mode="overlay" aria-pressed="false">Overlay</button>
+        <button type="button" data-mode="recreation" aria-pressed="false">Recreation only</button>
+      </nav>
+    </header>
+
+    <section class="comparison" data-material3-comparison data-mode="side-by-side" data-preview-scale
+      style="--preview-inline-size: 512px; --preview-block-size: 150px; --preview-scale: 0.5;"
+      aria-label="Official reference and MDW recreation">
+      <label class="opacity-control">
+        Reference opacity
+        <input type="range" min="0" max="1" value="0.5" step="0.05" />
+        <output>50%</output>
+      </label>
+
+      <div class="comparison-stage">
+        <figure class="comparison-panel reference-panel">
+          <figcaption>Official Material 3 reference (50% scale)</figcaption>
+          <div class="comparison-visual">
+            <img class="reference-image comparison-visual-content"
+              src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmlqkp7g-01.png?alt=media&amp;token=c1c12c3d-5ace-487d-b762-40d02f56a986"
+              width="1024" height="300" alt="Official Material 3 collage of buttons in many shapes and sizes" />
+          </div>
+        </figure>
+
+        <figure class="comparison-panel recreation-panel">
+          <figcaption>MaterialDesignWeb recreation (50% scale)</figcaption>
+          <div class="comparison-visual">
+            <div id="fixture" class="comparison-visual-content" data-material3-media-id="buttons-guidelines-img-001" inert
+              aria-label="Material 3 buttons guidelines hero reference recreation">
+              <div class="placement" style="--x: 50px; --y: 30px"><mdw-button id="tonal-1" filled="tonal" style="padding-inline: 16px">Small</mdw-button></div>
+              <div class="placement" style="--x: 127px; --y: 30px">
+              <mdw-icon-button id="plain-1" shape-style="full" outlined aria-label="Edit"
+                svg-path="M772-603 602-771l56-56q23-23 56.5-23t56.5 23l56 56q23 23 24 55.5T829-660l-57 57Zm-58 59L290-120H120v-170l424-424 170 170Z" view-box="0 -960 960 960"></mdw-icon-button>
+              </div>
+              <div class="placement" style="--x: 225px; --y: 38px">
+              <mdw-button id="tonal-2" filled="tonal" icon="edit" shape-style="medium" style="padding: 4px 12px"
+                svg-path="M772-603 602-771l56-56q23-23 56.5-23t56.5 23l56 56q23 23 24 55.5T829-660l-57 57Zm-58 59L290-120H120v-170l424-424 170 170Z" view-box="0 -960 960 960">XSmall</mdw-button>
+              </div>
+              <div class="placement" style="--x: 322px; --y: 30px">
+              <mdw-icon-button id="outlined-1" shape-style="small" outlined aria-label="Edit"
+                svg-path="M772-603 602-771l56-56q23-23 56.5-23t56.5 23l56 56q23 23 24 55.5T829-660l-57 57Zm-58 59L290-120H120v-170l424-424 170 170Z" view-box="0 -960 960 960"></mdw-icon-button>
+              </div>
+              <div class="placement" style="--x: 505px; --y: 55px">
+              <mdw-button id="tonal-3" outlined icon="edit" shape-style="extra-large" type-style="headline-large" style="padding: 32px 68px"
+                svg-path="M772-603 602-771l56-56q23-23 56.5-23t56.5 23l56 56q23 23 24 55.5T829-660l-57 57Zm-58 59L290-120H120v-170l424-424 170 170Z" view-box="0 -960 960 960">XLarge</mdw-button>
+              </div>
+              <div class="placement" style="--x: 692px; --y: 26px">
+              <mdw-icon-button id="tonal-4" shape-style="full" filled="tonal" aria-label="Edit" style="padding: 8px 16px"
+                svg-path="M772-603 602-771l56-56q23-23 56.5-23t56.5 23l56 56q23 23 24 55.5T829-660l-57 57Zm-58 59L290-120H120v-170l424-424 170 170Z" view-box="0 -960 960 960"></mdw-icon-button>
+              </div>
+              <div class="placement" style="--x: 780px; --y: 74px">
+              <mdw-icon-button id="tonal-5" shape-style="extra-large" filled="tonal" aria-label="Edit" style="font-size: 32px; padding: 32px 16px"
+                svg-path="M772-603 602-771l56-56q23-23 56.5-23t56.5 23l56 56q23 23 24 55.5T829-660l-57 57Zm-58 59L290-120H120v-170l424-424 170 170Z" view-box="0 -960 960 960"></mdw-icon-button>
+              </div>
+              <div class="placement" style="--x: 936px; --y: 59px">
+              <mdw-button id="filled-1" filled icon="edit" type-style="title-large" style="padding: 32px; border-radius: 999px"
+                svg-path="M772-603 602-771l56-56q23-23 56.5-23t56.5 23l56 56q23 23 24 55.5T829-660l-57 57Zm-58 59L290-120H120v-170l424-424 170 170Z" view-box="0 -960 960 960">Large</mdw-button>
+              </div>
+              <div class="placement" style="--x: 45px; --y: 102px">
+              <mdw-icon-button id="tonal-6" shape-style="full" filled="tonal" aria-label="Edit" style="padding-inline: 4px"
+                svg-path="M772-603 602-771l56-56q23-23 56.5-23t56.5 23l56 56q23 23 24 55.5T829-660l-57 57Zm-58 59L290-120H120v-170l424-424 170 170Z" view-box="0 -960 960 960"></mdw-icon-button>
+              </div>
+              <div class="placement" style="--x: 175px; --y: 120px">
+              <mdw-icon-button id="filled-2" shape-style="full" filled aria-label="Edit" style="font-size: 32px; padding: 32px 48px; border-radius: 999px"
+                svg-path="M772-603 602-771l56-56q23-23 56.5-23t56.5 23l56 56q23 23 24 55.5T829-660l-57 57Zm-58 59L290-120H120v-170l424-424 170 170Z" view-box="0 -960 960 960"></mdw-icon-button>
+              </div>
+              <div class="placement" style="--x: 306px; --y: 117px"><mdw-button id="tonal-7" filled="tonal" type-style="title-medium" style="padding: 16px 24px; border-radius: 999px">Medium</mdw-button></div>
+              <div class="placement" style="--x: 505px; --y: 161px">
+              <mdw-icon-button id="filled-3" shape-style="medium" filled aria-label="Edit" style="padding: 16px 24px"
+                svg-path="M772-603 602-771l56-56q23-23 56.5-23t56.5 23l56 56q23 23 24 55.5T829-660l-57 57Zm-58 59L290-120H120v-170l424-424 170 170Z" view-box="0 -960 960 960"></mdw-icon-button>
+              </div>
+              <div class="placement" style="--x: 665px; --y: 168px"><mdw-button id="tonal-8" shape-style="full" filled="tonal" type-style="title-large" style="padding: 32px 48px; border-radius: 999px">Large</mdw-button></div>
+              <div class="placement" style="--x: 872px; --y: 204px">
+              <mdw-icon-button id="outlined-2" shape-style="full" outlined aria-label="Edit" style="font-size: 40px; padding: 48px 72px; border-radius: 999px"
+                svg-path="M772-603 602-771l56-56q23-23 56.5-23t56.5 23l56 56q23 23 24 55.5T829-660l-57 57Zm-58 59L290-120H120v-170l424-424 170 170Z" view-box="0 -960 960 960"></mdw-icon-button>
+              </div>
+              <div class="placement" style="--x: 994px; --y: 160px">
+              <mdw-icon-button id="tonal-9" shape-style="full" filled="tonal" aria-label="Edit"
+                svg-path="M772-603 602-771l56-56q23-23 56.5-23t56.5 23l56 56q23 23 24 55.5T829-660l-57 57Zm-58 59L290-120H120v-170l424-424 170 170Z" view-box="0 -960 960 960"></mdw-icon-button>
+              </div>
+              <div class="placement" style="--x: 374px; --y: 191px">
+              <mdw-button id="outlined-3" outlined icon="edit" type-style="title-medium" style="padding: 16px 24px; border-radius: 999px"
+                svg-path="M772-603 602-771l56-56q23-23 56.5-23t56.5 23l56 56q23 23 24 55.5T829-660l-57 57Zm-58 59L290-120H120v-170l424-424 170 170Z" view-box="0 -960 960 960">Medium</mdw-button>
+              </div>
+              <div class="placement" style="--x: 505px; --y: 222px">
+              <mdw-icon-button id="tonal-10" shape-style="full" filled="tonal" aria-label="Edit" style="font-size: 18px; padding: 8px 6px"
+                svg-path="M772-603 602-771l56-56q23-23 56.5-23t56.5 23l56 56q23 23 24 55.5T829-660l-57 57Zm-58 59L290-120H120v-170l424-424 170 170Z" view-box="0 -960 960 960"></mdw-icon-button>
+              </div>
+              <div class="placement" style="--x: 158px; --y: 245px">
+              <mdw-button id="tonal-11" filled="tonal" icon="edit" type-style="headline-large" style="padding: 40px 64px; border-radius: 999px"
+                svg-path="M772-603 602-771l56-56q23-23 56.5-23t56.5 23l56 56q23 23 24 55.5T829-660l-57 57Zm-58 59L290-120H120v-170l424-424 170 170Z" view-box="0 -960 960 960">XL</mdw-button>
+              </div>
+              <div class="placement" style="--x: 379px; --y: 263px">
+              <mdw-button id="filled-4" filled icon="edit" shape-style="medium"
+                svg-path="M772-603 602-771l56-56q23-23 56.5-23t56.5 23l56 56q23 23 24 55.5T829-660l-57 57Zm-58 59L290-120H120v-170l424-424 170 170Z" view-box="0 -960 960 960">Small</mdw-button>
+              </div>
+              <div class="placement" style="--x: 505px; --y: 279px">
+              <mdw-icon-button id="tonal-12" shape-style="full" filled="tonal" aria-label="Edit" style="padding: 8px 24px"
+                svg-path="M772-603 602-771l56-56q23-23 56.5-23t56.5 23l56 56q23 23 24 55.5T829-660l-57 57Zm-58 59L290-120H120v-170l424-424 170 170Z" view-box="0 -960 960 960"></mdw-icon-button>
+              </div>
+              <div class="placement" style="--x: 635px; --y: 262px"><mdw-button id="outlined-4" outlined shape-style="medium" type-style="title-medium" style="padding: 16px 24px">Medium</mdw-button></div>
+              <div class="placement" style="--x: 740px; --y: 259px">
+              <mdw-icon-button id="tonal-13" shape-style="full" filled="tonal" aria-label="Edit"
+                svg-path="M772-603 602-771l56-56q23-23 56.5-23t56.5 23l56 56q23 23 24 55.5T829-660l-57 57Zm-58 59L290-120H120v-170l424-424 170 170Z" view-box="0 -960 960 960"></mdw-icon-button>
+              </div>
+              <div class="placement" style="--x: 982px; --y: 277px"><mdw-button id="filled-5" filled shape-style="medium" style="padding: 4px 12px">XSmall</mdw-button></div>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="../../comparison.js"></script>
+</body>
+
+</html>

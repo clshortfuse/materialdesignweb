@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Material 3 Buttons — buttons-guidelines-img-003</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <link rel="stylesheet" href="../../../theme.css" />
+  <link rel="stylesheet" href="../../comparison.css" />
+  <link rel="stylesheet" href="buttons-guidelines-usage-001.css" data-material3-fixture-style />
+  <script src="../../../demo.min.js"></script>
+</head>
+
+<body>
+  <!--
+    Material source: https://m3.material.io/components/buttons/guidelines
+    Media ID: buttons-guidelines-img-003
+    Official asset: mmlqpykn-04-don't.png, 1352x840 at 2x density
+    SHA-256: 80ecab5bfec4393eb72b9ae152b0830509a4b04fc9ee6b7eca731e6f44fc1972
+  -->
+  <main class="review">
+    <header class="review-header">
+      <div>
+        <h1 class="review-heading">Avoid button clutter</h1>
+        <p class="review-source">
+          <a href="../../../material3/">All comparisons</a>
+          · Material 3 source:
+          <a href="https://m3.material.io/components/buttons/guidelines">Buttons guidelines</a>
+          · <code>buttons-guidelines-img-003</code>
+        </p>
+      </div>
+      <nav class="review-controls" aria-label="Comparison mode">
+        <button type="button" data-mode="side-by-side" aria-pressed="true">Side by side</button>
+        <button type="button" data-mode="overlay" aria-pressed="false">Overlay</button>
+        <button type="button" data-mode="recreation" aria-pressed="false">Recreation only</button>
+      </nav>
+    </header>
+
+    <section class="comparison" data-material3-comparison data-mode="side-by-side" data-preview-scale
+      style="--preview-inline-size: 507px; --preview-block-size: 315px; --preview-scale: 0.75;"
+      aria-label="Official reference and MDW recreation">
+      <label class="opacity-control">Reference opacity
+        <input type="range" min="0" max="1" value="0.5" step="0.05" /><output>50%</output>
+      </label>
+      <div class="comparison-stage">
+        <figure class="comparison-panel reference-panel">
+          <figcaption>Official Material 3 reference (75% scale)</figcaption>
+          <div class="comparison-visual">
+            <img class="reference-image comparison-visual-content"
+              src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmlqpykn-04-don't.png?alt=media&amp;token=b9cd6a77-a1a5-41ce-8a05-fdbe66bb0c4b"
+              width="676" height="420" alt="Official example cluttered with three buttons" />
+          </div>
+        </figure>
+        <figure class="comparison-panel recreation-panel">
+          <figcaption>MaterialDesignWeb recreation (75% scale)</figcaption>
+          <div class="comparison-visual">
+            <mdw-box id="fixture" row class="comparison-visual-content"
+              data-material3-media-id="buttons-guidelines-img-003" data-usage-example="dont"
+              aria-label="Cluttered button usage example">
+              <mdw-box class="side-rail start" aria-hidden="true"></mdw-box>
+              <mdw-box class="edge-strip start" aria-hidden="true"></mdw-box>
+              <mdw-box class="content-pane">
+                <mdw-list class="order-list" density="3" gap="4" flex-none aria-label="Order items">
+                  <mdw-list-item color="surface-container" ink="on-surface" shape-style="full" flex-none>
+                    <mdw-box class="quantity" slot="leading" x="center">
+                      <mdw-body size="medium" text-padding="0">1</mdw-body>
+                    </mdw-box>
+                    <mdw-body text-padding="0">Spicy arugula salad</mdw-body>
+                    <mdw-body slot="trailing" size="small" text-padding="0">$6.00</mdw-body>
+                  </mdw-list-item>
+                  <mdw-list-item color="surface-container" ink="on-surface" shape-style="full" flex-none>
+                    <mdw-box class="quantity" slot="leading" x="center">
+                      <mdw-body size="medium" text-padding="0">4</mdw-body>
+                    </mdw-box>
+                    <mdw-body text-padding="0">Pork buns</mdw-body>
+                    <mdw-body slot="trailing" size="small" text-padding="0">$12.95</mdw-body>
+                  </mdw-list-item>
+                  <mdw-list-item color="surface-container" ink="on-surface" shape-style="full" flex-none>
+                    <mdw-box class="quantity" slot="leading" x="center">
+                      <mdw-body size="medium" text-padding="0">1</mdw-body>
+                    </mdw-box>
+                    <mdw-body text-padding="0">Waffle</mdw-body>
+                    <mdw-body slot="trailing" size="small" text-padding="0">$8.95</mdw-body>
+                  </mdw-list-item>
+                </mdw-list>
+                <mdw-box class="order-summary">
+                  <mdw-box class="delivery-fee" row x="between">
+                    <mdw-body text-padding="0">Delivery fee</mdw-body>
+                    <mdw-body ink="on-surface-variant" text-padding="0">Free</mdw-body>
+                  </mdw-box>
+                  <mdw-box class="order-total" row x="between" type-style="headline-small">
+                    <mdw-box>Total</mdw-box><mdw-box>$27.90</mdw-box>
+                  </mdw-box>
+                </mdw-box>
+                <mdw-box class="actions" row x="end">
+                  <mdw-button id="action-1" filled onclick="alert('Edit order')">Edit order</mdw-button>
+                  <mdw-button id="action-2" filled onclick="alert('Save order')">Save</mdw-button>
+                  <mdw-button id="action-3" filled onclick="alert('Place order')">Place order</mdw-button>
+                </mdw-box>
+              </mdw-box>
+              <mdw-box class="edge-strip end" aria-hidden="true"></mdw-box>
+              <mdw-box class="side-rail end" aria-hidden="true"></mdw-box>
+            </mdw-box>
+          </div>
+        </figure>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="../../comparison.js"></script>
+</body>
+
+</html>

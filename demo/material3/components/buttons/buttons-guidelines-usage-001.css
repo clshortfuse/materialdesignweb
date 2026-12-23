@@ -1,0 +1,152 @@
+/* stylelint-disable order/properties-order, selector-max-compound-selectors --
+  The declarations are grouped by the fixture's visual composition. */
+#fixture {
+  --mdw-color__on-primary: 20, 18, 24;
+  --mdw-color__on-surface: 230, 225, 229;
+  --mdw-color__on-surface-variant: 202, 196, 208;
+  --mdw-color__primary: 204, 182, 255;
+  --mdw-color__surface-container: 33, 31, 36;
+  --mdw-shape__full: 34px;
+
+  box-sizing: border-box;
+  inline-size: 676px;
+  block-size: 420px;
+  overflow: hidden;
+
+  background: rgb(20, 18, 24);
+  color: rgb(230, 225, 229);
+  color-scheme: dark;
+  direction: ltr;
+
+  font-family: Roboto, Arial, sans-serif;
+  letter-spacing: 0;
+}
+
+.side-rail {
+  flex: none;
+
+  inline-size: 122px;
+  block-size: 420px;
+
+  background: rgb(69, 69, 89);
+}
+
+.edge-strip {
+  flex: none;
+
+  inline-size: 12px;
+  block-size: 420px;
+}
+
+.edge-strip.start {
+  background: linear-gradient(to right,
+    rgb(68, 68, 88) 0 1px,
+    rgb(73, 73, 92) 1px 2px,
+    rgb(103, 101, 117) 2px 3px,
+    rgb(108, 106, 121) 3px 9px,
+    rgb(98, 96, 110) 9px 10px,
+    rgb(29, 27, 34) 10px 11px,
+    rgb(19, 17, 23) 11px 12px);
+}
+
+.edge-strip.end {
+  background: linear-gradient(to right,
+    rgb(19, 17, 23) 0 1px,
+    rgb(29, 27, 34) 1px 2px,
+    rgb(98, 96, 110) 2px 3px,
+    rgb(108, 106, 121) 3px 9px,
+    rgb(103, 101, 117) 9px 10px,
+    rgb(73, 73, 92) 10px 11px,
+    rgb(68, 68, 88) 11px 12px);
+}
+
+.content-pane {
+  flex: none;
+
+  inline-size: 408px;
+  block-size: 420px;
+}
+
+.order-list {
+  inline-size: 408px;
+  block-size: 226px;
+  padding-block: 14px 0;
+  padding-inline: 7px;
+}
+
+.quantity {
+  inline-size: 39px;
+}
+
+.order-summary {
+  flex: none;
+  gap: 10px;
+
+  box-sizing: border-box;
+  inline-size: 408px;
+  block-size: 90px;
+  padding-block-start: 24px;
+  padding-inline: 23px 22px;
+}
+
+.delivery-fee {
+  block-size: 24px;
+
+  color: rgb(230, 225, 229);
+}
+
+.order-total {
+  color: rgb(230, 225, 229);
+}
+
+#fixture .actions {
+  flex: none;
+  gap: 11px;
+
+  box-sizing: border-box;
+  inline-size: 408px;
+  block-size: 104px;
+  padding-inline-end: 24px;
+}
+
+#fixture[data-usage-example="do"] .actions {
+  padding-block-start: 26px;
+}
+
+#fixture[data-usage-example="dont"] .actions {
+  padding-block-start: 23px;
+  padding-inline-end: 22px;
+}
+
+#fixture mdw-button {
+  --mdw-shape__size: 999px;
+
+  box-sizing: border-box;
+  block-size: 52px;
+  padding-block: 0;
+  padding-inline: 22px;
+
+  background: rgb(204, 182, 255);
+  color: rgb(20, 18, 24);
+
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  text-transform: none;
+}
+
+#fixture[data-usage-example="do"] mdw-button {
+  inline-size: 133px;
+}
+
+#fixture[data-usage-example="dont"] #action-1 {
+  inline-size: 121px;
+}
+
+#fixture[data-usage-example="dont"] #action-2 {
+  inline-size: 87px;
+}
+
+#fixture[data-usage-example="dont"] #action-3 {
+  inline-size: 133px;
+}

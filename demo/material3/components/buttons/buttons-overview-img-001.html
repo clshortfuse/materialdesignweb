@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Material 3 Buttons — buttons-overview-img-001</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <link rel="stylesheet" href="../../../theme.css" />
+  <link rel="stylesheet" href="../../comparison.css" />
+  <script src="../../../demo.min.js"></script>
+  <style data-material3-fixture-style>
+    #fixture {
+      --mdw-color__on-primary: 255, 255, 255;
+      --mdw-color__on-secondary-container: 68, 69, 89;
+      --mdw-color__on-surface: 50, 47, 53;
+      --mdw-color__on-surface-variant: 73, 69, 78;
+      --mdw-color__outline: 121, 116, 126;
+      --mdw-color__primary: 103, 84, 150;
+      --mdw-color__secondary-container: 226, 224, 249;
+      --mdw-color__surface-container-low: 245, 239, 247;
+
+      position: relative;
+
+      box-sizing: border-box;
+      inline-size: 502px;
+      block-size: 300px;
+      overflow: hidden;
+
+      background: rgb(248, 242, 250);
+      color-scheme: light;
+      direction: ltr;
+    }
+
+    #fixture mdw-button {
+      position: absolute;
+      transform: translateX(-50%);
+    }
+
+    #fixture mdw-button:is([elevated], [filled], [outlined]) {
+      padding-inline: 16px;
+    }
+
+    #filled {
+      inset-block-start: 90px;
+      inset-inline-start: 130px;
+    }
+
+    #tonal {
+      inset-block-start: 90px;
+      inset-inline-start: 240px;
+    }
+
+    #elevated {
+      inset-block-start: 90px;
+      inset-inline-start: 362px;
+    }
+
+    #outlined {
+      inset-block-start: 174px;
+      inset-inline-start: 192px;
+    }
+
+    #text {
+      inset-block-start: 174px;
+      inset-inline-start: 310px;
+    }
+  </style>
+</head>
+
+<body>
+  <!--
+    Material source: https://m3.material.io/components/buttons/overview
+    Media ID: buttons-overview-img-001
+    Official asset: mmm1vtk3-05.png, 1004x600 at 2x density
+    SHA-256: 6ee2278090418ff10dbf03faa83fce8af541a39d571f09a3d0dced683b6fb4ed
+  -->
+  <main class="review">
+    <header class="review-header">
+      <div>
+        <h1 class="review-heading">Rounded button styles</h1>
+        <p class="review-source">
+          <a href="../../../material3/">All comparisons</a>
+          ·
+          Material 3 source:
+          <a href="https://m3.material.io/components/buttons/overview">Buttons overview</a>
+          · <code>buttons-overview-img-001</code>
+        </p>
+      </div>
+
+      <nav class="review-controls" aria-label="Comparison mode">
+        <button type="button" data-mode="side-by-side" aria-pressed="true">Side by side</button>
+        <button type="button" data-mode="overlay" aria-pressed="false">Overlay</button>
+        <button type="button" data-mode="recreation" aria-pressed="false">Recreation only</button>
+      </nav>
+    </header>
+
+    <section class="comparison" data-material3-comparison data-mode="side-by-side"
+      aria-label="Official reference and MDW recreation">
+      <label class="opacity-control">
+        Reference opacity
+        <input type="range" min="0" max="1" value="0.5" step="0.05" />
+        <output>50%</output>
+      </label>
+
+      <div class="comparison-stage">
+        <figure class="comparison-panel reference-panel">
+          <figcaption>Official Material 3 reference</figcaption>
+          <img class="reference-image"
+            src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmm1vtk3-05.png?alt=media&amp;token=1f0e0136-6117-4e71-8d6c-d006b6ef3804"
+            width="502" height="300" alt="Official Material 3 sample showing five rounded button styles" />
+        </figure>
+
+        <figure class="comparison-panel recreation-panel">
+          <figcaption>MaterialDesignWeb recreation</figcaption>
+          <div id="fixture" data-material3-media-id="buttons-overview-img-001" inert
+            aria-label="Material 3 rounded button styles reference recreation">
+            <mdw-button id="filled" filled>Filled</mdw-button>
+            <mdw-button id="tonal" filled="tonal">Tonal</mdw-button>
+            <mdw-button id="elevated" elevated>Elevated</mdw-button>
+            <mdw-button id="outlined" outlined>Outlined</mdw-button>
+            <mdw-button id="text">Text</mdw-button>
+          </div>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="../../comparison.js"></script>
+</body>
+
+</html>

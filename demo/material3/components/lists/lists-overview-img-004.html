@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Material 3 Lists — lists-overview-img-004</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <link rel="stylesheet" href="../../../theme.css" />
+  <link rel="stylesheet" href="../../comparison.css" />
+  <script src="../../../demo.min.js"></script>
+  <style data-material3-fixture-style>
+    #fixture {
+      --mdw-color__on-surface: 50, 47, 53;
+      --mdw-color__on-surface-variant: 73, 69, 78;
+      --mdw-color__surface-container: 242, 236, 244;
+
+      box-sizing: border-box;
+      inline-size: 502px;
+      block-size: 372px;
+      overflow: hidden;
+      padding-block-start: 54px;
+
+      background: rgb(226, 224, 249);
+      color: rgb(var(--mdw-color__on-surface));
+      color-scheme: light;
+      direction: ltr;
+    }
+
+    .baseline-list {
+      inline-size: 360px;
+      margin-inline: auto;
+    }
+    .image-placeholder {
+      flex: none;
+      inline-size: 56px;
+      block-size: 56px;
+      border: 1px solid rgb(196, 192, 200);
+      border-radius: 4px;
+      background: rgb(235, 230, 237);
+      color: rgb(198, 193, 201);
+      font: 28px/1 sans-serif;
+    }
+  </style>
+</head>
+
+<body>
+  <!--
+    Material source: https://m3.material.io/components/lists/overview
+    Media ID: lists-overview-img-004
+    Official asset: mi8q2xsp-04.png, 1004x744 at 2x density
+    SHA-256: 7e2f4f915b8ad5bf153a3287147cc62546c9bf4e22514ad8f8b60600c9abbc7b
+  -->
+  <main class="review">
+    <header class="review-header">
+      <div>
+        <h1 class="review-heading">Standardized baseline list heights</h1>
+        <p class="review-source">
+          <a href="../../../material3/">All comparisons</a>
+          · Material 3 source:
+          <a href="https://m3.material.io/components/lists/overview">Lists overview</a>
+          · <code>lists-overview-img-004</code>
+        </p>
+      </div>
+      <nav class="review-controls" aria-label="Comparison mode">
+        <button type="button" data-mode="side-by-side" aria-pressed="true">Side by side</button>
+        <button type="button" data-mode="overlay" aria-pressed="false">Overlay</button>
+        <button type="button" data-mode="recreation" aria-pressed="false">Recreation only</button>
+      </nav>
+    </header>
+
+    <section class="comparison" data-material3-comparison data-mode="side-by-side"
+      aria-label="Official reference and MDW recreation">
+      <label class="opacity-control">Reference opacity
+        <input type="range" min="0" max="1" value="0.5" step="0.05" /><output>50%</output>
+      </label>
+      <div class="comparison-stage">
+        <figure class="comparison-panel reference-panel">
+          <figcaption>Official Material 3 reference</figcaption>
+          <div class="comparison-visual">
+            <img class="reference-image comparison-visual-content"
+              src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmi8q2xsp-04.png?alt=media&amp;token=df0c89b9-3118-4fad-bd02-8b9bd51cc98f"
+              width="502" height="372" alt="Official M3 baseline lists with standardized one-, two-, and three-line heights" />
+          </div>
+        </figure>
+        <figure class="comparison-panel recreation-panel">
+          <figcaption>MaterialDesignWeb recreation</figcaption>
+          <div class="comparison-visual">
+            <mdw-box id="fixture" class="comparison-visual-content"
+              data-material3-media-id="lists-overview-img-004"
+              aria-label="Baseline list height examples">
+              <mdw-list class="baseline-list" padding="0" gap="24" aria-label="List height examples">
+                <mdw-list-item class="three-line" lines="3" avatar="A" checkbox="trailing" selected
+                  supporting="Supporting text that is long enough&#10;to fill up multiple lines" color="surface-container">3-line item with checkbox</mdw-list-item>
+                <mdw-list-item class="two-line" lines="2" supporting="Supporting text" color="surface-container">
+                  <mdw-box class="image-placeholder" slot="leading" x="center" y="center" aria-hidden="true">◆</mdw-box>
+                  2-line item with image
+                </mdw-list-item>
+                <mdw-list-item class="one-line" icon="person_outline" color="surface-container">1-line item</mdw-list-item>
+              </mdw-list>
+            </mdw-box>
+          </div>
+        </figure>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="../../comparison.js"></script>
+</body>
+
+</html>

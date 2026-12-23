@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Material 3 drawer count</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="../../../theme.css">
+  <link rel="stylesheet" href="../../comparison.css">
+  <script src="../../../demo.min.js"></script>
+  <style data-material3-fixture-style>
+    #fixture {
+      position: relative;
+      box-sizing: border-box;
+      inline-size: 1024px;
+      block-size: 490px;
+      overflow: hidden;
+      background: rgb(232, 222, 248);
+      color-scheme: light;
+      direction: ltr;
+    }
+    .screen { position: absolute; inset: 100px 84px 0; overflow: hidden; border-radius: 24px 24px 0 0; background: rgb(166, 164, 169); }
+    .drawer { position: absolute; inset: 8px auto 0 8px; }
+    .callout { position: absolute; display: grid; place-items: center; inline-size: 24px; block-size: 32px; border-radius: 99px; background: rgb(50, 47, 53); color: white; font: 12px/1 sans-serif; }
+    .callout::after { content: ''; position: absolute; inset-block-start: 32px; inset-inline-start: 50%; block-size: 65px; border-inline-start: 1px dotted rgb(50, 47, 53); }
+    .one { inset: 57px auto auto 96px; } .two { inset: 57px auto auto 132px; } .three { inset: 57px auto auto 168px; }
+    .four { inset: 57px auto auto 309px; } .five { inset: 57px auto auto 400px; } .six { inset: 300px 42px auto auto; } .seven { inset: 187px auto auto 55px; }
+  </style>
+</head>
+<body>
+  <!-- Material source: https://m3.material.io/components/navigation-drawer/specs
+       SHA-256: ecae13e67a81ad70c511251b373e612a695395c353413e51376adb53b668a4b0 -->
+  <main class="review">
+    <h1>Navigation drawer trailing count</h1>
+    <p><a href="https://m3.material.io/components/navigation-drawer/specs">Material navigation drawer specification</a></p>
+    <div data-material3-comparison>
+      <div id="fixture" data-material3-media-id="badges-specs-img-002" inert>
+        <div class="screen">
+          <div class="drawer">
+            <mdw-nav-drawer fixed open auto-open="0" auto-close="-1" fixed-breakpoint="0" headline="Mail">
+              <mdw-nav-drawer-item active badge="24">Inbox</mdw-nav-drawer-item>
+              <mdw-nav-drawer-item>Outbox</mdw-nav-drawer-item>
+              <mdw-nav-drawer-item>Favorites</mdw-nav-drawer-item>
+              <mdw-nav-drawer-item>Trash</mdw-nav-drawer-item>
+              <hr>
+              <span>Labels</span>
+              <mdw-nav-drawer-item>Label</mdw-nav-drawer-item>
+            </mdw-nav-drawer>
+          </div>
+        </div>
+        <span class="callout one">1</span><span class="callout two">2</span><span class="callout three">3</span>
+        <span class="callout four">4</span><span class="callout five">5</span><span class="callout six">6</span><span class="callout seven">7</span>
+      </div>
+    </div>
+  </main>
+  <script>
+    const icon = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#49454f" d="M4 5h16v14H4zM6 7v8h4l1 2h2l1-2h4V7z"/></svg>')}`;
+    document.querySelectorAll('#fixture mdw-nav-drawer-item').forEach((element) => element.setAttribute('src', icon));
+  </script>
+</body>
+</html>

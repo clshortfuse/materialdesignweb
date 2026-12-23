@@ -1,0 +1,25 @@
+#fixture {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 1024px;
+  block-size: 300px;
+  overflow: hidden;
+  background-color: rgb(248, 242, 250);
+  color-scheme: light;
+  direction: ltr;
+}
+
+#fixture.dotted {
+  background-color: rgb(254, 247, 255);
+  background-image: radial-gradient(circle, rgb(173, 167, 176) 0.5px, transparent 0.75px);
+  background-size: 8px 8px;
+  background-position: 6px 5px;
+}
+
+#fixture.radios { background: rgb(248, 242, 250); }
+
+#fixture.switches { gap: 164px; }
+#fixture.checkboxes { gap: 87px; }
+#fixture.radios { gap: 70px; }

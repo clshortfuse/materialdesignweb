@@ -19,6 +19,7 @@
     "@rollup/plugin-node-resolve": "^15.3.1",
     "@rollup/plugin-terser": "^0.4.4",
     "@stylistic/stylelint-plugin": "^3.1.2",
+    "@tesseract.js-data/eng": "^1.0.0",
     "@types/clean-css": "^4.2.11",
     "@types/html-minifier-terser": "^7.0.2",
     "@types/mocha": "^10.0.10",
@@ -55,6 +56,7 @@
     "stylelint-no-unsupported-browser-features": "^8.0.4",
     "stylelint-order": "^6.0.4",
     "stylelint-use-logical-spec": "^5.0.1",
+    "tesseract.js": "^7.0.0",
     "typescript": "^5.7.3"
   },
   "exports": {
@@ -136,6 +138,7 @@
   "scripts": {
     "cem": "node scripts/cem-generate.js && node scripts/cem-vscode.js",
     "quality:bundle": "node scripts/bundle-budget.js",
+    "material3:check": "node scripts/material3-check.js",
     "demo:rollup": "rollup -c build/rollup.config.js demo/demo.js --dir=demo --compact",
     "build:index": "node build/esbuild.js index.js --outdir=dist --minify --metafile --production --format=iife",
     "build:demo:css": "node bin/mdw-css.js --custom=yellow,orange:orange,green:0f0,alias:aqua | npx esbuild --minify --loader=css > demo/theme.css",
@@ -168,6 +171,9 @@
     "test:webkit": "web-test-runner \"test/**/*.test.js\" --node-resolve --playwright --browsers webkit",
     "test:screenshot": "web-test-runner \"test/screenshot/**/*.test.js\" --node-resolve --playwright --browsers chromium firefox webkit --concurrency 1",
     "test:theme-reset": "node --test test/theme-reset.test.mjs",
+    "test:material3-catalog": "node --test test/material3-catalog.test.mjs",
+    "test:material3-fixtures": "node --test test/material3-card-fixture.test.mjs test/material3-selection-fixtures.test.mjs test/material3-more-fixtures.test.mjs",
+    "test:material3-report": "node --test test/material3-report-navigation.test.mjs test/material3-pixelmatch.test.mjs",
     "test:spec": "web-test-runner \"test/spec/**/*.test.js\" --node-resolve --playwright --browsers chromium firefox webkit",
     "test:watch": "web-test-runner \"test/**/*.test.js\" --node-resolve --concurrency 1 --watch",
     "test:path": "web-test-runner --node-resolve --playwright --browsers chromium firefox webkit --concurrency 1",

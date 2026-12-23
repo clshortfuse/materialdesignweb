@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Material 3 Comparisons</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <link rel="stylesheet" href="../theme.css" />
+  <script src="../demo.min.js"></script>
+  <style>
+    html,
+    body {
+      margin: 0;
+    }
+
+    .catalog {
+      box-sizing: border-box;
+      max-inline-size: 1200px;
+      margin-inline: auto;
+      padding: 24px;
+    }
+
+    .comparison-thumbnail {
+      display: block;
+      inline-size: 100%;
+      aspect-ratio: 502 / 300;
+      object-fit: contain;
+
+      background: rgb(var(--mdw-color__surface-container));
+    }
+
+    .comparison-status {
+      color: rgb(var(--mdw-color__on-surface-variant));
+    }
+  </style>
+</head>
+
+<body>
+  <mdw-top-app-bar headline="Material 3 comparisons">
+    <mdw-icon-button slot="leading" icon="arrow_back" href="../">Back to demo</mdw-icon-button>
+  </mdw-top-app-bar>
+
+  <main class="catalog">
+    <mdw-box gap="16">
+      <mdw-body>
+        Live, public-API recreations of official Material 3 previews and samples.
+        Each comparison includes side-by-side, adjustable overlay, and recreation-only views.
+      </mdw-body>
+
+      <mdw-headline size="small" text-padding="0">Components</mdw-headline>
+      <mdw-grid gap="16" role="list" y="stretch">
+        <mdw-card outlined actionable role="listitem" href="components/switch/switch-overview-img-001.html"
+          action-label="Compare Material 3 switch states" data-material3-comparison-link="switch-overview-img-001"
+          col-span="4" col-span-12="6">
+          <img class="comparison-thumbnail" src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwa9bnl5-1.png?alt=media" width="1024" height="300" alt="Switch off and on" />
+          <mdw-box padding="16" gap="4"><mdw-title size="small" text-padding="0">Switch states</mdw-title><mdw-body size="small" text-padding="0">Switch · Overview</mdw-body><mdw-label size="small" text-padding="0" class="comparison-status">Initial recreation · visual fidelity unverified</mdw-label></mdw-box>
+        </mdw-card>
+        <mdw-card outlined actionable role="listitem" href="components/checkbox/checkbox-overview-img-001.html"
+          action-label="Compare Material 3 checkbox states" data-material3-comparison-link="checkbox-overview-img-001"
+          col-span="4" col-span-12="6">
+          <img class="comparison-thumbnail" src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmcyjgb31-01.png?alt=media" width="1024" height="300" alt="Unselected, selected and indeterminate checkboxes" />
+          <mdw-box padding="16" gap="4"><mdw-title size="small" text-padding="0">Checkbox states</mdw-title><mdw-body size="small" text-padding="0">Checkbox · Overview</mdw-body><mdw-label size="small" text-padding="0" class="comparison-status">Initial recreation · hover and cursor not reproduced</mdw-label></mdw-box>
+        </mdw-card>
+        <mdw-card outlined actionable role="listitem" href="components/radio/radio-overview-img-001.html"
+          action-label="Compare Material 3 radio button states" data-material3-comparison-link="radio-overview-img-001"
+          col-span="4" col-span-12="6">
+          <img class="comparison-thumbnail" src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmc92gkg1-01.png?alt=media" width="1024" height="300" alt="Selected and unselected radio buttons" />
+          <mdw-box padding="16" gap="4"><mdw-title size="small" text-padding="0">Radio button states</mdw-title><mdw-body size="small" text-padding="0">Radio · Overview</mdw-body><mdw-label size="small" text-padding="0" class="comparison-status">Initial recreation · visual fidelity unverified</mdw-label></mdw-box>
+        </mdw-card>
+        <mdw-card outlined actionable role="listitem"
+          href="components/cards/cards-overview-img-001.html"
+          action-label="Compare elevated, filled and outlined Material 3 cards"
+          data-material3-comparison-link="cards-overview-img-001"
+          col-span="4" col-span-12="6">
+          <img class="comparison-thumbnail"
+            src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwuilyza-1.png?alt=media"
+            width="1024" height="300" alt="Elevated, filled and outlined cards" />
+          <mdw-box padding="16" gap="4">
+            <mdw-title size="small" text-padding="0">Three card variants</mdw-title>
+            <mdw-body size="small" text-padding="0">Cards · Overview</mdw-body>
+            <mdw-label size="small" text-padding="0" class="comparison-status">
+              Initial recreation · visual fidelity unverified
+            </mdw-label>
+          </mdw-box>
+        </mdw-card>
+        <mdw-card outlined actionable role="listitem"
+          href="components/lists/lists-guidelines-img-032.html"
+          action-label="Compare the Material 3 multi-action song list"
+          data-material3-comparison-link="lists-guidelines-img-032"
+          col-span="4" col-span-12="6">
+          <img class="comparison-thumbnail"
+            src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmiem2107-32.png?alt=media&amp;token=0f04fe0b-b4d8-44cc-8907-2cbd0369be87"
+            width="676" height="364" alt="Three-song list with bookmark and overflow actions" />
+          <mdw-box padding="16" gap="4">
+            <mdw-title size="small" text-padding="0">Multi-action song list</mdw-title>
+            <mdw-body size="small" text-padding="0">Lists · Guidelines</mdw-body>
+            <mdw-label size="small" text-padding="0" class="comparison-status">
+              Reproduced · manual OCR review recorded · known visual gaps
+            </mdw-label>
+          </mdw-box>
+        </mdw-card>
+
+        <mdw-card outlined actionable role="listitem"
+          href="components/lists/lists-overview-img-002.html"
+          action-label="Compare original and expressive Material 3 list selection"
+          data-material3-comparison-link="lists-overview-img-002"
+          col-span="4" col-span-12="6">
+          <img class="comparison-thumbnail"
+            src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmi8pwbjv-02.png?alt=media&amp;token=dc992ed3-06fd-4d06-aaab-249562097efc"
+            width="676" height="300" alt="Original and expressive highlighted task lists" />
+          <mdw-box padding="16" gap="4">
+            <mdw-title size="small" text-padding="0">Expressive list selection</mdw-title>
+            <mdw-body size="small" text-padding="0">Lists · Overview</mdw-body>
+            <mdw-label size="small" text-padding="0" class="comparison-status">
+              Reproduced · manual OCR review recorded · known visual gaps
+            </mdw-label>
+          </mdw-box>
+        </mdw-card>
+
+        <mdw-card outlined actionable role="listitem"
+          href="components/lists/lists-overview-img-004.html"
+          action-label="Compare standardized Material 3 baseline list heights"
+          data-material3-comparison-link="lists-overview-img-004"
+          col-span="4" col-span-12="6">
+          <img class="comparison-thumbnail"
+            src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmi8q2xsp-04.png?alt=media&amp;token=df0c89b9-3118-4fad-bd02-8b9bd51cc98f"
+            width="502" height="372" alt="Baseline one-, two-, and three-line list heights" />
+          <mdw-box padding="16" gap="4">
+            <mdw-title size="small" text-padding="0">Standardized baseline heights</mdw-title>
+            <mdw-body size="small" text-padding="0">Lists · Overview</mdw-body>
+            <mdw-label size="small" text-padding="0" class="comparison-status">
+              Reproduced · known visual gaps
+            </mdw-label>
+          </mdw-box>
+        </mdw-card>
+
+        <mdw-card outlined actionable role="listitem"
+          href="components/buttons/buttons-guidelines-img-002.html"
+          action-label="Compare the recommended Material 3 Buttons usage example"
+          data-material3-comparison-link="buttons-guidelines-img-002"
+          col-span="4" col-span-12="6">
+          <img class="comparison-thumbnail"
+            src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmlqpj6e-03-do.png?alt=media&amp;token=44ffcad0-9941-40c9-b81c-ed3a24c3da63"
+            width="676" height="420" alt="Recommended interface with one prominent action button" />
+          <mdw-box padding="16" gap="4">
+            <mdw-title size="small" text-padding="0">Use buttons for discrete actions</mdw-title>
+            <mdw-body size="small" text-padding="0">Buttons · Guidelines · Do</mdw-body>
+            <mdw-label size="small" text-padding="0" class="comparison-status">
+              Reproduced · known gaps
+            </mdw-label>
+          </mdw-box>
+        </mdw-card>
+
+        <mdw-card outlined actionable role="listitem"
+          href="components/buttons/buttons-guidelines-img-003.html"
+          action-label="Compare the discouraged Material 3 Buttons usage example"
+          data-material3-comparison-link="buttons-guidelines-img-003"
+          col-span="4" col-span-12="6">
+          <img class="comparison-thumbnail"
+            src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmlqpykn-04-don't.png?alt=media&amp;token=b9cd6a77-a1a5-41ce-8a05-fdbe66bb0c4b"
+            width="676" height="420" alt="Discouraged interface cluttered with three action buttons" />
+          <mdw-box padding="16" gap="4">
+            <mdw-title size="small" text-padding="0">Avoid button clutter</mdw-title>
+            <mdw-body size="small" text-padding="0">Buttons · Guidelines · Don't</mdw-body>
+            <mdw-label size="small" text-padding="0" class="comparison-status">
+              Reproduced · known gaps
+            </mdw-label>
+          </mdw-box>
+        </mdw-card>
+
+        <mdw-card outlined actionable role="listitem"
+          href="components/buttons/buttons-guidelines-img-001.html"
+          action-label="Compare the Material 3 Buttons guidelines hero"
+          data-material3-comparison-link="buttons-guidelines-img-001"
+          col-span="4" col-span-12="6">
+          <img class="comparison-thumbnail"
+            src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmlqkp7g-01.png?alt=media&amp;token=c1c12c3d-5ace-487d-b762-40d02f56a986"
+            width="1024" height="300" alt="Buttons and icon buttons in many shapes, styles, and sizes" />
+          <mdw-box padding="16" gap="4">
+            <mdw-title size="small" text-padding="0">Many shapes and sizes</mdw-title>
+            <mdw-body size="small" text-padding="0">Buttons · Guidelines</mdw-body>
+            <mdw-label size="small" text-padding="0" class="comparison-status">
+              Reproduced · known gaps
+            </mdw-label>
+          </mdw-box>
+        </mdw-card>
+
+        <mdw-card outlined actionable role="listitem"
+          href="components/buttons/buttons-overview-img-003.html"
+          action-label="Compare Material 3 expressive button changes"
+          data-material3-comparison-link="buttons-overview-img-003"
+          col-span="4" col-span-12="6">
+          <img class="comparison-thumbnail"
+            src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmm1tos0-03.png?alt=media&amp;token=dd50e746-4e7b-41f5-8e51-1f26afb86139"
+            width="676" height="722" alt="Four Material 3 expressive button changes" />
+          <mdw-box padding="16" gap="4">
+            <mdw-title size="small" text-padding="0">Expressive button changes</mdw-title>
+            <mdw-body size="small" text-padding="0">Buttons · Overview</mdw-body>
+            <mdw-label size="small" text-padding="0" class="comparison-status">
+              Reproduced · known gaps
+            </mdw-label>
+          </mdw-box>
+        </mdw-card>
+
+        <mdw-card outlined actionable role="listitem"
+          href="components/buttons/buttons-overview-img-002.html"
+          action-label="Compare five Material 3 button variants"
+          data-material3-comparison-link="buttons-overview-img-002"
+          col-span="4" col-span-12="6">
+          <img class="comparison-thumbnail"
+            src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmm1qv5u-01.png?alt=media&amp;token=70d30001-94b9-4bc2-a894-3b71a78dfb2e"
+            width="1024" height="300" alt="Five Material 3 button variants with numbered callouts" />
+          <mdw-box padding="16" gap="4">
+            <mdw-title size="small" text-padding="0">Five button variants</mdw-title>
+            <mdw-body size="small" text-padding="0">Buttons · Overview</mdw-body>
+            <mdw-label size="small" text-padding="0" class="comparison-status">
+              Reproduced · known gaps
+            </mdw-label>
+          </mdw-box>
+        </mdw-card>
+
+        <mdw-card outlined actionable role="listitem"
+          href="components/buttons/buttons-overview-img-001.html"
+          action-label="Compare rounded Material 3 button styles"
+          data-material3-comparison-link="buttons-overview-img-001"
+          col-span="4" col-span-12="6">
+          <img class="comparison-thumbnail"
+            src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmm1vtk3-05.png?alt=media&amp;token=1f0e0136-6117-4e71-8d6c-d006b6ef3804"
+            width="502" height="300" alt="Five rounded Material 3 button styles" />
+          <mdw-box padding="16" gap="4">
+            <mdw-title size="small" text-padding="0">Rounded button styles</mdw-title>
+            <mdw-body size="small" text-padding="0">Buttons · Overview</mdw-body>
+            <mdw-label size="small" text-padding="0" class="comparison-status">
+              Reproduced · known gaps
+            </mdw-label>
+          </mdw-box>
+        </mdw-card>
+      </mdw-grid>
+    </mdw-box>
+  </main>
+</body>
+
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Material 3 Lists — lists-guidelines-img-032</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <link rel="stylesheet" href="../../../theme.css" />
+  <link rel="stylesheet" href="../../comparison.css" />
+  <script src="../../../demo.min.js"></script>
+  <style data-material3-fixture-style>
+    #fixture {
+      --mdw-color__on-surface: 29, 27, 32;
+      --mdw-color__on-surface-variant: 73, 69, 78;
+      --mdw-color__surface: 254, 247, 255;
+      --mdw-shape__large: 16px;
+
+      box-sizing: border-box;
+      inline-size: 676px;
+      block-size: 364px;
+      overflow: hidden;
+      padding-block-start: 54px;
+      padding-inline-start: 134px;
+
+      background: rgb(198, 196, 220);
+      color: rgb(var(--mdw-color__on-surface));
+      color-scheme: light;
+      direction: ltr;
+    }
+
+    .song-list {
+      flex: none;
+
+      inline-size: 408px;
+      gap: 2px;
+    }
+
+    .album-art {
+      flex: none;
+
+      block-size: 56px;
+      inline-size: 56px;
+      overflow: hidden;
+
+      border-radius: 4px;
+    }
+
+    .album-art-one {
+      background:
+        linear-gradient(135deg, transparent 48%, rgb(200, 255, 102) 49% 62%, transparent 63%),
+        linear-gradient(45deg, rgb(0, 38, 45) 0 46%, rgb(255, 86, 120) 47% 67%, rgb(55, 25, 82) 68%);
+    }
+
+    .album-art-two {
+      background:
+        radial-gradient(circle at 68% 36%, rgb(255, 227, 98) 0 13%, transparent 14%),
+        linear-gradient(145deg, rgb(55, 14, 79) 0 45%, rgb(230, 80, 160) 46% 67%, rgb(47, 176, 192) 68%);
+    }
+
+    .album-art-three {
+      background:
+        linear-gradient(35deg, transparent 44%, rgb(231, 255, 110) 45% 57%, transparent 58%),
+        linear-gradient(135deg, rgb(18, 45, 76) 0 43%, rgb(241, 104, 74) 44% 69%, rgb(75, 25, 99) 70%);
+    }
+  </style>
+</head>
+
+<body>
+  <!--
+    Material source: https://m3.material.io/components/lists/guidelines
+    Media ID: lists-guidelines-img-032
+    Official asset: miem2107-32.png, 1352x728 at 2x density
+    SHA-256: af01840013cff7641696e0c35affba61c2b17cb9cbd6ef731c3da41008950ae1
+  -->
+  <main class="review">
+    <header class="review-header">
+      <div>
+        <h1 class="review-heading">Multi-action song list</h1>
+        <p class="review-source">
+          <a href="../../../material3/">All comparisons</a>
+          · Material 3 source:
+          <a href="https://m3.material.io/components/lists/guidelines">Lists guidelines</a>
+          · <code>lists-guidelines-img-032</code>
+        </p>
+      </div>
+      <nav class="review-controls" aria-label="Comparison mode">
+        <button type="button" data-mode="side-by-side" aria-pressed="true">Side by side</button>
+        <button type="button" data-mode="overlay" aria-pressed="false">Overlay</button>
+        <button type="button" data-mode="recreation" aria-pressed="false">Recreation only</button>
+      </nav>
+    </header>
+
+    <section class="comparison" data-material3-comparison data-mode="side-by-side"
+      aria-label="Official reference and MDW recreation">
+      <label class="opacity-control">Reference opacity
+        <input type="range" min="0" max="1" value="0.5" step="0.05" /><output>50%</output>
+      </label>
+      <div class="comparison-stage">
+        <figure class="comparison-panel reference-panel">
+          <figcaption>Official Material 3 reference (50% scale)</figcaption>
+          <div class="comparison-visual">
+            <img class="reference-image comparison-visual-content"
+              src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmiem2107-32.png?alt=media&amp;token=0f04fe0b-b4d8-44cc-8907-2cbd0369be87"
+              width="676" height="364" alt="Official three-song multi-action list" />
+          </div>
+        </figure>
+        <figure class="comparison-panel recreation-panel">
+          <figcaption>MaterialDesignWeb recreation (50% scale)</figcaption>
+          <div class="comparison-visual">
+            <mdw-box id="fixture" class="comparison-visual-content"
+              data-material3-media-id="lists-guidelines-img-032"
+              aria-label="Three-song multi-action list">
+              <mdw-list-grid class="song-list" density="-1" padding="0"
+                aria-label="Songs with playback, bookmark, and overflow actions">
+                <mdw-list-row actionable onaction="alert('Play Strangers')" lines="3"
+                  supporting="Trapezoid&#10;Warped Speed" color="surface" shape-style="large">
+                  <mdw-box slot="leading" class="album-art album-art-one"
+                    aria-hidden="true"></mdw-box>
+                  Strangers
+                  <mdw-list-cell slot="trailing-action">
+                    <mdw-icon-button density="2" icon="bookmark_border"
+                      aria-label="Bookmark Strangers" onclick="alert('Bookmark Strangers')"></mdw-icon-button>
+                  </mdw-list-cell>
+                  <mdw-list-cell slot="trailing-action">
+                    <mdw-icon-button density="2" icon="more_horiz"
+                      aria-label="More options for Strangers" onclick="alert('More options for Strangers')"></mdw-icon-button>
+                  </mdw-list-cell>
+                </mdw-list-row>
+                <mdw-list-row actionable onaction="alert('Play 21st Century Strangers')" lines="3" supporting="For Now&#10;NBR"
+                  color="surface" shape-style="large">
+                  <mdw-box slot="leading" class="album-art album-art-two"
+                    aria-hidden="true"></mdw-box>
+                  21st Century Strangers
+                  <mdw-list-cell slot="trailing-action">
+                    <mdw-icon-button density="2" icon="bookmark_border"
+                      aria-label="Bookmark 21st Century Strangers" onclick="alert('Bookmark 21st Century Strangers')"></mdw-icon-button>
+                  </mdw-list-cell>
+                  <mdw-list-cell slot="trailing-action">
+                    <mdw-icon-button density="2" icon="more_horiz"
+                      aria-label="More options for 21st Century Strangers" onclick="alert('More options for 21st Century Strangers')"></mdw-icon-button>
+                  </mdw-list-cell>
+                </mdw-list-row>
+                <mdw-list-row actionable onaction="alert('Play Decorations')" lines="3" supporting="Personal Voice&#10;AMB Music"
+                  color="surface" shape-style="large">
+                  <mdw-box slot="leading" class="album-art album-art-three"
+                    aria-hidden="true"></mdw-box>
+                  Decorations
+                  <mdw-list-cell slot="trailing-action">
+                    <mdw-icon-button density="2" icon="bookmark_border"
+                      aria-label="Bookmark Decorations" onclick="alert('Bookmark Decorations')"></mdw-icon-button>
+                  </mdw-list-cell>
+                  <mdw-list-cell slot="trailing-action">
+                    <mdw-icon-button density="2" icon="more_horiz"
+                      aria-label="More options for Decorations" onclick="alert('More options for Decorations')"></mdw-icon-button>
+                  </mdw-list-cell>
+                </mdw-list-row>
+              </mdw-list-grid>
+            </mdw-box>
+          </div>
+        </figure>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="../../comparison.js"></script>
+</body>
+
+</html>

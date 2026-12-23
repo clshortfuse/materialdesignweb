@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Material 3 Buttons — buttons-overview-img-003</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <link rel="stylesheet" href="../../../theme.css" />
+  <link rel="stylesheet" href="../../comparison.css" />
+  <script src="../../../demo.min.js"></script>
+  <style data-material3-fixture-style>
+    #fixture {
+      --mdw-color__on-primary: 255, 255, 255;
+      --mdw-color__on-secondary-container: 68, 69, 89;
+      --mdw-color__on-surface: 50, 47, 53;
+      --mdw-color__on-surface-variant: 73, 69, 78;
+      --mdw-color__outline: 202, 196, 207;
+      --mdw-color__primary: 103, 84, 150;
+      --mdw-color__secondary-container: 226, 224, 249;
+      --mdw-color__surface-container: 242, 236, 244;
+
+      position: relative;
+
+      box-sizing: border-box;
+      inline-size: 676px;
+      block-size: 722px;
+      overflow: hidden;
+
+      background: rgb(254, 247, 255);
+      color-scheme: light;
+      direction: ltr;
+    }
+
+    #fixture mdw-button {
+      position: absolute;
+
+      box-sizing: border-box;
+      padding: 0;
+
+      transform: none;
+
+      font-family: Roboto, Arial, sans-serif;
+      font-weight: 500;
+    }
+
+    #fixture .round {
+      --mdw-shape__size: 999px;
+    }
+
+    #fixture .square {
+      --mdw-shape__size: 16px;
+    }
+
+    #size-extra-small {
+      inset-block-start: 80px;
+      inset-inline-start: 147px;
+      inline-size: 96px;
+      block-size: 32px;
+
+      font-size: 12px;
+      line-height: 16px;
+    }
+
+    #size-small {
+      inset-block-start: 76px;
+      inset-inline-start: 263px;
+      inline-size: 68px;
+      block-size: 40px;
+
+      font-size: 14px;
+      line-height: 20px;
+    }
+
+    #size-medium {
+      inset-block-start: 68px;
+      inset-inline-start: 351px;
+      inline-size: 109px;
+      block-size: 56px;
+
+      font-size: 16px;
+      line-height: 24px;
+    }
+
+    #size-large {
+      inset-block-start: 168px;
+      inset-inline-start: 147px;
+      inline-size: 158px;
+      block-size: 96px;
+
+      font-size: 24px;
+      line-height: 32px;
+    }
+
+    #size-extra-large {
+      inset-block-start: 148px;
+      inset-inline-start: 325px;
+      inline-size: 280px;
+      block-size: 136px;
+
+      font-size: 32px;
+      line-height: 40px;
+    }
+
+    #toggle-off {
+      --mdw-bg: 242, 236, 244;
+      --mdw-ink: 73, 69, 78;
+
+      inset-block-start: 343px;
+      inset-inline-start: 147px;
+      inline-size: 133px;
+      block-size: 56px;
+
+      background: rgb(var(--mdw-bg));
+
+      font-size: 16px;
+      line-height: 24px;
+    }
+
+    #toggle-on {
+      inset-block-start: 343px;
+      inset-inline-start: 301px;
+      inline-size: 114px;
+      block-size: 56px;
+
+      font-size: 16px;
+      line-height: 24px;
+    }
+
+    #shape-round {
+      --mdw-ink: 73, 69, 78;
+
+      inset-block-start: 465px;
+      inset-inline-start: 147px;
+      inline-size: 97px;
+      block-size: 56px;
+
+      font-size: 16px;
+      line-height: 24px;
+    }
+
+    #shape-square {
+      --mdw-ink: 73, 69, 78;
+
+      inset-block-start: 465px;
+      inset-inline-start: 264px;
+      inline-size: 102px;
+      block-size: 56px;
+
+      font-size: 16px;
+      line-height: 24px;
+    }
+
+    #padding-24 {
+      inset-block-start: 580px;
+      inset-inline-start: 147px;
+      inline-size: 140px;
+      block-size: 40px;
+
+      font-size: 14px;
+      line-height: 20px;
+    }
+
+    #padding-16 {
+      inset-block-start: 580px;
+      inset-inline-start: 316px;
+      inline-size: 122px;
+      block-size: 40px;
+
+      font-size: 14px;
+      line-height: 20px;
+    }
+
+    .callout {
+      position: absolute;
+      inset-inline-start: 72px;
+
+      display: grid;
+      place-items: center;
+      inline-size: 40px;
+      block-size: 40px;
+
+      border-radius: 50%;
+      background: rgb(50, 47, 53);
+      color: white;
+
+      font: 500 14px/20px Roboto, Arial, sans-serif;
+    }
+
+    #callout-1 {
+      inset-block-start: 148px;
+    }
+
+    #callout-2 {
+      inset-block-start: 351px;
+    }
+
+    #callout-3 {
+      inset-block-start: 473px;
+    }
+
+    #callout-4 {
+      inset-block-start: 580px;
+    }
+  </style>
+</head>
+
+<body>
+  <!--
+    Material source: https://m3.material.io/components/buttons/overview
+    Media ID: buttons-overview-img-003
+    Official asset: mmm1tos0-03.png, 1352x1444 at 2x density
+    SHA-256: add17720614f82896e81499b2dc2ae49291bdcc6263ecb5e3f5faa9d072808f5
+  -->
+  <main class="review">
+    <header class="review-header">
+      <div>
+        <h1 class="review-heading">Expressive button changes</h1>
+        <p class="review-source">
+          <a href="../../../material3/">All comparisons</a>
+          ·
+          Material 3 source:
+          <a href="https://m3.material.io/components/buttons/overview">Buttons overview</a>
+          · <code>buttons-overview-img-003</code>
+        </p>
+      </div>
+
+      <nav class="review-controls" aria-label="Comparison mode">
+        <button type="button" data-mode="side-by-side" aria-pressed="true">Side by side</button>
+        <button type="button" data-mode="overlay" aria-pressed="false">Overlay</button>
+        <button type="button" data-mode="recreation" aria-pressed="false">Recreation only</button>
+      </nav>
+    </header>
+
+    <section class="comparison" data-material3-comparison data-mode="side-by-side" data-preview-scale
+      style="--preview-inline-size: 507px; --preview-block-size: 541.5px; --preview-scale: 0.75;"
+      aria-label="Official reference and MDW recreation">
+      <label class="opacity-control">
+        Reference opacity
+        <input type="range" min="0" max="1" value="0.5" step="0.05" />
+        <output>50%</output>
+      </label>
+
+      <div class="comparison-stage">
+        <figure class="comparison-panel reference-panel">
+          <figcaption>Official Material 3 reference (75% scale)</figcaption>
+          <div class="comparison-visual">
+            <img class="reference-image comparison-visual-content"
+              src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmm1tos0-03.png?alt=media&amp;token=dd50e746-4e7b-41f5-8e51-1f26afb86139"
+              width="676" height="722" alt="Official Material 3 sample showing four expressive button changes" />
+          </div>
+        </figure>
+
+        <figure class="comparison-panel recreation-panel">
+          <figcaption>MaterialDesignWeb recreation (75% scale)</figcaption>
+          <div class="comparison-visual">
+            <div id="fixture" class="comparison-visual-content" data-material3-media-id="buttons-overview-img-003" inert
+              aria-label="Material 3 expressive button changes reference recreation">
+              <mdw-button id="size-extra-small" class="round" filled="tonal">Extra small</mdw-button>
+              <mdw-button id="size-small" class="round" filled="tonal">Small</mdw-button>
+              <mdw-button id="size-medium" class="round" filled="tonal">Medium</mdw-button>
+              <mdw-button id="size-large" class="round" filled="tonal">Large</mdw-button>
+              <mdw-button id="size-extra-large" class="round" filled="tonal">Extra large</mdw-button>
+
+              <mdw-button id="toggle-off" class="round">Unselected</mdw-button>
+              <mdw-button id="toggle-on" class="square" filled>Selected</mdw-button>
+
+              <mdw-button id="shape-round" class="round" outlined>Round</mdw-button>
+              <mdw-button id="shape-square" class="square" outlined>Square</mdw-button>
+
+              <mdw-button id="padding-24" class="round" filled>24dp padding</mdw-button>
+              <mdw-button id="padding-16" class="round" filled>16dp padding</mdw-button>
+
+              <span id="callout-1" class="callout" aria-hidden="true">1</span>
+              <span id="callout-2" class="callout" aria-hidden="true">2</span>
+              <span id="callout-3" class="callout" aria-hidden="true">3</span>
+              <span id="callout-4" class="callout" aria-hidden="true">4</span>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="../../comparison.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,196 @@
+/* stylelint-disable declaration-property-value-disallowed-list, order/properties-order, selector-max-compound-selectors -- Review tooling intentionally owns its isolated page layout. */
+
+html {
+  color-scheme: light;
+}
+
+body {
+  margin-block: 0;
+  margin-inline: 0;
+
+  background: #f5eff7;
+  color: #322f35;
+
+  font-family: Roboto, Arial, sans-serif;
+}
+
+.review {
+  box-sizing: border-box;
+  min-block-size: 100vh;
+  padding: 24px;
+}
+
+.review-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
+  max-inline-size: 1080px;
+  margin-inline: auto;
+  margin-block-end: 24px;
+}
+
+.review-heading {
+  margin: 0;
+
+  font-size: 24px;
+  line-height: 32px;
+}
+
+.review-source {
+  margin-block: 4px 0;
+  margin-inline: 0;
+
+  color: #49454e;
+
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.review-source a {
+  color: #675496;
+}
+
+.review-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.review-controls button {
+  box-sizing: border-box;
+  min-block-size: 40px;
+  padding-block: 0;
+  padding-inline: 16px;
+
+  border: 1px solid #79747e;
+  border-radius: 20px;
+  background: transparent;
+  color: #49454e;
+
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.review-controls button[aria-pressed="true"] {
+  border-color: #e2e0f9;
+  background: #e2e0f9;
+  color: #444559;
+}
+
+.opacity-control {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  min-block-size: 40px;
+  margin-inline-start: 8px;
+
+  font-size: 14px;
+}
+
+.comparison[data-mode="overlay"] .opacity-control {
+  display: flex;
+  margin-block-end: 16px;
+}
+
+.opacity-control input {
+  inline-size: 120px;
+}
+
+.comparison {
+  --reference-opacity: 0.5;
+
+  max-inline-size: 1080px;
+  margin-inline: auto;
+}
+
+.comparison-stage {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+}
+
+.comparison-panel {
+  margin: 0;
+}
+
+.comparison-panel figcaption {
+  margin-block-end: 8px;
+
+  color: #49454e;
+
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.reference-image {
+  display: block;
+}
+
+.comparison[data-mode="overlay"] .comparison-stage {
+  display: grid;
+}
+
+.comparison[data-mode="overlay"] .comparison-panel {
+  grid-area: 1 / 1;
+}
+
+.comparison[data-mode="overlay"] .comparison-panel figcaption {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.comparison[data-mode="overlay"] .reference-panel {
+  z-index: 1;
+
+  pointer-events: none;
+}
+
+.comparison[data-mode="overlay"] .reference-image {
+  opacity: var(--reference-opacity);
+}
+
+.comparison[data-mode="recreation"] .reference-panel {
+  display: none;
+}
+
+.comparison[data-mode="recreation"] .comparison-stage {
+  justify-content: center;
+}
+
+.comparison-visual {
+  overflow: hidden;
+}
+
+.comparison-visual-content {
+  transform-origin: top left;
+}
+
+.comparison[data-preview-scale] .comparison-visual {
+  inline-size: var(--preview-inline-size);
+  block-size: var(--preview-block-size);
+}
+
+.comparison[data-preview-scale] .comparison-visual-content {
+  transform: scale(var(--preview-scale));
+}
+
+@media (max-width: 560px) {
+  .review {
+    padding: 16px;
+  }
+
+  .comparison-stage {
+    justify-content: flex-start;
+    overflow-x: auto;
+  }
+}

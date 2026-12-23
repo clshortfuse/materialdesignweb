@@ -70,6 +70,22 @@
           }
         }
       ]
+    },
+    {
+      "label": "Material 3 comparison report",
+      "type": "shell",
+      "command": "python3",
+      "args": [
+        "-m",
+        "http.server",
+        "8777",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        ".test/material3-check"
+      ],
+      "isBackground": true,
+      "problemMatcher": []
     }
   ]
 }
