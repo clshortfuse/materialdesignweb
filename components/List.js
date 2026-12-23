@@ -42,8 +42,6 @@ export default Box
     /* https://m3.material.io/components/lists/specs */
 
     :host {
-      display: block;
-
       padding-block: 8px;
 
       color: rgb(var(--mdw-ink));
