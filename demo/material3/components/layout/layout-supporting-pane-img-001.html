@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Material 3 Supporting pane — Medium reflow below</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="../../../theme.css">
+  <link rel="stylesheet" href="../../comparison.css">
+  <style data-material3-fixture-style>
+    #fixture {
+      position: relative;
+      box-sizing: border-box;
+      inline-size: 676px;
+      block-size: 300px;
+      overflow: hidden;
+      background: rgb(226, 224, 249);
+    }
+    .device {
+      position: absolute;
+      inset: 0 auto auto 159px;
+      inline-size: 359px;
+      block-size: 251px;
+      box-sizing: border-box;
+      overflow: hidden;
+      border: 4px solid rgb(166, 164, 169);
+      border-block-start: 0;
+      border-radius: 0 0 18px 18px;
+      background: rgb(243, 237, 244);
+    }
+    .device iframe {
+      display: block;
+      border: 0;
+      inline-size: 702px;
+      block-size: 494px;
+      transform: scale(0.5);
+      transform-origin: top left;
+    }
+  </style>
+</head>
+<body>
+  <!-- Material source: https://m3.material.io/foundations/layout/canonical-examples/supporting-pane
+       SHA-256: b745067b8cabfe1a78f0c03d261cebe471d7d5358fb7cf3c99ca0d4a9f7cae67 -->
+  <main class="review">
+    <h1>Supporting pane · Medium reflow below</h1>
+    <p><a href="https://m3.material.io/foundations/layout/canonical-examples/supporting-pane">Material 3 Supporting pane</a></p>
+    <div data-material3-comparison>
+      <div id="fixture" data-material3-media-id="layout-supporting-pane-img-001">
+        <div class="device">
+          <iframe data-breakpoint="medium" title="Medium 702px supporting-pane" src="./screens/supporting-pane.html"></iframe>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

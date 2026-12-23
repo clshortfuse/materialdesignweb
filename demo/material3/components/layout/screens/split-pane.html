@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Split Pane Screen</title>
+  <link rel="stylesheet" href="../../../../theme.css">
+  <script src="../../../../demo.min.js"></script>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      block-size: 100%;
+      background: rgb(243, 237, 244);
+      overflow: hidden;
+    }
+    .shell {
+      display: flex;
+      flex-direction: column;
+      box-sizing: border-box;
+      block-size: 100%;
+      padding-block-end: 12px;
+      background: rgb(254, 247, 255);
+    }
+    mdw-page {
+      flex: 1;
+      min-block-size: 0;
+      padding-inline: 0;
+      --mdw-page__bg: var(--mdw-color__surface);
+    }
+    mdw-pane {
+      block-size: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      --mdw-bg: 254, 247, 255;
+      --mdw-pane__shape__size: 0;
+      font: 400 22px/28px Roboto, sans-serif;
+    }
+    mdw-nav-bar {
+      flex: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <mdw-page layout="split">
+      <mdw-pane id="pane-one">Flexible</mdw-pane>
+      <mdw-pane id="pane-two" slot="two">Flexible</mdw-pane>
+    </mdw-page>
+    <mdw-nav-bar open auto-close="-1">
+      <mdw-nav-bar-item data-icon="pin" active>Explore</mdw-nav-bar-item>
+      <mdw-nav-bar-item data-icon="bookmark">Saved</mdw-nav-bar-item>
+      <mdw-nav-bar-item data-icon="stars">Label</mdw-nav-bar-item>
+    </mdw-nav-bar>
+  </div>
+  <script>
+    const icons = {
+      pin: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#49454f" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>',
+      bookmark: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#49454f" d="M17 3H7a2 2 0 0 0-2 2v16l7-3 7 3V5a2 2 0 0 0-2-2zm0 15-5-2.18L7 18V5h10v13z"/></svg>',
+      stars: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#49454f" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm0-13.5 1.45 3.45 3.75.32-2.84 2.46.85 3.67L12 14.45 8.79 16.4l.85-3.67-2.84-2.46 3.75-.32L12 6.5z"/></svg>',
+    };
+    document.querySelectorAll('[data-icon]').forEach((el) => {
+      el.setAttribute('src', `data:image/svg+xml,${encodeURIComponent(icons[el.dataset.icon])}`);
+    });
+  </script>
+</body>
+</html>

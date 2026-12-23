@@ -132,8 +132,28 @@ try {
           });
         }
         await page.addStyleTag({ url: `${baseURL}/node_modules/@fontsource/roboto/400.css` });
-        const tagsReady = (tags) => tags.every((tag) => customElements.get(tag));
-        await page.waitForFunction(tagsReady, scenario.tags, { timeout: 15_000 });
+        const iframeCount = await page.locator('#fixture iframe').count();
+        if (iframeCount > 0) {
+          await page.waitForFunction(() => [...document.querySelectorAll('#fixture iframe')].every((frame) => (
+            frame.contentDocument?.readyState === 'complete'
+            && frame.contentWindow?.location?.href !== 'about:blank'
+          )), { timeout: 15_000 });
+          for (const frame of page.frames()) {
+            if (frame === page.mainFrame()) continue;
+            await frame.addStyleTag({ url: `${baseURL}/node_modules/@fontsource/roboto/400.css` });
+            await frame.waitForFunction(
+              (tags) => tags.every((tag) => customElements.get(tag)),
+              scenario.tags,
+              { timeout: 15_000 },
+            );
+            await frame.evaluate(async () => {
+              await document.fonts.ready;
+            });
+          }
+        } else {
+          const tagsReady = (tags) => tags.every((tag) => customElements.get(tag));
+          await page.waitForFunction(tagsReady, scenario.tags, { timeout: 15_000 });
+        }
         await page.evaluate(async () => {
           document.querySelector('[data-material3-comparison]')?.removeAttribute('data-preview-scale');
           document.querySelector('.reference-panel')?.remove();
@@ -144,11 +164,20 @@ try {
           return {
             width: rect.width,
             height: rect.height,
-            values: definitions.map((definition) => [...element.querySelectorAll(definition.selector)].map((node) => (
-              definition.property
-                ? Number.parseFloat(getComputedStyle(node)[definition.property])
-                : node.getBoundingClientRect().height
-            ))),
+            values: definitions.map((definition) => {
+              const rootNode = definition.frame
+                ? element.querySelector(definition.frame)?.contentDocument
+                : element;
+              if (!rootNode) return [];
+              const view = rootNode.defaultView || rootNode.ownerDocument?.defaultView || window;
+              return [...rootNode.querySelectorAll(definition.selector)].map((node) => {
+                if (definition.property) {
+                  return Number.parseFloat(view.getComputedStyle(node)[definition.property]);
+                }
+                const box = node.getBoundingClientRect();
+                return definition.dimension === 'width' ? box.width : box.height;
+              });
+            }),
           };
         }, scenario.checks);
         const checks = [

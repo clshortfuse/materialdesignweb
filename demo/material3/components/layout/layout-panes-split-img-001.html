@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Material 3 Panes — 50/50 split-pane layout</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="../../../theme.css">
+  <link rel="stylesheet" href="../../comparison.css">
+  <style data-material3-fixture-style>
+    #fixture {
+      position: relative;
+      box-sizing: border-box;
+      inline-size: 676px;
+      block-size: 300px;
+      overflow: hidden;
+      background: rgb(226, 224, 249);
+    }
+    .device {
+      position: absolute;
+      inset: 0 auto auto 159px;
+      inline-size: 358px;
+      block-size: 186px;
+      box-sizing: border-box;
+      overflow: hidden;
+      border: 4px solid rgb(166, 164, 169);
+      border-block-start: 0;
+      border-radius: 0 0 18px 18px;
+      background: rgb(254, 247, 255);
+    }
+    .device iframe {
+      display: block;
+      border: 0;
+      inline-size: 700px;
+      block-size: 364px;
+      transform: scale(0.5);
+      transform-origin: top left;
+    }
+  </style>
+</head>
+<body>
+  <!-- Material source: https://m3.material.io/foundations/layout/scaffold/panes
+       SHA-256: d71e4974d897e6abe2efbac8c469e9ee0e43d0a58ea67333364656c22bcd7a19 -->
+  <main class="review">
+    <h1>Panes · 50/50 split-pane layout</h1>
+    <p><a href="https://m3.material.io/foundations/layout/scaffold/panes">Material 3 Panes</a></p>
+    <div data-material3-comparison>
+      <div id="fixture" data-material3-media-id="layout-panes-split-img-001">
+        <div class="device">
+          <iframe data-breakpoint="medium" title="Medium 700px split-pane" src="./screens/split-pane.html"></iframe>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

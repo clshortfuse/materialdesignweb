@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Material 3 Grids — 4, 8, and 12-column breakpoints</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="../../../theme.css">
+  <link rel="stylesheet" href="../../comparison.css">
+  <style data-material3-fixture-style>
+    #fixture {
+      position: relative;
+      box-sizing: border-box;
+      inline-size: 1024px;
+      block-size: 412px;
+      overflow: hidden;
+      background: rgb(20, 18, 24);
+      color: rgb(230, 224, 233);
+      font-family: Roboto, sans-serif;
+    }
+    .brackets {
+      position: absolute;
+      inset: 74px auto auto 210px;
+      inline-size: 604px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .bracket {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 14px;
+      line-height: 18px;
+    }
+    .bracket .line {
+      position: relative;
+      inline-size: 100%;
+      block-size: 1px;
+      background: currentColor;
+    }
+    .bracket .line::before,
+    .bracket .line::after {
+      content: '';
+      position: absolute;
+      inset-block-start: -3px;
+      inline-size: 1px;
+      block-size: 7px;
+      background: currentColor;
+    }
+    .bracket .line::before { inset-inline-start: 0; }
+    .bracket .line::after { inset-inline-end: 0; }
+    .bracket.compact { inline-size: 198px; color: rgb(199, 198, 219); }
+    .bracket.medium { inline-size: 400px; color: rgb(207, 188, 255); }
+    .bracket.large { inline-size: 604px; color: rgb(255, 174, 244); }
+    .viewport {
+      position: absolute;
+      inset: 176px auto auto 210px;
+      inline-size: 604px;
+      block-size: 236px;
+      overflow: hidden;
+    }
+    .viewport iframe {
+      display: block;
+      border: 0;
+      inline-size: 1200px;
+      block-size: 472px;
+      transform: scale(0.503333);
+      transform-origin: top left;
+    }
+  </style>
+</head>
+<body>
+  <!-- Material source: https://m3.material.io/foundations/layout/grids-spacing/grids
+       SHA-256: b0bf0523b1a820e16124d2fff17139219216da9013680543f0ba45b16df0b91d -->
+  <main class="review">
+    <h1>Grids · 4, 8, and 12-column breakpoints</h1>
+    <p><a href="https://m3.material.io/foundations/layout/grids-spacing/grids">Material 3 Grids</a></p>
+    <div data-material3-comparison>
+      <div id="fixture" data-material3-media-id="layout-grids-img-001">
+        <div class="brackets">
+          <div class="bracket compact"><span>Compact</span><span class="line"></span></div>
+          <div class="bracket medium"><span>Medium/Expanded</span><span class="line"></span></div>
+          <div class="bracket large"><span>Large/Extra-large</span><span class="line"></span></div>
+        </div>
+        <div class="viewport">
+          <iframe data-breakpoint="large" title="Large 1200px grid viewport" src="./screens/grid-columns.html"></iframe>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

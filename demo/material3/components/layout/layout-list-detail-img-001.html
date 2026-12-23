@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Material 3 List-detail — Compact, Medium, and Expanded panes</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="../../../theme.css">
+  <link rel="stylesheet" href="../../comparison.css">
+  <style data-material3-fixture-style>
+    #fixture {
+      position: relative;
+      box-sizing: border-box;
+      inline-size: 1024px;
+      block-size: 300px;
+      overflow: hidden;
+      background: rgb(226, 224, 249);
+    }
+    .device {
+      position: absolute;
+      inset-block-start: 16px;
+      block-size: 284px;
+      box-sizing: border-box;
+      overflow: hidden;
+      border: 4px solid rgb(166, 164, 169);
+      border-block-end: 0;
+      border-radius: 16px 16px 0 0;
+      background: rgb(243, 237, 244);
+    }
+    .device iframe {
+      display: block;
+      border: 0;
+      transform: scale(0.5);
+      transform-origin: top left;
+    }
+    .device.compact {
+      inset-inline-start: 16px;
+      inline-size: 214px;
+    }
+    .device.compact iframe {
+      inline-size: 412px;
+      block-size: 560px;
+    }
+    .device.medium {
+      inset-inline-start: 242px;
+      inline-size: 429px;
+    }
+    .device.medium iframe {
+      inline-size: 838px;
+      block-size: 560px;
+      transform: scale(0.502387);
+    }
+    .device.expanded {
+      inset-inline-start: 682px;
+      inline-size: 342px;
+      border-inline-end: 0;
+      border-start-end-radius: 0;
+    }
+    .device.expanded iframe {
+      inline-size: 960px;
+      block-size: 560px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Material source: https://m3.material.io/foundations/layout/canonical-examples/list-detail
+       SHA-256: ceada8a5a86e8a1beefad9052d0ae45afd673dbfc7c34fe39055f12ba1fcdeb3 -->
+  <main class="review">
+    <h1>List-detail · Compact, Medium, and Expanded panes</h1>
+    <p><a href="https://m3.material.io/foundations/layout/canonical-examples/list-detail">Material 3 List-detail</a></p>
+    <div data-material3-comparison>
+      <div id="fixture" data-material3-media-id="layout-list-detail-img-001">
+        <div class="device compact">
+          <iframe data-breakpoint="compact" title="Compact 412px list-detail" src="./screens/list-detail.html"></iframe>
+        </div>
+        <div class="device medium">
+          <iframe data-breakpoint="medium" title="Medium list-detail" src="./screens/list-detail.html"></iframe>
+        </div>
+        <div class="device expanded">
+          <iframe data-breakpoint="expanded" title="Expanded 960px list-detail" src="./screens/list-detail.html"></iframe>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

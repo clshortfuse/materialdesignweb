@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Supporting Pane Screen</title>
+  <link rel="stylesheet" href="../../../../theme.css">
+  <script src="../../../../demo.min.js"></script>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      block-size: 100%;
+      background: rgb(243, 237, 244);
+      overflow: hidden;
+    }
+    .shell {
+      display: flex;
+      box-sizing: border-box;
+      block-size: 100%;
+      padding-inline-end: 24px;
+      padding-block-end: 40px;
+      background: rgb(243, 237, 244);
+    }
+    .rail {
+      flex: none;
+      inline-size: 80px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding-block-start: 8px;
+    }
+    mdw-page {
+      flex: 1;
+      min-inline-size: 0;
+      block-size: 100%;
+    }
+    #primary {
+      block-size: 200px;
+      --mdw-bg: 255, 255, 255;
+      --mdw-pane__shape__size: 16px;
+    }
+    #supporting {
+      block-size: 140px;
+    }
+    .cards {
+      display: flex;
+      gap: 12px;
+      block-size: 100%;
+    }
+    .card {
+      flex: none;
+      inline-size: 232px;
+      block-size: 100%;
+      border-radius: 28px;
+      background: rgb(254, 247, 255);
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="rail">
+      <mdw-nav-rail-item data-icon="stars">Label</mdw-nav-rail-item>
+      <mdw-nav-rail-item data-icon="stars">Label</mdw-nav-rail-item>
+    </div>
+    <mdw-page layout="supporting-pane">
+      <mdw-pane id="primary"></mdw-pane>
+      <mdw-pane id="supporting" slot="two" implicit>
+        <div class="cards">
+          <div class="card"></div>
+          <div class="card"></div>
+          <div class="card"></div>
+        </div>
+      </mdw-pane>
+    </mdw-page>
+  </div>
+  <script>
+    const starIcon = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#49454f" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm0-13.5 1.45 3.45 3.75.32-2.84 2.46.85 3.67L12 14.45 8.79 16.4l.85-3.67-2.84-2.46 3.75-.32L12 6.5z"/></svg>')}`;
+    document.querySelectorAll('[data-icon]').forEach((el) => el.setAttribute('src', starIcon));
+  </script>
+</body>
+</html>

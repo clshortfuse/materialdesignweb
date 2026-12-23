@@ -11,9 +11,14 @@ test('comparison catalog has unique, locally available indexed fixtures', async 
     assert.ok(!ids.has(scenario.id), `Duplicate scenario ${scenario.id}`);
     ids.add(scenario.id);
     assert.match(scenario.referenceHash, /^[a-f0-9]{64}$/);
-    assert.equal(scenario.referenceWidth, scenario.width * 2);
-    assert.equal(scenario.referenceHeight, scenario.height * 2);
-    assert.ok(scenario.source.startsWith('https://m3.material.io/components/'));
+    const scaleX = scenario.referenceWidth / scenario.width;
+    const scaleY = scenario.referenceHeight / scenario.height;
+    assert.ok((scaleX === 2 || scaleX === 4) && scaleX === scaleY, `${scenario.id} scale ${scaleX}x${scaleY}`);
+    assert.ok(
+      scenario.source.startsWith('https://m3.material.io/components/')
+      || scenario.source.startsWith('https://m3.material.io/foundations/'),
+      scenario.id,
+    );
     const path = new URL(`../demo/material3/components/${scenario.component.toLowerCase()}/${scenario.id}.html`, import.meta.url);
     const html = await readFile(path, 'utf8');
     assert.ok(html.includes(`data-material3-media-id="${scenario.id}"`), scenario.id);

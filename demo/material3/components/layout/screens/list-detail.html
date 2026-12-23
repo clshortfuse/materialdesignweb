@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>List-Detail Screen</title>
+  <link rel="stylesheet" href="../../../../theme.css">
+  <script src="../../../../demo.min.js"></script>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      block-size: 100%;
+      background: rgb(243, 237, 244);
+      overflow: hidden;
+    }
+    .shell {
+      display: flex;
+      box-sizing: border-box;
+      block-size: 100%;
+      padding-block-start: 48px;
+      padding-inline: 16px;
+      background: rgb(243, 237, 244);
+    }
+    .rail {
+      display: none;
+      flex: none;
+      inline-size: 80px;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding-block-start: 16px;
+    }
+    mdw-page {
+      flex: 1;
+      min-inline-size: 0;
+      block-size: 100%;
+    }
+    mdw-pane {
+      block-size: 100%;
+      border-end-start-radius: 0;
+      border-end-end-radius: 0;
+      --mdw-bg: 254, 247, 255;
+    }
+    @media (min-width: 600px) and (max-width: 839px) {
+      .shell {
+        padding-inline-start: 0;
+        padding-inline-end: 24px;
+      }
+      .rail {
+        display: flex;
+      }
+    }
+    @media (min-width: 840px) {
+      .shell {
+        padding-inline: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="rail">
+      <mdw-icon-button data-icon="menu" aria-label="Menu"></mdw-icon-button>
+      <mdw-fab data-icon="edit" color="tertiary-container" aria-label="Compose"></mdw-fab>
+      <mdw-nav-rail-item data-icon="mail" active badge="4">Mail</mdw-nav-rail-item>
+      <mdw-nav-rail-item data-icon="stars">Label</mdw-nav-rail-item>
+      <mdw-nav-rail-item data-icon="stars">Label</mdw-nav-rail-item>
+      <mdw-nav-rail-item data-icon="stars">Label</mdw-nav-rail-item>
+    </div>
+    <mdw-page layout="list-detail">
+      <mdw-pane id="list" padding="24"></mdw-pane>
+      <mdw-pane id="detail" slot="two" padding="24"></mdw-pane>
+    </mdw-page>
+  </div>
+  <script>
+    const icons = {
+      menu: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#49454f" d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/></svg>',
+      edit: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#31111d" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>',
+      mail: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#1d192b" d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>',
+      stars: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#49454f" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm0-13.5 1.45 3.45 3.75.32-2.84 2.46.85 3.67L12 14.45 8.79 16.4l.85-3.67-2.84-2.46 3.75-.32L12 6.5z"/></svg>',
+    };
+    document.querySelectorAll('[data-icon]').forEach((el) => {
+      el.setAttribute('src', `data:image/svg+xml,${encodeURIComponent(icons[el.dataset.icon])}`);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Grid Columns Screen</title>
+  <link rel="stylesheet" href="../../../../theme.css">
+  <script src="../../../../demo.min.js"></script>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      block-size: 100%;
+      background: rgb(20, 18, 24);
+      overflow: hidden;
+    }
+    mdw-grid {
+      block-size: 100%;
+      column-gap: 8px;
+    }
+    .col {
+      block-size: 100%;
+    }
+    .col.compact { background: rgb(199, 198, 219); }
+    .col.medium { background: rgb(207, 188, 255); }
+    .col.large { background: rgb(255, 174, 244); }
+    .col:first-child { border-start-start-radius: 16px; }
+    .col:last-child { border-start-end-radius: 16px; }
+  </style>
+</head>
+<body>
+  <mdw-grid>
+    <div class="col compact" col-span="1"></div>
+    <div class="col compact" col-span="1"></div>
+    <div class="col compact" col-span="1"></div>
+    <div class="col compact" col-span="1"></div>
+    <div class="col medium" col-span="1"></div>
+    <div class="col medium" col-span="1"></div>
+    <div class="col medium" col-span="1"></div>
+    <div class="col medium" col-span="1"></div>
+    <div class="col large" col-span="1"></div>
+    <div class="col large" col-span="1"></div>
+    <div class="col large" col-span="1"></div>
+    <div class="col large" col-span="1"></div>
+  </mdw-grid>
+</body>
+</html>
