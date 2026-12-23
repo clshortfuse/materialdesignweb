@@ -152,7 +152,8 @@ export default CustomElement
         "start top     end" auto
         "start content end" minmax(auto, 1fr)
         "start bottom  end" auto
-        / minmax(0px, auto) minmax(0px, 100%) minmax(0px, auto);
+        / minmax(0px, auto) minmax(0px, 1fr) minmax(0px, auto);
+      overflow-x: clip;
 
       min-block-size: 100vh;
       min-block-size: 100dvh;
@@ -174,11 +175,8 @@ export default CustomElement
     }
 
     #end {
-      display: none;
-
+      display: flex;
       grid-area: end;
-
-      block-size: 0;
     }
 
     #bottom {
