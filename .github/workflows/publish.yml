@@ -35,6 +35,6 @@ jobs:
       - run: npx playwright install-deps
         if: steps.playwright-cache.outputs.cache-hit == 'true'
 
-      - run: npm test
-
+      # npm's prepublishOnly hook runs the authoritative verification against
+      # the exact generated artifacts that will be packed.
       - run: npm publish
