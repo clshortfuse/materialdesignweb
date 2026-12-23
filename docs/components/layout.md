@@ -100,12 +100,33 @@ Applies to `mdw-box`, `mdw-grid`, `mdw-pane`:
 | `inline` | `display: inline-flex` |
 | `block` | `display: block` |
 
+## Breakpoints & grid columns
+
+`mdw-page` and `mdw-grid` use CSS container queries aligned with Material 3 breakpoints:
+
+| Breakpoint | Width | `mdw-grid` columns | `mdw-page` margins / spacer | Fixed pane width |
+| --- | --- | --- | --- | --- |
+| Compact | `< 600px` | 4 | `16px` / `16px` | Single pane |
+| Medium | `600–839px` | 8 | `24px` / `24px` | 50/50 split (`layout="split"`) |
+| Expanded | `840–1199px` | 8 | `24px` / `24px` | `360px` |
+| Large / Extra-large | `1200px+` | 12 | `24px` / `24px` | `412px` |
+
+## Canonical pane layouts (`mdw-page`)
+
+Use `layout` on `mdw-page` with primary content in the default slot and secondary content in `slot="two"`:
+
+- `layout="list-detail"` — single pane below `840px` (set `pane-two-active` to show detail), then fixed (`360px` Expanded / `412px` Large+) + flexible side-by-side with a `24px` spacer.
+- `layout="supporting-pane"` — reflows the supporting pane below the primary pane below `840px`, then places it beside the primary pane (`360px` / `412px`) at `840px+`.
+- `layout="split"` — single pane below `600px`, then two equal `50% / 50%` flexible panes with a `24px` spacer at `600px+`.
+- Add `resizable` on `mdw-page` to display an interactive vertical drag handle (`role="separator"`) inside the `24px` spacer. Users can drag to resize (snapping to `360px`, `412px`, `50%`, or collapse), tap / press `Enter` or `Space` to toggle `pane-collapsed`, or use `ArrowLeft` / `ArrowRight` (`Shift` for 2× step), `Home`, and `End`.
+- Set `implicit` on `mdw-pane` to blend into the background instead of drawing an explicit surface container. Primary panes keep document/window scrolling (so mobile browser chrome collapses and sticky app bars work); in multi-pane mode, `slot="two"` stays sticky (`100dvh`) and scrolls independently.
+
 ## Layout attributes by component
 
 | Component | Layout role | Attributes |
 | --- | --- | --- |
 | `mdw-root` | Root layout regions | Slots (`start`, `bottom`, `bottom-fixed`, `end`) |
-| `mdw-page` | Responsive page shell | `paneOne`, `paneTwo`, `paneTwoBreakpoint`, `paneTwoActive` |
-| `mdw-pane` | Optional pane surface (managed by `mdw-page`) | Inherits Box layout attributes |
+| `mdw-page` | Adaptive pane scaffold | `layout="single\|list-detail\|supporting-pane\|split"`, `resizable`, `pane-collapsed="start\|end"`, `pane-two-active`, legacy `pane-one`, `pane-two`, `pane-two-breakpoint` |
+| `mdw-pane` | Pane surface (managed by `mdw-page`) | `implicit` + inherited Box layout attributes |
 | `mdw-box` | Flexbox layout | `row`, `x`, `y`, `gap`, `padding`, `padding-x`, `padding-y`, `wrap`, `inline`, `block` |
-| `mdw-grid` | Responsive grid | Inherits Box layout attributes + child spans (`col-span`, `col-span-4`, `col-span-8`, `col-span-12`) |
+| `mdw-grid` | Container-query 4/8/12 grid | `columns` + inherited Box layout attributes + child spans (`col-span`, `col-span-4`, `col-span-8`, `col-span-12`) |
