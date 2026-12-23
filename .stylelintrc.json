@@ -30,10 +30,10 @@
       true,
       {
         "browsers": [
-          "Firefox >= 110",
-          "Safari >= 16.4",
-          "Chrome >= 106",
-          "Edge >= 106"
+          "Firefox >= 125",
+          "Safari >= 17.4",
+          "Chrome >= 125",
+          "Edge >= 125"
         ],
         "ignore": [
           "css-appearance",
