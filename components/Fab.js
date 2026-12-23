@@ -15,9 +15,9 @@ export default Button
     lowered: 'boolean',
     /** When true, the FAB is extended and shows a text label. */
     extended: 'boolean',
-    /** FAB size: `null` (default), 'small' or 'large'. */
+    /** FAB size: `null` (default), 'small', 'medium', or 'large'. */
     fabSize: {
-      /** @type {null|'small'|'large'} */
+      /** @type {null|'small'|'medium'|'large'} */
       value: null,
     },
     /** Filled variant; default is 'tonal' when omitted. */
@@ -96,6 +96,20 @@ export default Button
       padding: calc(8px + (var(--mdw-density) * 2px));
     }
 
+    :host([fab-size="medium"]) {
+      --mdw-shape__size: 20px;
+      padding: calc(26px + (var(--mdw-density) * 2px));
+    }
+
+    :host([fab-size="medium"][extended]) {
+      gap: 12px;
+    }
+
+    :host([fab-size="medium"][extended]:not([type-style])) {
+      --mdw-type__font: var(--mdw-typescale__title-large__font);
+      --mdw-type__letter-spacing: var(--mdw-typescale__title-large__letter-spacing);
+    }
+
     :host([fab-size="large"]) {
       --mdw-shape__size: 28px;
       padding: calc(30px + (var(--mdw-density) * 2px));
@@ -104,6 +118,10 @@ export default Button
     
     #icon {
       font-size: 24px;
+    }
+
+    #icon[fab-size="medium"] {
+      font-size: 28px;
     }
 
     #icon[fab-size="large"] {
