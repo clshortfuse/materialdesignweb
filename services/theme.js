@@ -221,7 +221,19 @@ font:var(--mdw-typescale__body-large__font);
 letter-spacing:var(--mdw-typescale__body-large__letter-spacing);
 margin:0;
 padding:0;
-}`;
+}
+${[
+    ['h1', 'headline-large'],
+    ['h2', 'headline-small'],
+    ['h3', 'title-large'],
+    ['h4', 'title-medium'],
+    ['h5', 'title-small'],
+    ['h6', 'label-small'],
+    ['p', 'body-large'],
+  ].map(([tag, type]) => `:where(${tag}){
+font:var(--mdw-typescale__${type}__font);
+letter-spacing:var(--mdw-typescale__${type}__letter-spacing);
+}`).join('\n')}`;
 }
 
 /**
