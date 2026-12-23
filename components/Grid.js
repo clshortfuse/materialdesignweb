@@ -1,67 +1,18 @@
 import { ELEMENT_STYLE_TYPE } from '../core/customTypes.js';
-import ResizeObserverMixin from '../mixins/ResizeObserverMixin.js';
 
 import Box from './Box.js';
 
 /**
  * Grid layout for arranging content into responsive columns.
- * @see https://m3.material.io/foundations/layout/understanding-layout/parts-of-layout
+ * @see https://m3.material.io/foundations/layout/grids-spacing/grids
  */
 export default Box
   .extend()
-  .mixin(ResizeObserverMixin)
   .observe({
     /** Enable CSS grid layout for children. */
     grid: 'boolean',
-    /** Explicit number of columns; when set, disables auto column calculation. */
+    /** Explicit number of columns; when set, overrides responsive breakpoints. */
     columns: 'integer',
-    /** Auto-calculated column count when `columns` is not provided. */
-    _autoColumns: {
-      type: 'integer',
-      empty: 4,
-    },
-    /** Last measured inline size (px) from ResizeObserver. */
-    _lastInlineSize: 'float',
-  })
-  .observe({
-    /** Whether resize observer should be active (disabled when explicit columns set). */
-    _resizeObserverEnabled: {
-      type: 'boolean',
-      get({ columns }) {
-        // Only use resize observer if using grid, not explicit columns
-        // and CSS containers are not supported.
-        return !columns;
-      },
-    },
-    /** Computed number of columns (either `columns` or `_autoColumns`). */
-    _computedColumns({ columns, _autoColumns }) {
-      if (columns) return columns;
-      if (_autoColumns) return _autoColumns;
-      return 4;
-    },
-  })
-  .overrides({
-    /** Update last observed inline size from ResizeObserver entry. */
-    onResizeObserved(entry) {
-      const { contentBoxSize } = entry;
-      if (!contentBoxSize.length) return;
-      const [{ inlineSize }] = contentBoxSize;
-      this._lastInlineSize = inlineSize;
-    },
-  })
-  .on({
-    _lastInlineSizeChanged(oldValue, inlineSize) {
-      if (inlineSize >= 840) {
-        this._autoColumns = 12;
-      } else if (inlineSize >= 600) {
-        this._autoColumns = 8;
-      } else {
-        this._autoColumns = 4;
-      }
-    },
-    connected() {
-      this._lastInlineSize = this.clientWidth;
-    },
   })
   .expressions({
     _isFlex({ block, grid }) {
@@ -71,23 +22,29 @@ export default Box
   .observe({
     _styles: {
       ...ELEMENT_STYLE_TYPE,
-      get({ _computedColumns }) {
-        if ((_computedColumns || 4) === 4) return '';
-        return { gridTemplateColumns: `repeat(${_computedColumns},1fr)` };
+      get({ columns }) {
+        if (!columns || columns <= 0) return '';
+        return `:host{--mdw-grid__columns:${columns}}`;
       },
     },
   })
   .recompose(({ refs: { slot } }) => {
     slot.setAttribute('grid', '{grid}');
     slot.setAttribute('flex', '{_isFlex}');
-    slot.setAttribute('columns', '{_computedColumns}');
   })
   .css`
+    /* https://m3.material.io/foundations/layout/grids-spacing/grids */
+
     :host {
+      --mdw-grid__columns: initial;
+      --mdw-grid__columns__4: initial;
+      --mdw-grid__columns__8: initial;
+      --mdw-grid__columns__12: initial;
+      --mdw-grid__columns__custom: initial;
+
       display: grid;
-      column-gap: 16px; /* Gutters */
-      grid-auto-flow: row;
-      grid-template-columns: repeat(4, 1fr);
+      gap: 0 16px; /* Gutters */
+      container-type: inline-size;
     }
 
     :host([y="start"]) { align-items: flex-start; }
@@ -102,43 +59,86 @@ export default Box
     :host([x="between"]) { justify-content: space-between; }
     :host([x="stretch"]) { justify-content: stretch; }
 
-    #slot {
+    :host([columns="4"]) {
       --mdw-grid__columns: 4;
       --mdw-grid__columns__4: 1;
       --mdw-grid__columns__8: 0;
       --mdw-grid__columns__12: 0;
+      --mdw-grid__columns__custom: 0;
     }
 
-    #slot[columns="4"] {
-      --mdw-grid__columns: 4;
-      --mdw-grid__columns__4: 1;
-      --mdw-grid__columns__8: 0;
-      --mdw-grid__columns__12: 0;
-    }
-
-    #slot[columns="8"] {
+    :host([columns="8"]) {
       --mdw-grid__columns: 8;
       --mdw-grid__columns__4: 0;
       --mdw-grid__columns__8: 1;
       --mdw-grid__columns__12: 0;
+      --mdw-grid__columns__custom: 0;
     }
 
-    #slot[columns="12"] {
+    :host([columns="12"]) {
       --mdw-grid__columns: 12;
       --mdw-grid__columns__4: 0;
       --mdw-grid__columns__8: 0;
       --mdw-grid__columns__12: 1;
+      --mdw-grid__columns__custom: 0;
     }
 
+    :host([columns]:not([columns="4"]):not([columns="8"]):not([columns="12"])) {
+      --mdw-grid__columns__4: 0;
+      --mdw-grid__columns__8: 0;
+      --mdw-grid__columns__12: 0;
+      --mdw-grid__columns__custom: 1;
+    }
+
+    #slot {
+      --mdw-grid__auto-columns: 4;
+      --mdw-grid__auto-columns__4: 1;
+      --mdw-grid__auto-columns__8: 0;
+      --mdw-grid__auto-columns__12: 0;
+      --mdw-grid__resolved-columns: var(--mdw-grid__columns, var(--mdw-grid__auto-columns));
+      --mdw-grid__resolved-columns__4: var(--mdw-grid__columns__4, var(--mdw-grid__auto-columns__4));
+      --mdw-grid__resolved-columns__8: var(--mdw-grid__columns__8, var(--mdw-grid__auto-columns__8));
+      --mdw-grid__resolved-columns__12: var(--mdw-grid__columns__12, var(--mdw-grid__auto-columns__12));
+      --mdw-grid__resolved-columns__custom: var(--mdw-grid__columns__custom, 0);
+
+      display: grid;
+      align-items: inherit;
+      gap: inherit;
+      grid-auto-flow: row;
+      grid-template-columns: repeat(var(--mdw-grid__resolved-columns), 1fr);
+      justify-content: inherit;
+      justify-items: inherit;
+    }
+
+    @container (min-width: 600px) {
+      #slot {
+        --mdw-grid__auto-columns: 8;
+        --mdw-grid__auto-columns__4: 0;
+        --mdw-grid__auto-columns__8: 1;
+        --mdw-grid__auto-columns__12: 0;
+      }
+    }
+
+    @container (min-width: 1200px) {
+      #slot {
+        --mdw-grid__auto-columns: 12;
+        --mdw-grid__auto-columns__4: 0;
+        --mdw-grid__auto-columns__8: 0;
+        --mdw-grid__auto-columns__12: 1;
+      }
+    }
+
+    /* stylelint-disable selector-max-universal, rule-selector-property-disallowed-list -- slotted grid items carry author col-span attributes */
     ::slotted(*) {
-      --mdw-grid__column-count: var(--mdw-grid__columns);
+      --mdw-grid__column-count: var(--mdw-grid__resolved-columns);
       --mdw-grid__column-count__4: var(--mdw-grid__column-count);
       --mdw-grid__column-count__8: var(--mdw-grid__column-count);
       --mdw-grid__column-count__12: var(--mdw-grid__column-count);
       grid-column: auto / span calc(
-        (min(var(--mdw-grid__column-count__4), 4) * var(--mdw-grid__columns__4))
-        + (min(var(--mdw-grid__column-count__8), 8) * var(--mdw-grid__columns__8))
-        + (min(var(--mdw-grid__column-count__12), 12) * var(--mdw-grid__columns__12))
+        (min(var(--mdw-grid__column-count__4), 4) * var(--mdw-grid__resolved-columns__4))
+        + (min(var(--mdw-grid__column-count__8), 8) * var(--mdw-grid__resolved-columns__8))
+        + (min(var(--mdw-grid__column-count__12), 12) * var(--mdw-grid__resolved-columns__12))
+        + (min(var(--mdw-grid__column-count), var(--mdw-grid__resolved-columns)) * var(--mdw-grid__resolved-columns__custom))
       );
     }
     ::slotted([col-span="1"]) { --mdw-grid__column-count: 1; }
@@ -153,10 +153,10 @@ export default Box
     ::slotted([col-span="10"]) { --mdw-grid__column-count: 10; }
     ::slotted([col-span="11"]) { --mdw-grid__column-count: 11; }
     ::slotted([col-span="12"]) { --mdw-grid__column-count: 12; }
-    
-    ::slotted([col-span="25%"]) { --mdw-grid__column-count: calc(var(--mdw-grid__columns) / 4); }
-    ::slotted([col-span="50%"]) { --mdw-grid__column-count: calc(var(--mdw-grid__columns) / 2); }
-    ::slotted([col-span="100%"]) { --mdw-grid__column-count: calc(var(--mdw-grid__columns)); }
+
+    ::slotted([col-span="25%"]) { --mdw-grid__column-count: calc(var(--mdw-grid__resolved-columns) / 4); }
+    ::slotted([col-span="50%"]) { --mdw-grid__column-count: calc(var(--mdw-grid__resolved-columns) / 2); }
+    ::slotted([col-span="100%"]) { --mdw-grid__column-count: calc(var(--mdw-grid__resolved-columns)); }
 
     ::slotted([col-span-4="1"]) { --mdw-grid__column-count__4: 1; }
     ::slotted([col-span-4="2"]) { --mdw-grid__column-count__4: 2; }
@@ -182,6 +182,6 @@ export default Box
     ::slotted([col-span-12="10"]) { --mdw-grid__column-count__12: 10; }
     ::slotted([col-span-12="11"]) { --mdw-grid__column-count__12: 11; }
     ::slotted([col-span-12="12"]) { --mdw-grid__column-count__12: 12; }
-
+    /* stylelint-enable selector-max-universal, rule-selector-property-disallowed-list */
   `
   .autoRegister('mdw-grid');
