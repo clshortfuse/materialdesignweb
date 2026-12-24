@@ -104,6 +104,7 @@ export default CustomElement
     _onWindowResize: null,
     /** @type {number|null} */
     _resizeRaf: null,
+    _isConnectedReady: false,
   })
   .observe({
     /** Computed host style when `fixed` and `fixedColor` are set. */
@@ -189,11 +190,11 @@ export default CustomElement
     },
     /** Recompute `fixed`/`open` state based on the window width and breakpoints. */
     onWindowResize() {
-      const { autoOpen, fixedBreakpoint, autoClose } = this;
       const containerWidth = window.innerWidth;
-      if (fixedBreakpoint >= 0) {
-        this.fixed = (containerWidth >= fixedBreakpoint);
+      if (this.fixedBreakpoint >= 0) {
+        this.fixed = (containerWidth >= this.fixedBreakpoint);
       }
+      const { autoOpen, autoClose } = this;
       if (autoOpen >= 0) {
         this.open = this.fixed
           && containerWidth >= autoOpen
@@ -266,7 +267,7 @@ export default CustomElement
   .on({
     openChanged(previous, open) {
       // No longer using initial animation timing of 0 once connected
-      this._animationDuration = this.isConnected ? (open ? 250 : 200) : 0;
+      this._animationDuration = this._isConnectedReady ? (open ? 250 : 200) : 0;
       this._translateX = open ? '0' : (this._isSideSheetRtl ? '100%' : '-100%');
       this._animationEasing = open ? 'ease-in' : 'ease-out';
       this.checkForScrim(true);
@@ -277,17 +278,17 @@ export default CustomElement
       this.checkForScrim(false);
     },
     fixedBreakpointChanged() {
-      if (this.isConnected) {
+      if (this._isConnectedReady) {
         this.onWindowResize();
       }
     },
     autoOpenChanged() {
-      if (this.isConnected) {
+      if (this._isConnectedReady) {
         this.onWindowResize();
       }
     },
     autoCloseChanged() {
-      if (this.isConnected) {
+      if (this._isConnectedReady) {
         this.onWindowResize();
       }
     },
@@ -299,9 +300,11 @@ export default CustomElement
       this._translateX = this.open ? '0' : (this._isSideSheetRtl ? '100%' : '-100%');
       window.addEventListener('resize', this._onWindowResize);
       this.onWindowResize();
+      this._isConnectedReady = true;
       this.checkForScrim(false);
     },
     disconnected() {
+      this._isConnectedReady = false;
       window.removeEventListener('resize', this._onWindowResize);
       if (this._resizeRaf != null) {
         cancelAnimationFrame(this._resizeRaf);

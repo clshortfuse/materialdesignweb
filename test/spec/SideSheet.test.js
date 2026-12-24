@@ -52,4 +52,30 @@ describe('mdw-side-sheet', () => {
     sheet.autoOpen = 100;
     assert.isTrue(sheet.open);
   });
+
+  it('defers breakpoint resize evaluation until connected during in-document upgrade', () => {
+    const tag = 'mdw-side-sheet-upgrade-test';
+    const el = html`<${tag} fixed-breakpoint="0" auto-open="0" auto-close="-1"></${tag}>`;
+    if (!customElements.get(tag)) {
+      SideSheet
+        .extend()
+        .observe({
+          fixedBreakpoint: { type: 'float', empty: 100 },
+          autoOpen: { type: 'float', empty: 100 },
+          autoClose: { type: 'float', empty: 100 },
+        })
+        .register(tag);
+    }
+
+    assert.isTrue(el.fixed);
+    assert.isTrue(el.open);
+    assert.equal(el.autoOpen, 0);
+    assert.equal(el.autoClose, -1);
+
+    el.autoClose = 100;
+    assert.isFalse(el.open);
+
+    el.autoClose = -1;
+    assert.isTrue(el.open);
+  });
 });
