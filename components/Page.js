@@ -147,17 +147,23 @@ export default CustomElement
         if (layout || !paneTwo) return '';
         const col1 = paneOne === 'fixed' ? 'var(--mdw-page__fixed-width)' : '1fr';
         const col2 = paneTwo === 'fixed' ? 'var(--mdw-page__fixed-width)' : '1fr';
+        const multipaneCSS = `#layout{gap:0 var(--mdw-page__spacer);grid-template-columns:${col1} ${col2};`
+          + 'background-color:rgb(var(--mdw-page__bg,var(--mdw-color__surface-container)))}'
+          + '#slot{display:flex}'
+          + '#two{position:sticky;inset-block-start:0;align-self:start;display:flex;'
+          + 'overflow-y:auto;block-size:100vh;block-size:100dvh;max-block-size:100%}';
         if (paneTwoBreakpoint != null) {
           if (_isLegacyCustomMultipane) {
-            return `#layout{gap:0 var(--mdw-page__spacer);grid-template-columns:${col1} ${col2}}`
-              + '#slot,#two{display:flex}';
+            return multipaneCSS;
           }
           return paneTwoActive
             ? '#layout{grid-template-columns:1fr}#slot{display:none}#two{display:flex}'
             : '#layout{grid-template-columns:1fr}#slot{display:flex}#two{display:none}';
         }
-        return '@container (width >= 840px){#layout{gap:0 var(--mdw-page__spacer);'
-          + `grid-template-columns:${col1} ${col2}}#slot,#two{display:flex}}`;
+        const singlePaneCSS = paneTwoActive
+          ? '@container (width < 840px){#slot{display:none}#two{display:flex}}'
+          : '';
+        return `${singlePaneCSS}@container (width >= 840px){${multipaneCSS}}`;
       },
     },
   })
@@ -196,10 +202,12 @@ export default CustomElement
         } else {
           leadingWidth = layoutRect.width >= 1200 ? 412 : 360;
         }
-      } else if (layout === 'supporting-pane') {
-        leadingWidth = Math.max(0, availableWidth - _paneWidth);
       } else {
-        leadingWidth = _paneWidth;
+        const maxWidth = Math.max(MIN_PANE_WIDTH, availableWidth - MIN_PANE_WIDTH);
+        const clampedWidth = Math.min(maxWidth, Math.max(MIN_PANE_WIDTH, _paneWidth));
+        leadingWidth = layout === 'supporting-pane'
+          ? Math.max(0, availableWidth - clampedWidth)
+          : clampedWidth;
       }
       return { availableWidth, leadingWidth, rtlSign };
     },
@@ -213,8 +221,13 @@ export default CustomElement
       this._paneWidth = width;
       if (width == null) {
         this.refs.layout.style.removeProperty('--mdw-page__pane-width');
-      } else {
+      } else if (this._dragging) {
         this.refs.layout.style.setProperty('--mdw-page__pane-width', `${width}px`);
+      } else {
+        this.refs.layout.style.setProperty(
+          '--mdw-page__pane-width',
+          `clamp(${MIN_PANE_WIDTH}px, ${width}px, max(${MIN_PANE_WIDTH}px, calc(100% - var(--mdw-page__spacer) - ${MIN_PANE_WIDTH}px)))`,
+        );
       }
       const collapsedSide = resolveCollapsedSide(this.paneCollapsed, this.layout);
       if (collapsedSide === 'start') {
@@ -247,6 +260,18 @@ export default CustomElement
       this._dragPointerId = null;
       this._dragging = false;
     },
+    layoutChanged(oldValue, newValue) {
+      if (oldValue == null || oldValue === newValue) return;
+      if (this._paneWidth != null) {
+        this._applyPaneWidth(null);
+      }
+      if (newValue === 'supporting-pane' && this.paneCollapsed === 'start') {
+        this.paneCollapsed = null;
+      }
+      if (this.paneCollapsed == null) {
+        this._ariaValueNow = 50;
+      }
+    },
     paneCollapsedChanged(oldValue, newValue) {
       const side = resolveCollapsedSide(newValue, this.layout);
       if (side === 'start') {
@@ -257,10 +282,10 @@ export default CustomElement
     },
   })
   .html`
-    <div id=layout layout={layout} resizable={resizable} dragging={_dragging} pane-collapsed={paneCollapsed} legacy-pane-two={paneTwo}>
-      <slot id=slot layout={layout} resizable={resizable} dragging={_dragging} pane-collapsed={paneCollapsed} pane-two-active={paneTwoActive} legacy-pane-two={paneTwo}></slot>
+    <div id=layout layout={layout} resizable={resizable} dragging={_dragging} pane-collapsed={paneCollapsed}>
+      <slot id=slot layout={layout} resizable={resizable} dragging={_dragging} pane-collapsed={paneCollapsed} pane-two-active={paneTwoActive}></slot>
       <div id=handle role=separator tabindex=0 aria-orientation=vertical aria-label="Resize panes" aria-valuemin=0 aria-valuemax=100 aria-valuenow={_ariaValueNow} layout={layout} resizable={resizable} dragging={_dragging} pane-collapsed={paneCollapsed}></div>
-      <slot id=two name=two layout={layout} resizable={resizable} dragging={_dragging} pane-collapsed={paneCollapsed} pane-two-active={paneTwoActive} legacy-pane-two={paneTwo}></slot>
+      <slot id=two name=two layout={layout} resizable={resizable} dragging={_dragging} pane-collapsed={paneCollapsed} pane-two-active={paneTwoActive}></slot>
     </div>
   `
   .childEvents({
@@ -481,6 +506,10 @@ export default CustomElement
       min-inline-size: 0;
     }
 
+    #two::slotted(*) {
+      flex-shrink: 0;
+    }
+
     #slot[dragging],
     #two[dragging] {
       overflow: hidden;
@@ -574,16 +603,24 @@ export default CustomElement
     }
 
     /* Single-pane toggle when pane-two-active is set on collapsible layouts */
-    #slot[layout="list-detail"][pane-two-active],
-    #slot[layout="split"][pane-two-active],
-    #slot[legacy-pane-two][pane-two-active] {
-      display: none;
+    @container (width < 600px) {
+      #slot[layout="split"][pane-two-active] {
+        display: none;
+      }
+
+      #two[layout="split"][pane-two-active] {
+        display: flex;
+      }
     }
 
-    #two[layout="list-detail"][pane-two-active],
-    #two[layout="split"][pane-two-active],
-    #two[legacy-pane-two][pane-two-active] {
-      display: flex;
+    @container (width < 840px) {
+      #slot[layout="list-detail"][pane-two-active] {
+        display: none;
+      }
+
+      #two[layout="list-detail"][pane-two-active] {
+        display: flex;
+      }
     }
 
     /* Medium breakpoint (600–839dp) */

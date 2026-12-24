@@ -307,5 +307,128 @@ describe('mdw-page and mdw-pane', () => {
       assert.isFalse(page._dragging);
       assert.isNull(page._dragPointerId);
     });
+
+    it('clamps custom pane width when container narrows and resets stale width on layout change', () => {
+      const page = html`
+        <mdw-page layout="list-detail" resizable style="width:1000px;height:400px">
+          <mdw-pane id="list">List</mdw-pane>
+          <mdw-pane id="detail" slot="two">Detail</mdw-pane>
+        </mdw-page>
+      `;
+      const { handle, layout } = page.refs;
+      const list = page.querySelector('#list');
+      const detail = page.querySelector('#detail');
+
+      // Drag from 360px to 650px (+290px, outside snap thresholds)
+      handle.dispatchEvent(new PointerEvent('pointerdown', { pointerId: 1, isPrimary: true, button: 0, clientX: 372, bubbles: true }));
+      handle.dispatchEvent(new PointerEvent('pointermove', { pointerId: 1, isPrimary: true, clientX: 662, bubbles: true }));
+      assert.closeTo(list.getBoundingClientRect().width, 650, 0.5);
+      handle.dispatchEvent(new PointerEvent('pointerup', { pointerId: 1, isPrimary: true, clientX: 662, bubbles: true }));
+      assert.equal(page._paneWidth, 650);
+      assert.closeTo(list.getBoundingClientRect().width, 650, 0.5);
+
+      // Narrow host to 840px (availableWidth = 816, maxWidth = 576): sibling keeps >= 240px
+      page.style.width = '840px';
+      list.getBoundingClientRect();
+      layout.getAnimations().forEach((animation) => animation.finish());
+      assert.closeTo(list.getBoundingClientRect().width, 576, 0.5);
+      assert.closeTo(detail.getBoundingClientRect().width, 240, 0.5);
+
+      // Subsequent ArrowLeft steps from clamped width (576 -> 552), not stale 650
+      handle.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }));
+      assert.equal(page._paneWidth, 552);
+      list.getBoundingClientRect();
+      layout.getAnimations().forEach((animation) => animation.finish());
+      assert.closeTo(list.getBoundingClientRect().width, 552, 0.5);
+
+      // Switching layout clears stale resized width
+      page.layout = 'supporting-pane';
+      assert.isNull(page._paneWidth);
+      assert.equal(layout.style.getPropertyValue('--mdw-page__pane-width'), '');
+    });
+  });
+
+  it('does not hide primary pane when pane-two-active is set and container enters multi-pane', () => {
+    const listDetail = html`
+      <mdw-page layout="list-detail" pane-two-active style="width:700px">
+        <mdw-pane id="list">List</mdw-pane>
+        <mdw-pane id="detail" slot="two">Detail</mdw-pane>
+      </mdw-page>
+    `;
+    const list = listDetail.querySelector('#list');
+    const detail = listDetail.querySelector('#detail');
+    assert.equal(list.getBoundingClientRect().width, 0);
+    assert.closeTo(detail.getBoundingClientRect().width, 700, 0.5);
+
+    listDetail.style.width = '960px';
+    assert.closeTo(list.getBoundingClientRect().width, 360, 0.5);
+    assert.closeTo(detail.getBoundingClientRect().width, 960 - 360 - 24, 0.5);
+
+    const split = html`
+      <mdw-page layout="split" pane-two-active style="width:400px">
+        <mdw-pane id="one">One</mdw-pane>
+        <mdw-pane id="two" slot="two">Two</mdw-pane>
+      </mdw-page>
+    `;
+    const one = split.querySelector('#one');
+    const two = split.querySelector('#two');
+    assert.equal(one.getBoundingClientRect().width, 0);
+    assert.closeTo(two.getBoundingClientRect().width, 400, 0.5);
+
+    split.style.width = '700px';
+    assert.closeTo(one.getBoundingClientRect().width, (700 - 24) / 2, 0.5);
+    assert.closeTo(two.getBoundingClientRect().width, (700 - 24) / 2, 0.5);
+  });
+
+  it('supports legacy pane-two mode with default 840px and custom breakpoints without hiding primary pane', async () => {
+    const defaultLegacy = html`
+      <mdw-page pane-two="fixed" pane-two-active style="width:700px;height:300px">
+        <mdw-pane id="one">One</mdw-pane>
+        <mdw-pane id="two" slot="two">Two</mdw-pane>
+      </mdw-page>
+    `;
+    assert.equal(defaultLegacy.querySelector('#one').getBoundingClientRect().width, 0);
+    assert.closeTo(defaultLegacy.querySelector('#two').getBoundingClientRect().width, 700, 0.5);
+
+    defaultLegacy.style.width = '960px';
+    assert.closeTo(defaultLegacy.querySelector('#one').getBoundingClientRect().width, 960 - 360 - 24, 0.5);
+    assert.closeTo(defaultLegacy.querySelector('#two').getBoundingClientRect().width, 360, 0.5);
+    assert.equal(getComputedStyle(defaultLegacy.refs.two).position, 'sticky');
+
+    const customLegacy = html`
+      <mdw-page pane-two="fixed" pane-two-breakpoint="720" pane-two-active style="width:600px;height:300px">
+        <mdw-pane id="one">One</mdw-pane>
+        <mdw-pane id="two" slot="two">Two</mdw-pane>
+      </mdw-page>
+    `;
+    const waitFrames = () => new Promise((resolve) => {
+      requestAnimationFrame(() => requestAnimationFrame(resolve));
+    });
+    await waitFrames();
+    assert.equal(customLegacy.querySelector('#one').getBoundingClientRect().width, 0);
+    assert.closeTo(customLegacy.querySelector('#two').getBoundingClientRect().width, 600, 0.5);
+
+    customLegacy.style.width = '760px';
+    await waitFrames();
+    assert.closeTo(customLegacy.querySelector('#one').getBoundingClientRect().width, 760 - 360 - 24, 0.5);
+    assert.closeTo(customLegacy.querySelector('#two').getBoundingClientRect().width, 360, 0.5);
+    assert.equal(getComputedStyle(customLegacy.refs.two).position, 'sticky');
+  });
+
+  it('keeps slotted secondary pane at full content height while sticky slot scrolls', () => {
+    const page = html`
+      <mdw-page layout="list-detail" style="width:960px">
+        <mdw-pane id="list" style="height:1200px">List</mdw-pane>
+        <mdw-pane id="detail" slot="two">
+          <div style="height:1200px">Tall detail content</div>
+        </mdw-pane>
+      </mdw-page>
+    `;
+    const detail = page.querySelector('#detail');
+    const twoSlot = page.refs.two;
+    assert.isAtLeast(detail.getBoundingClientRect().height, 1200);
+    assert.isAtLeast(twoSlot.scrollHeight, 1200);
+    assert.isAtMost(twoSlot.getBoundingClientRect().height, window.innerHeight + 0.5);
+    assert.equal(getComputedStyle(twoSlot).overflowY, 'auto');
   });
 });
