@@ -254,7 +254,6 @@ export default CustomElement
       overscroll-behavior: contain;
 
       max-block-size: calc(100% - 40px);
-      inline-size: max-content;
       min-inline-size: 280px;
       max-inline-size: min(560px, calc(100% - 40px));
       padding-block-start: 8px;
@@ -317,7 +316,9 @@ export default CustomElement
 
     #fixed {
       display:block;
+      align-self: stretch;
 
+      box-sizing: border-box;
       padding-block-start: 16px;
 
       color: rgb(var(--mdw-color__on-surface-variant));
@@ -332,8 +333,10 @@ export default CustomElement
 
     #slot {
       display:block;
-
+      align-self: stretch;
       overflow-y: auto;
+
+      box-sizing: border-box;
 
       color: rgb(var(--mdw-color__on-surface-variant));
 

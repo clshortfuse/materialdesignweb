@@ -170,13 +170,18 @@ export default function PopupMixin(Base) {
         });
 
         const layoutElement = this.native ? this._dialog : this;
-        Object.assign(layoutElement.style, { width: 'auto', height: 'auto' });
+        layoutElement.style.height = '';
 
-        const width = (anchor && this.matchSourceWidth)
-          ? /** @type {Element} */ (anchor).clientWidth
-          : 56 * Math.ceil(layoutElement.clientWidth / 56);
-
-        layoutElement.style.setProperty('width', `${width}px`);
+        let width;
+        if (anchor && this.matchSourceWidth) {
+          width = /** @type {Element} */ (anchor).clientWidth;
+          layoutElement.style.setProperty('width', `${width}px`);
+        } else {
+          if (this.matchSourceWidth) {
+            layoutElement.style.width = '';
+          }
+          width = layoutElement.clientWidth;
+        }
 
         const height = layoutElement.clientHeight;
         Object.assign(layoutElement.style, { height: null });
@@ -699,7 +704,7 @@ export default function PopupMixin(Base) {
       min-block-size: inherit;
       max-block-size: inherit;
 
-      inline-size:auto;
+      inline-size: inherit;
       min-inline-size: inherit;
       max-inline-size: inherit;
       flex: inherit;

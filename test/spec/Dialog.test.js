@@ -284,4 +284,85 @@ describe('mdw-dialog', () => {
     dlg.refs.cancel.refs.control.click();
     assert.equal(await p3, 'cancel');
   });
+
+  it('passes host inline-size through to modal dialog and slotted grid form', () => {
+    for (const mode of ['popup', 'modal']) {
+      const dlg = html`
+        <mdw-dialog headline="Edit" style="inline-size: 520px">
+          <form style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px">
+            <div>A</div>
+            <div>B</div>
+          </form>
+        </mdw-dialog>
+      `;
+      dlg.useHistory = false;
+      if (mode === 'modal') {
+        dlg.showModal();
+      } else {
+        dlg.showPopup();
+      }
+
+      const surface = mode === 'modal' ? dlg.refs.dialog : dlg;
+      const form = dlg.querySelector('form');
+      assert.closeTo(surface.getBoundingClientRect().width, 520, 1, `${mode} surface`);
+      assert.closeTo(form.getBoundingClientRect().width, 472, 1, `${mode} form`);
+      dlg.close();
+    }
+
+    const defaultDlg = html`<mdw-dialog headline="Hi">Ok</mdw-dialog>`;
+    defaultDlg.useHistory = false;
+    defaultDlg.showModal();
+    const defaultWidth = defaultDlg.refs.dialog.getBoundingClientRect().width;
+    assert.closeTo(defaultWidth, 280, 1, 'default short dialog min-inline-size');
+    assert.isAtMost(defaultWidth, 560, 'default dialog max-inline-size');
+    defaultDlg.close();
+  });
+
+  it('passes explicit inline-size and max-inline-size beyond 560px when viewport allows', async () => {
+    const iframe = document.createElement('iframe');
+    iframe.style.width = '800px';
+    iframe.style.height = '600px';
+    iframe.style.border = '0';
+    iframe.srcdoc = `
+      <!DOCTYPE html>
+      <html>
+        <head>
+          <base href="${window.location.origin}/">
+          <script type="module">
+            import '/loaders/theme.js';
+            import '/components/Dialog.js';
+          </script>
+        </head>
+        <body>
+          <mdw-dialog id="dlg" headline="Wide" style="inline-size: 620px; max-inline-size: 620px">
+            <form style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px">
+              <div>A</div>
+              <div>B</div>
+            </form>
+          </mdw-dialog>
+        </body>
+      </html>
+    `;
+    document.body.append(iframe);
+    try {
+      await new Promise((resolve) => {
+        iframe.addEventListener('load', resolve, { once: true });
+      });
+      const win = iframe.contentWindow;
+      for (let i = 0; i < 50; i += 1) {
+        if (win.customElements.get('mdw-dialog')) break;
+        // eslint-disable-next-line no-await-in-loop
+        await new Promise((resolve) => { setTimeout(resolve, 20); });
+      }
+      const dlg = iframe.contentDocument.getElementById('dlg');
+      const form = dlg.querySelector('form');
+      dlg.useHistory = false;
+      dlg.showModal();
+      assert.closeTo(dlg.refs.dialog.getBoundingClientRect().width, 620, 1);
+      assert.closeTo(form.getBoundingClientRect().width, 572, 1);
+      dlg.close();
+    } finally {
+      iframe.remove();
+    }
+  });
 });
