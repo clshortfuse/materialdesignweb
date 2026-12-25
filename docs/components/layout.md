@@ -120,13 +120,14 @@ Use `layout` on `mdw-page` with primary content in the default slot and secondar
 - `layout="split"` — single pane below `600px`, then two equal `50% / 50%` flexible panes with a `24px` spacer at `600px+`.
 - Add `resizable` on `mdw-page` to display an interactive vertical drag handle (`role="separator"`) inside the `24px` spacer. Users can drag to resize (snapping to `360px`, `412px`, `50%`, or collapse), tap / press `Enter` or `Space` to toggle `pane-collapsed`, or use `ArrowLeft` / `ArrowRight` (`Shift` for 2× step), `Home`, and `End`.
 - Set `implicit` on `mdw-pane` to blend into the background instead of drawing an explicit surface container. Primary panes keep document/window scrolling (so mobile browser chrome collapses and sticky app bars work); in multi-pane mode, `slot="two"` stays sticky (`100dvh`) and scrolls independently.
+- `mdw-page` reflects a read-only `multi-pane` attribute (`page.multiPane`) and dispatches a bubbling `multipanechange` event when crossing its multi-pane breakpoint (`600px` for `split`, `840px` for `list-detail`/`supporting-pane`, or `pane-two-breakpoint` for legacy `pane-two`). Style consumer chrome directly with `mdw-page[multi-pane]` / `mdw-page:not([multi-pane])` instead of attaching custom `ResizeObserver`s.
 
 ## Layout attributes by component
 
 | Component | Layout role | Attributes |
 | --- | --- | --- |
 | `mdw-root` | Root layout regions | Slots (`start`, `bottom`, `bottom-fixed`, `end`) |
-| `mdw-page` | Adaptive pane scaffold | `layout="single\|list-detail\|supporting-pane\|split"`, `resizable`, `pane-collapsed="start\|end"`, `pane-two-active`, legacy `pane-one`, `pane-two`, `pane-two-breakpoint` |
+| `mdw-page` | Adaptive pane scaffold | `layout="single\|list-detail\|supporting-pane\|split"`, `resizable`, `pane-collapsed="start\|end"`, `pane-two-active`, `multi-pane` (reflected), legacy `pane-one`, `pane-two`, `pane-two-breakpoint` |
 | `mdw-pane` | Pane surface (managed by `mdw-page`) | `implicit` + inherited Box layout attributes |
 | `mdw-box` | Flexbox layout | `row`, `x`, `y`, `gap`, `padding`, `padding-x`, `padding-y`, `wrap`, `inline`, `block` |
 | `mdw-grid` | Container-query 4/8/12 grid | `columns` + inherited Box layout attributes + child spans (`col-span`, `col-span-4`, `col-span-8`, `col-span-12`) |

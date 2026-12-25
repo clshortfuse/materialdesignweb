@@ -431,4 +431,113 @@ describe('mdw-page and mdw-pane', () => {
     assert.isAtMost(twoSlot.getBoundingClientRect().height, window.innerHeight + 0.5);
     assert.equal(getComputedStyle(twoSlot).overflowY, 'auto');
   });
+
+  it('reflects multi-pane and dispatches multipanechange across 839px/840px for list-detail', async () => {
+    const waitFrames = () => new Promise((resolve) => {
+      requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    });
+    const page = html`
+      <mdw-page layout="list-detail" style="width:700px">
+        <mdw-pane id="list">List</mdw-pane>
+        <mdw-pane id="detail" slot="two">Detail</mdw-pane>
+      </mdw-page>
+    `;
+    let changes = 0;
+    page.addEventListener('multipanechange', () => { changes += 1; });
+
+    await waitFrames();
+    assert.isFalse(page.multiPane);
+    assert.isFalse(page.hasAttribute('multi-pane'));
+
+    page.style.width = '839px';
+    await waitFrames();
+    assert.isFalse(page.multiPane);
+    assert.equal(changes, 0);
+
+    page.style.width = '840px';
+    await waitFrames();
+    assert.isTrue(page.multiPane);
+    assert.isTrue(page.hasAttribute('multi-pane'));
+    assert.equal(changes, 1);
+
+    page.style.width = '1000px';
+    await waitFrames();
+    assert.isTrue(page.multiPane);
+    assert.equal(changes, 1);
+
+    page.style.width = '700px';
+    await waitFrames();
+    assert.isFalse(page.multiPane);
+    assert.isFalse(page.hasAttribute('multi-pane'));
+    assert.equal(changes, 2);
+
+    page.style.width = '960px';
+    await waitFrames();
+    assert.isTrue(page.multiPane);
+
+    page.layout = 'single';
+    await waitFrames();
+    assert.isFalse(page.multiPane);
+    assert.isFalse(page._resizeObserverEnabled);
+  });
+
+  it('reflects multi-pane at 600px for split and custom pane-two-breakpoint for legacy pages', async () => {
+    const waitFrames = () => new Promise((resolve) => {
+      requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    });
+    const split = html`
+      <mdw-page layout="split" style="width:599px">
+        <mdw-pane>One</mdw-pane>
+        <mdw-pane slot="two">Two</mdw-pane>
+      </mdw-page>
+    `;
+    let splitChanges = 0;
+    split.addEventListener('multipanechange', () => { splitChanges += 1; });
+
+    await waitFrames();
+    assert.isFalse(split.multiPane);
+
+    split.style.width = '600px';
+    await waitFrames();
+    assert.isTrue(split.multiPane);
+    assert.equal(splitChanges, 1);
+
+    const legacy = html`
+      <mdw-page pane-two="fixed" pane-two-breakpoint="700" style="width:699px">
+        <mdw-pane>One</mdw-pane>
+        <mdw-pane slot="two">Two</mdw-pane>
+      </mdw-page>
+    `;
+    let legacyChanges = 0;
+    legacy.addEventListener('multipanechange', () => { legacyChanges += 1; });
+
+    await waitFrames();
+    assert.isFalse(legacy.multiPane);
+
+    legacy.style.width = '700px';
+    await waitFrames();
+    assert.isTrue(legacy.multiPane);
+    assert.equal(legacyChanges, 1);
+  });
+
+  it('supports light-DOM styling via reflected multi-pane attribute', async () => {
+    const waitFrames = () => new Promise((resolve) => {
+      requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    });
+    const style = document.createElement('style');
+    style.textContent = '#back-probe { display: none; } mdw-page:not([multi-pane]) #back-probe { display: flex; }';
+    const page = html`
+      <mdw-page layout="list-detail" style="width:700px">
+        <mdw-pane slot="two"><span id="back-probe">Back</span></mdw-pane>
+      </mdw-page>
+    `;
+    document.body.append(style);
+
+    await waitFrames();
+    assert.equal(getComputedStyle(page.querySelector('#back-probe')).display, 'flex');
+
+    page.style.width = '900px';
+    await waitFrames();
+    assert.equal(getComputedStyle(page.querySelector('#back-probe')).display, 'none');
+  });
 });

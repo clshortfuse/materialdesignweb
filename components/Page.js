@@ -125,13 +125,31 @@ export default CustomElement
     _dragStartedCollapsed: null,
     /** @type {number|null} */
     _preDragPaneWidth: null,
+    /** @type {number|null} */
+    _resizeFrame: null,
   })
   .observe({
-    /** Enable ResizeObserver only when an explicit custom numeric breakpoint is authored. */
+    /** Enable ResizeObserver when a multi-pane-capable layout is configured. */
     _resizeObserverEnabled: {
       type: 'boolean',
-      get({ paneTwo, paneTwoBreakpoint }) {
-        return Boolean(paneTwo && paneTwoBreakpoint != null);
+      get({ layout, paneTwo }) {
+        return Boolean((layout && layout !== 'single') || paneTwo);
+      },
+    },
+    /** True when the page's current inline size meets its multi-pane layout breakpoint. */
+    multiPane: {
+      type: 'boolean',
+      reflect: 'write',
+      readonly: true,
+      get({ _lastComputedInlineSize, layout, paneTwo, paneTwoBreakpoint }) {
+        if (layout === 'split') return _lastComputedInlineSize >= 600;
+        if (layout === 'list-detail' || layout === 'supporting-pane') {
+          return _lastComputedInlineSize >= 840;
+        }
+        if (!layout && paneTwo) {
+          return _lastComputedInlineSize >= (paneTwoBreakpoint ?? 840);
+        }
+        return false;
       },
     },
     /** Computed: true when legacy `paneTwo` multi-pane is active via custom breakpoint. */
@@ -259,6 +277,10 @@ export default CustomElement
     disconnected() {
       this._dragPointerId = null;
       this._dragging = false;
+      if (this._resizeFrame != null) {
+        cancelAnimationFrame(this._resizeFrame);
+        this._resizeFrame = null;
+      }
     },
     layoutChanged(oldValue, newValue) {
       if (oldValue == null || oldValue === newValue) return;
@@ -278,6 +300,11 @@ export default CustomElement
         this._ariaValueNow = 0;
       } else if (side === 'end') {
         this._ariaValueNow = 100;
+      }
+    },
+    multiPaneChanged() {
+      if (this.isConnected) {
+        this.dispatchEvent(new Event('multipanechange', { bubbles: true }));
       }
     },
   })
@@ -809,9 +836,17 @@ export default CustomElement
     }
   `
   .overrides({
-    /** Handle resize observer entries when custom `paneTwoBreakpoint` is set. */
+    /** Handle resize observer entries and defer updates by a frame to avoid ResizeObserver loops. */
     onResizeObserved(entry) {
-      this._lastComputedInlineSize = entry.borderBoxSize[0]?.inlineSize;
+      const inlineSize = entry.borderBoxSize[0]?.inlineSize;
+      if (inlineSize == null || inlineSize === this._lastComputedInlineSize) return;
+      if (this._resizeFrame != null) {
+        cancelAnimationFrame(this._resizeFrame);
+      }
+      this._resizeFrame = requestAnimationFrame(() => {
+        this._resizeFrame = null;
+        this._lastComputedInlineSize = inlineSize;
+      });
     },
   })
   .autoRegister('mdw-page');
