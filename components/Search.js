@@ -69,7 +69,7 @@ export default TopAppBar
   .methods({
     /** @param {{currentTarget:HTMLSlotElement}} event */
     onSlotChange({ currentTarget }) {
-      currentTarget.toggleAttribute('slotted', currentTarget.assignedNodes().length >= 0);
+      currentTarget.toggleAttribute('slotted', currentTarget.assignedNodes().length > 0);
     },
   })
   .childEvents({
