@@ -124,6 +124,10 @@ export default CustomElement
     cancel: { value: 'Cancel' },
     /** Label for the confirm action button. */
     confirm: { value: 'Confirm' },
+    /** Ink token for the default confirm button (e.g. 'error' for destructive actions). */
+    confirmInk: 'string',
+    /** When true, uses role="alertdialog" and disables scrim/backdrop dismissal. */
+    alert: 'boolean',
     /**
      * Full-screen dialog mode:
      * - `null`: basic centered dialog (default)
@@ -146,6 +150,8 @@ export default CustomElement
       if (fullscreen == null) return false;
       return fullscreen === 'always' || window.innerWidth < 600;
     },
+    /** Whether clicking the scrim or backdrop dismisses the dialog. */
+    _dismissOnScrim() { return !this.alert; },
     /** Dialogs are not anchored to source */
     _anchor: {
       get() { return null; },
@@ -171,12 +177,28 @@ export default CustomElement
     focus() {
       focusOnTree(this.refs.dialog, true, true);
     },
+    /**
+     * Open the dialog modally and resolve with its `returnValue` on close.
+     * @param {MouseEvent|PointerEvent|HTMLElement|Event} [source]
+     * @param {boolean} [focus]
+     * @param {string} [flow]
+     * @return {Promise<string>}
+     */
+    prompt(source, focus, flow) {
+      return new Promise((resolve) => {
+        this.addEventListener('close', () => resolve(this.returnValue), { once: true });
+        if (!this.open) {
+          this.showModal(source, focus, flow);
+        }
+      });
+    },
   })
   .expressions({
     cancelAutoFocus({ default: d, _fullscreenActive }) { return !_fullscreenActive && d === 'cancel'; },
     confirmAutoFocus({ default: d, _fullscreenActive }) { return !_fullscreenActive && d === 'confirm'; },
     _showIcon({ icon, _fullscreenActive }) { return Boolean(icon && !_fullscreenActive); },
     _closeLabel({ cancel }) { return cancel || 'Close'; },
+    _dialogRole({ alert }) { return alert ? 'alertdialog' : 'dialog'; },
     _topDividerSize({ dividers, _fullscreenActive, _scrolled }) {
       return (_fullscreenActive && _scrolled) ? (dividers || 'full') : dividers;
     },
@@ -194,7 +216,7 @@ export default CustomElement
       <slot id=actions name=actions fullscreen-active={_fullscreenActive}>
         <form method=dialog role=none>
           <mdw-button id=cancel type=submit value=cancel autofocus={cancelAutoFocus} formnovalidate fullscreen-active={_fullscreenActive}>{cancel}</mdw-button>
-          <mdw-button id=confirm type=submit value=confirm autofocus={confirmAutoFocus}>{confirm}</mdw-button>
+          <mdw-button id=confirm type=submit value=confirm ink={confirmInk} autofocus={confirmAutoFocus}>{confirm}</mdw-button>
         </form>
       </slot>
     </div>
@@ -202,6 +224,7 @@ export default CustomElement
   .recompose(({ refs: { dialog, dialogInner, content, slot } }) => {
     dialog.setAttribute('aria-labelledby', 'headline');
     dialog.setAttribute('aria-describedby', 'slot');
+    dialog.setAttribute('role', '{_dialogRole}');
     dialog.setAttribute('fullscreen-active', '{_fullscreenActive}');
     slot.setAttribute('fullscreen-active', '{_fullscreenActive}');
 
@@ -547,7 +570,7 @@ export default CustomElement
     focusout(event) {
       if (!this.open) return;
       if (this._closing) return;
-      if (this.modal || this._fullscreenActive) return;
+      if (this.modal || this._fullscreenActive || this.alert) return;
       if (event.relatedTarget === this.refs.scrim) return;
 
       // Wait until end of event loop cycle to see if focus really is lost
@@ -580,7 +603,9 @@ export default CustomElement
       }
     },
     openChanged(oldValue, open) {
-      if (!open) {
+      if (open) {
+        this._dialog.returnValue = '';
+      } else {
         this._scrolled = false;
         if (this.refs.content) {
           this.refs.content.scrollTop = 0;
@@ -620,6 +645,7 @@ export default CustomElement
         // Track if click on backdrop
         if (event.target !== event.currentTarget) return;
         if (!this.native) return;
+        if (!this._dismissOnScrim) return;
         if (event.offsetX >= 0 && event.offsetX < event.currentTarget.offsetWidth
         && event.offsetY >= 0 && event.offsetY < event.currentTarget.offsetHeight) return;
         const cancelEvent = new Event('cancel', { cancelable: true });

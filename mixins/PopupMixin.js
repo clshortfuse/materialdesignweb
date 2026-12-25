@@ -130,6 +130,8 @@ export default function PopupMixin(Base) {
       _popupResizeFrame: 0,
       /** Internal: whether to show a scrim (overlay) for modal popups */
       _useScrim: false,
+      /** Internal: whether clicking the scrim or native backdrop dismisses the popup */
+      _dismissOnScrim: true,
       /**
        * Source that triggered the popup
        * @type {MouseEvent|PointerEvent|HTMLElement|Event}
@@ -765,6 +767,7 @@ export default function PopupMixin(Base) {
           // Track if click on backdrop
           if (event.target !== event.currentTarget) return;
           if (!this.native) return;
+          if (!this._dismissOnScrim) return;
           if (event.offsetX >= 0 && event.offsetX < event.currentTarget.offsetWidth
         && event.offsetY >= 0 && event.offsetY < event.currentTarget.offsetHeight) return;
           const cancelEvent = new Event('cancel', { cancelable: true });
@@ -774,6 +777,7 @@ export default function PopupMixin(Base) {
       },
       scrim: {
         '~click'() {
+          if (!this._dismissOnScrim) return;
           const cancelEvent = new Event('cancel', { cancelable: true });
           if (!this.dispatchEvent(cancelEvent)) return;
           this.close();

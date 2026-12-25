@@ -210,4 +210,78 @@ describe('mdw-dialog', () => {
     assert.isFalse(dlg._scrolled);
     assert.equal(content.scrollTop, 0);
   });
+
+  it('supports alert mode with role=alertdialog and blocks scrim/backdrop/focusout dismissal', async () => {
+    const basic = html`<mdw-dialog headline="Basic">Body</mdw-dialog>`;
+    assert.equal(basic.refs.dialog.getAttribute('role'), 'dialog');
+
+    const dlg = html`<mdw-dialog alert headline="End assignment?" confirm="End" cancel="Cancel">Cannot be undone.</mdw-dialog>`;
+    dlg.useHistory = false;
+    assert.equal(dlg.refs.dialog.getAttribute('role'), 'alertdialog');
+
+    // Non-modal scrim click and focusout must not close alert dialog
+    dlg.showPopup();
+    dlg.refs.scrim.click();
+    assert.isTrue(dlg.open);
+
+    dlg.dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
+    await new Promise((resolve) => queueMicrotask(resolve));
+    assert.isTrue(dlg.open);
+
+    const waitClose = () => new Promise((resolve) => dlg.addEventListener('close', resolve, { once: true }));
+
+    const closedCancel = waitClose();
+    dlg.refs.cancel.refs.control.click();
+    await closedCancel;
+    assert.isFalse(dlg.open);
+    assert.equal(dlg.returnValue, 'cancel');
+
+    // Native modal backdrop click must not close alert dialog
+    dlg.showModal();
+    dlg.refs.dialog.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: -10, clientY: -10 }));
+    assert.isTrue(dlg.open);
+
+    const closedConfirm = waitClose();
+    dlg.refs.confirm.refs.control.click();
+    await closedConfirm;
+    assert.isFalse(dlg.open);
+    assert.equal(dlg.returnValue, 'confirm');
+  });
+
+  it('forwards confirm-ink to the default confirm button', () => {
+    const basic = html`<mdw-dialog headline="Basic">Body</mdw-dialog>`;
+    assert.isNull(basic.refs.confirm.getAttribute('ink'));
+
+    const destructive = html`<mdw-dialog confirm-ink="error" headline="Delete?">Body</mdw-dialog>`;
+    destructive.useHistory = false;
+    destructive.showPopup();
+    assert.equal(destructive.refs.confirm.getAttribute('ink'), 'error');
+
+    const probe = document.createElement('span');
+    probe.style.color = 'rgb(var(--mdw-color__error))';
+    document.body.append(probe);
+    assert.equal(getComputedStyle(destructive.refs.confirm).color, getComputedStyle(probe).color);
+    destructive.close();
+  });
+
+  it('opens modally via prompt(), resolves returnValue, and resets stale returnValue on reopen', async () => {
+    const dlg = html`<mdw-dialog alert confirm-ink="error" headline="Discard?" confirm="Discard" cancel="Keep">Lost.</mdw-dialog>`;
+    dlg.useHistory = false;
+
+    const p1 = dlg.prompt();
+    assert.isTrue(dlg.open);
+    assert.isTrue(dlg.native);
+    dlg.refs.confirm.refs.control.click();
+    assert.equal(await p1, 'confirm');
+
+    // Pressing Escape on next open should resolve '' (not stale 'confirm')
+    const p2 = dlg.prompt();
+    assert.equal(dlg.returnValue, '');
+    dlg.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+    assert.equal(await p2, '');
+
+    const p3 = dlg.prompt();
+    dlg.refs.cancel.refs.control.click();
+    assert.equal(await p3, 'cancel');
+  });
 });

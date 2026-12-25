@@ -36,6 +36,21 @@ Add `fullscreen` to `mdw-dialog` for Material 3 full-screen dialog presentation:
 
 In full-screen mode, `mdw-dialog` renders a pinned `64px` header with a leading close button (`×`), a `title-large` headline, and the trailing `actions` slot (hiding the default `cancel` button so `confirm` appears in the header). Scrolling the content elevates the header to `surface-container` and adds a full divider. Clicking the leading close button or pressing `Escape` dispatches a cancelable `cancel` event so applications can show an unsaved-changes confirmation dialog before closing.
 
+## Alert dialogs & `prompt()`
+
+Add `alert` to `mdw-dialog` for destructive or urgent confirmations (`role="alertdialog"`, disables scrim/backdrop click dismissal and non-modal `focusout` dismissal while keeping action buttons and cancelable `Escape`). Use `confirm-ink` (for example `confirm-ink="error"`) to tint the default confirm button, and call `await dialog.prompt()` to open modally and resolve with `returnValue` when closed:
+
+```html
+<mdw-dialog id="confirm-delete" alert confirm-ink="error" headline="Delete item?" confirm="Delete" cancel="Cancel">
+  This action cannot be undone.
+</mdw-dialog>
+```
+
+```js
+const result = await document.getElementById('confirm-delete').prompt();
+// result: 'confirm' | 'cancel' | ''
+```
+
 ## Snackbars
 
 `mdw-snackbar-container` enforces Material 3 single-active FIFO queueing (at most one visible `mdw-snackbar` at a time) across its direct slotted `<mdw-snackbar>` children. Additional snackbars opened via the `open` attribute or `show()` wait until the active snackbar closes and finishes its exit animation. Dismissal timing remains under application control.

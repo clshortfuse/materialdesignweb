@@ -118,6 +118,16 @@
         <demo-button aria-haspopup=dialog aria-controls="dialog-fullscreen-always" data-popup-method=showModal>Full-screen
           always (Native Modal)</demo-button>
       </demo-preview-card>
+      <demo-preview-card label="Alert confirmation (prompt)" col-span=12 code="
+        <mdw-dialog id=dialog-alert alert confirm-ink=&quot;error&quot; headline=&quot;End assignment?&quot; confirm=&quot;End&quot; cancel=&quot;Cancel&quot;>
+          This action cannot be undone.
+        </mdw-dialog>
+      ">
+        <mdw-box row gap=12 style="align-items:center;flex-wrap:wrap">
+          <demo-button id="btn-prompt-alert">Open alert prompt</demo-button>
+          <mdw-body size="small" id="prompt-alert-result">Last result: —</mdw-body>
+        </mdw-box>
+      </demo-preview-card>
     </mdw-grid>
     <div id=dialogs>
       <mdw-dialog id=dialog-simple headline="My title">Description</mdw-dialog>
@@ -177,11 +187,21 @@
           <demo-dummy-text></demo-dummy-text>
         </mdw-box>
       </mdw-dialog>
-      <mdw-dialog id=dialog-discard headline="Discard draft?" confirm="Discard" cancel="Keep editing">
+      <mdw-dialog id=dialog-discard alert confirm-ink="error" headline="Discard draft?" confirm="Discard" cancel="Keep editing">
         You have unsaved changes.
+      </mdw-dialog>
+      <mdw-dialog id=dialog-alert alert confirm-ink="error" headline="End assignment?" confirm="End" cancel="Cancel">
+        This action cannot be undone.
       </mdw-dialog>
     </div>
     <script>
+      const alertBtn = document.getElementById('btn-prompt-alert');
+      const alertDialog = document.getElementById('dialog-alert');
+      const alertResult = document.getElementById('prompt-alert-result');
+      alertBtn.addEventListener('click', async () => {
+        const result = await alertDialog.prompt(alertBtn);
+        alertResult.textContent = `Last result: ${result || '(escaped)'}`;
+      });
       const noteDialog = document.getElementById('dialog-fullscreen-always');
       const discardDialog = document.getElementById('dialog-discard');
       const noteTitle = document.getElementById('note-title');
