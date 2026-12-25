@@ -1828,4 +1828,221 @@ describe('CustomElement API parity', () => {
     assert.equal(fluentEl.shadowRoot.querySelector('.double').textContent, '8');
     assert.equal(classEl.shadowRoot.querySelector('.double').textContent, '8');
   });
+
+  it('propagates computed observer changes when mixed render reads getter first', async () => {
+    const tag = nextTag('mixed-computed-render');
+    /** @type {Array<[any, any]>} */
+    const erroredChanges = [];
+    const MixedComputed = CustomElement
+      .extend()
+      .observe({
+        error: 'string',
+        flag: 'boolean',
+      })
+      .observe({
+        errored({ error, flag }) {
+          return Boolean(error) || flag;
+        },
+      })
+      .expressions({
+        summary({ error, errored }) {
+          return error || (errored ? 'flagged' : 'ok');
+        },
+      })
+      .html`<span class="summary">{summary}</span><span class="badge" errored={errored}></span>`
+      .on({
+        erroredChanged(oldValue, newValue) {
+          erroredChanges.push([oldValue, newValue]);
+        },
+      })
+      .register(tag);
+
+    container.innerHTML = `<${tag}></${tag}>`;
+    await customElements.whenDefined(tag);
+    /** @type {InstanceType<MixedComputed>} */
+    const el = container.querySelector(tag);
+    const summary = el.shadowRoot.querySelector('.summary');
+    const badge = el.shadowRoot.querySelector('.badge');
+
+    assert.equal(summary.textContent, 'ok');
+    assert.isFalse(badge.hasAttribute('errored'));
+    assert.deepEqual(erroredChanges, []);
+
+    el.error = 'Bad';
+    assert.deepEqual(erroredChanges, [[false, true]]);
+    assert.isTrue(badge.hasAttribute('errored'));
+    assert.equal(summary.textContent, 'Bad');
+
+    el.error = 'Worse';
+    assert.deepEqual(erroredChanges, [[false, true]]);
+    assert.equal(summary.textContent, 'Worse');
+
+    el.error = null;
+    assert.deepEqual(erroredChanges, [[false, true], [true, false]]);
+    assert.isFalse(badge.hasAttribute('errored'));
+    assert.equal(summary.textContent, 'ok');
+
+    el.error = 'Again';
+    assert.deepEqual(erroredChanges, [[false, true], [true, false], [false, true]]);
+    assert.isTrue(badge.hasAttribute('errored'));
+
+    // Also verify initial attribute hydration sets computed DOM state
+    erroredChanges.length = 0;
+    const initial = document.createElement('div');
+    initial.innerHTML = `<${tag} error="Init"></${tag}>`;
+    container.appendChild(initial);
+    const initEl = initial.querySelector(tag);
+    assert.equal(initEl.shadowRoot.querySelector('.summary').textContent, 'Init');
+    assert.isTrue(initEl.shadowRoot.querySelector('.badge').hasAttribute('errored'));
+  });
+
+  it('propagates diamond computed dependencies without clobbering sibling state', async () => {
+    const tag = nextTag('diamond-computed');
+    /** @type {Array<[any, any]>} */
+    const bChanges = [];
+    /** @type {Array<[any, any]>} */
+    const cChanges = [];
+    /** @type {Array<[any, any]>} */
+    const dChanges = [];
+    const Diamond = CustomElement
+      .extend()
+      .observe({
+        a: { type: 'integer', value: 1 },
+      })
+      .observe({
+        b({ a }) { return a * 2; },
+        c({ a }) { return a * 3; },
+      })
+      .observe({
+        d({ b, c }) { return b + c; },
+      })
+      .html`<span class="b">{b}</span><span class="c">{c}</span><span class="d">{d}</span>`
+      .on({
+        bChanged(oldValue, newValue) { bChanges.push([oldValue, newValue]); },
+        cChanged(oldValue, newValue) { cChanges.push([oldValue, newValue]); },
+        dChanged(oldValue, newValue) { dChanges.push([oldValue, newValue]); },
+      })
+      .register(tag);
+
+    container.innerHTML = `<${tag}></${tag}>`;
+    await customElements.whenDefined(tag);
+    /** @type {InstanceType<Diamond>} */
+    const el = container.querySelector(tag);
+
+    assert.equal(el.shadowRoot.querySelector('.b').textContent, '2');
+    assert.equal(el.shadowRoot.querySelector('.c').textContent, '3');
+    assert.equal(el.shadowRoot.querySelector('.d').textContent, '5');
+
+    el.a = 2;
+    assert.equal(el.shadowRoot.querySelector('.b').textContent, '4');
+    assert.equal(el.shadowRoot.querySelector('.c').textContent, '6');
+    assert.equal(el.shadowRoot.querySelector('.d').textContent, '10');
+    assert.deepEqual(bChanges, [[2, 4]]);
+    assert.deepEqual(cChanges, [[3, 6]]);
+    assert.deepEqual(dChanges, [[5, 10]]);
+  });
+
+  it('propagates chained computed dependencies and skips unchanged intermediate states', async () => {
+    const tag = nextTag('chained-computed');
+    /** @type {Array<[any, any]>} */
+    const bChanges = [];
+    /** @type {Array<[any, any]>} */
+    const cChanges = [];
+    const Chained = CustomElement
+      .extend()
+      .observe({
+        a: { type: 'integer', value: 0 },
+      })
+      .observe({
+        b({ a }) { return a > 0; },
+      })
+      .observe({
+        c({ b }) { return b ? 'yes' : 'no'; },
+      })
+      .html`<span class="c">{c}</span>`
+      .on({
+        bChanged(oldValue, newValue) { bChanges.push([oldValue, newValue]); },
+        cChanged(oldValue, newValue) { cChanges.push([oldValue, newValue]); },
+      })
+      .register(tag);
+
+    container.innerHTML = `<${tag}></${tag}>`;
+    await customElements.whenDefined(tag);
+    /** @type {InstanceType<Chained>} */
+    const el = container.querySelector(tag);
+
+    assert.equal(el.shadowRoot.querySelector('.c').textContent, 'no');
+
+    el.a = -1;
+    assert.deepEqual(bChanges, []);
+    assert.deepEqual(cChanges, []);
+
+    el.a = 2;
+    assert.deepEqual(bChanges, [[false, true]]);
+    assert.deepEqual(cChanges, [['no', 'yes']]);
+    assert.equal(el.shadowRoot.querySelector('.c').textContent, 'yes');
+
+    el.a = 5;
+    assert.deepEqual(bChanges, [[false, true]]);
+    assert.deepEqual(cChanges, [['no', 'yes']]);
+
+    el.a = 0;
+    assert.deepEqual(bChanges, [[false, true], [true, false]]);
+    assert.deepEqual(cChanges, [['no', 'yes'], ['yes', 'no']]);
+    assert.equal(el.shadowRoot.querySelector('.c').textContent, 'no');
+  });
+
+  it('propagates proxy mutations through computed array observer, mixed expression, and mdw-for', async () => {
+    const tag = nextTag('proxy-computed-array');
+    /** @type {Array<[number, number]>} */
+    const itemListChanges = [];
+    const ProxyList = CustomElement
+      .extend()
+      .observe({
+        records: { type: 'proxy', value: /** @type {Record<string, {id: string, label: string, status: string}>} */ ({}) },
+      })
+      .observe({
+        itemList: {
+          type: 'array',
+          value: [],
+          get({ records }) {
+            return Object.values(records);
+          },
+        },
+      })
+      .expressions({
+        summary({ records, itemList }) {
+          return `${Object.keys(records).length}:${itemList.length}`;
+        },
+      })
+      .html`<span class="summary">{summary}</span><ul><li mdw-for="{item of itemList}" data-id={item.id}>{item.label}:{item.status}</li></ul>`
+      .on({
+        itemListChanged(oldValue, newValue) {
+          itemListChanges.push([oldValue?.length ?? -1, newValue?.length ?? -1]);
+        },
+      })
+      .register(tag);
+
+    container.innerHTML = `<${tag}></${tag}>`;
+    await customElements.whenDefined(tag);
+    /** @type {InstanceType<ProxyList>} */
+    const el = container.querySelector(tag);
+    const summary = el.shadowRoot.querySelector('.summary');
+    const getItems = () => [...el.shadowRoot.querySelectorAll('li')].map((li) => li.textContent);
+
+    assert.equal(summary.textContent, '0:0');
+    assert.deepEqual(getItems(), []);
+    assert.deepEqual(itemListChanges, []);
+
+    el.records.a = { id: 'a', label: 'Alpha', status: 'idle' };
+    el.records.b = { id: 'b', label: 'Beta', status: 'idle' };
+    assert.equal(summary.textContent, '2:2');
+    assert.deepEqual(getItems(), ['Alpha:idle', 'Beta:idle']);
+    assert.deepEqual(itemListChanges, [[0, 1], [1, 2]]);
+
+    for (const entry of Object.values(el.records)) {
+      entry.status = entry.id === 'a' ? 'ready' : 'busy';
+    }
+    assert.deepEqual(getItems(), ['Alpha:ready', 'Beta:busy']);
+  });
 });

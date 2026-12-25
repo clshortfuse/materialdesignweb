@@ -908,10 +908,12 @@ export function defineObservableProperty(object, key, options) {
   /** @return {void} */
   function onInvalidate() {
     // Current value is now invalidated. Recompute and check if changed
-    // eslint-disable-next-line no-multi-assign
-
-    const oldValue = config.computedValues?.get(this);
+    const oldValue = config.computedValues?.has(this)
+      ? config.computedValues.get(this)
+      : config.value;
     const newValue = this[key];
+    // eslint-disable-next-line no-multi-assign
+    (config.computedValues ??= new WeakMap()).set(this, newValue);
     config.needsSelfInvalidation?.delete(this);
     detectChange.call(this, config, oldValue, newValue);
   }
@@ -927,12 +929,7 @@ export function defineObservableProperty(object, key, options) {
    * @return {T2}
    */
   function cachedGet() {
-    const newValue = config.get.call(this, this, internalGet.bind(this));
-    // Store computed value internally. Used by onInvalidate to get previous value
-    // eslint-disable-next-line no-multi-assign
-    const computedValues = (config.computedValues ??= new WeakMap());
-    computedValues.set(this, newValue);
-    return newValue;
+    return config.get.call(this, this, internalGet.bind(this));
   }
 
   /**
@@ -941,12 +938,7 @@ export function defineObservableProperty(object, key, options) {
    */
   function cachedGetProxy() {
     const newValue = config.get.call(this, this, internalGetProxy.bind(this));
-    const resolvedValue = wrapProxy.call(this, newValue);
-    // Store computed value internally. Used by onInvalidate to get previous value
-    // eslint-disable-next-line no-multi-assign
-    const computedValues = (config.computedValues ??= new WeakMap());
-    computedValues.set(this, resolvedValue);
-    return resolvedValue;
+    return wrapProxy.call(this, newValue);
   }
 
   /**
@@ -965,6 +957,8 @@ export function defineObservableProperty(object, key, options) {
     const newValue = this[key];
     if (!config.needsSelfInvalidation.has(this)) return;
     config.needsSelfInvalidation.delete(this);
+    // eslint-disable-next-line no-multi-assign
+    (config.computedValues ??= new WeakMap()).set(this, /** @type {T2} */ (/** @type {unknown} */ (newValue)));
     detectChange.call(this, config, oldValue, newValue);
   }
 
@@ -984,6 +978,8 @@ export function defineObservableProperty(object, key, options) {
     const newValue = this[key];
     if (!config.needsSelfInvalidation.has(this)) return;
     config.needsSelfInvalidation.delete(this);
+    // eslint-disable-next-line no-multi-assign
+    (config.computedValues ??= new WeakMap()).set(this, /** @type {T2} */ (/** @type {unknown} */ (newValue)));
     detectChange.call(this, config, oldValue, newValue);
   }
 

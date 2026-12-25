@@ -59,4 +59,90 @@ describe('observe utilities', () => {
     obj.state.user.name = 'Bea';
     assert.deepEqual(patches[1], { user: { name: 'Bea' } });
   });
+
+  it('preserves computed previous value when getter is read before onInvalidate', () => {
+    /** @type {Array<[any, any]>} */
+    const changes = [];
+    /** @type {any} */
+    const obj = {};
+
+    defineObservableProperty(obj, 'error', { type: 'string' });
+    const erroredConfig = defineObservableProperty(obj, 'errored', {
+      get({ error }) {
+        return Boolean(error);
+      },
+      changedCallback(oldValue, newValue) {
+        changes.push([oldValue, newValue]);
+      },
+    });
+    const [, invalidate] = erroredConfig.watchers.find(([prop]) => prop === 'error');
+
+    // Simulate render.byProp('error') reading obj.errored before watcher invalidates
+    obj.error = 'Bad';
+    assert.isTrue(obj.errored);
+    invalidate.call(obj);
+    assert.deepEqual(changes, [[false, true]]);
+
+    obj.error = null;
+    assert.isFalse(obj.errored);
+    invalidate.call(obj);
+    assert.deepEqual(changes, [[false, true], [true, false]]);
+
+    obj.error = 'Again';
+    assert.isTrue(obj.errored);
+    invalidate.call(obj);
+    assert.deepEqual(changes, [[false, true], [true, false], [false, true]]);
+  });
+
+  it('suppresses spurious change callback when computed default value stays unchanged', () => {
+    /** @type {Array<[any, any]>} */
+    const changes = [];
+    /** @type {any} */
+    const obj = {};
+
+    defineObservableProperty(obj, 'count', { type: 'integer', value: 0 });
+    const positiveConfig = defineObservableProperty(obj, 'positive', {
+      get({ count }) {
+        return count > 0;
+      },
+      changedCallback(oldValue, newValue) {
+        changes.push([oldValue, newValue]);
+      },
+    });
+    const [, invalidate] = positiveConfig.watchers.find(([prop]) => prop === 'count');
+
+    obj.count = -1;
+    invalidate.call(obj);
+    assert.deepEqual(changes, []);
+  });
+
+  it('tracks computed get+set self-invalidation without duplicate notifications', () => {
+    /** @type {Array<[any, any]>} */
+    const changes = [];
+    let backing = 'alpha';
+    /** @type {any} */
+    const obj = {};
+
+    defineObservableProperty(obj, 'dep', { type: 'integer', value: 0 });
+    const labelConfig = defineObservableProperty(obj, 'label', {
+      props: ['dep'],
+      get() {
+        return backing;
+      },
+      set(next) {
+        backing = next;
+      },
+      changedCallback(oldValue, newValue) {
+        changes.push([oldValue, newValue]);
+      },
+    });
+    const [, invalidate] = labelConfig.watchers.find(([prop]) => prop === 'dep');
+
+    obj.label = 'beta';
+    assert.equal(obj.label, 'beta');
+    assert.deepEqual(changes, [['alpha', 'beta']]);
+
+    invalidate.call(obj);
+    assert.deepEqual(changes, [['alpha', 'beta']]);
+  });
 });
