@@ -36,6 +36,10 @@ Add `fullscreen` to `mdw-dialog` for Material 3 full-screen dialog presentation:
 
 In full-screen mode, `mdw-dialog` renders a pinned `64px` header with a leading close button (`×`), a `title-large` headline, and the trailing `actions` slot (hiding the default `cancel` button so `confirm` appears in the header). Scrolling the content elevates the header to `surface-container` and adds a full divider. Clicking the leading close button or pressing `Escape` dispatches a cancelable `cancel` event so applications can show an unsaved-changes confirmation dialog before closing.
 
+## Snackbars
+
+`mdw-snackbar-container` enforces Material 3 single-active FIFO queueing (at most one visible `mdw-snackbar` at a time) across its direct slotted `<mdw-snackbar>` children. Additional snackbars opened via the `open` attribute or `show()` wait until the active snackbar closes and finishes its exit animation. Dismissal timing remains under application control.
+
 ## Related demos
 
 - Dialogs: https://clshortfuse.github.io/materialdesignweb/components/dialogs.html

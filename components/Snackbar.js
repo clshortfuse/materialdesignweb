@@ -57,10 +57,7 @@ export default CustomElement
       if (!this.dispatchEvent(new Event('close', { cancelable: true }))) return;
       if (!this.open) return;
       this.open = false;
-      if (window.getComputedStyle(this).transitionDuration === '0s') return;
-      await new Promise((resolve) => {
-        this.addEventListener('transitionend', resolve, { once: true });
-      });
+      await Promise.allSettled(this.getAnimations().map((animation) => animation.finished));
     },
     /** Show the snackbar (set `open` true). */
     show() {
@@ -75,7 +72,7 @@ export default CustomElement
     },
   })
   .html`
-    <div id=content><slot id=slot></div>
+    <div id=content><slot id=slot></slot></div>
     <mdw-button mdw-if={action} id=action class=button ink={actionInk} type-style={actionTypeStyle}>{action}</mdw-button>
     <mdw-icon-button mdw-if={closeButton} id=close class=button icon={closeIcon} ink={closeInk}>Close</mdw-icon-button>
   `
@@ -127,6 +124,14 @@ export default CustomElement
       letter-spacing: var(--mdw-typescale__body-medium__letter-spacing);
 
       transition: transform 200ms, opacity 200ms, visibility 200ms;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      :host {
+        transform: none;
+
+        transition-duration: 0s;
+      }
     }
 
     :host([action]) {

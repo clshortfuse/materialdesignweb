@@ -75,6 +75,45 @@
           </mdw-box>
         </demo-preview-card>
 
+        <demo-preview-card label="Single-active queue" col-span=12 code="
+&lt;mdw-snackbar-container id=&quot;demo-snackbar-queue&quot;&gt;&lt;/mdw-snackbar-container&gt;
+">
+          <mdw-box gap=12 padding=16>
+            <mdw-box row gap=8 style="flex-wrap:wrap">
+              <mdw-button filled onclick="queueSnackbar('Saved changes')">Add snackbar</mdw-button>
+              <mdw-button filled="tonal" onclick="queueSnackbar('Archived item', 'Undo')">Add with action</mdw-button>
+              <mdw-button outlined onclick="queueThree()">Queue 3 rapidly</mdw-button>
+            </mdw-box>
+          </mdw-box>
+          <mdw-snackbar-container id="demo-snackbar-queue" style="position:fixed;inset-block-end:0;inset-inline:0;z-index:25;"></mdw-snackbar-container>
+          <script>
+            const queueContainer = document.getElementById('demo-snackbar-queue');
+            function queueSnackbar(message, action) {
+              const snackbar = document.createElement('mdw-snackbar');
+              snackbar.textContent = message;
+              snackbar.closeButton = true;
+              if (action) {
+                snackbar.action = action;
+              }
+              let wasOpened = false;
+              snackbar.addEventListener('toggle', () => {
+                if (snackbar.open) {
+                  wasOpened = true;
+                } else if (wasOpened) {
+                  snackbar.remove();
+                }
+              });
+              snackbar.open = true;
+              queueContainer.append(snackbar);
+            }
+            function queueThree() {
+              queueSnackbar('First queued');
+              queueSnackbar('Second queued', 'OK');
+              queueSnackbar('Third queued');
+            }
+          </script>
+        </demo-preview-card>
+
       </mdw-grid>
     </mdw-box>
   </demo-page>
