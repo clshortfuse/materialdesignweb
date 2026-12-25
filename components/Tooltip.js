@@ -24,7 +24,7 @@ export default CustomElement
     open: {
       type: 'boolean',
       changedCallback(oldValue, newValue) {
-        this.updateAriaProperty('ariaHidden', newValue ? 'true' : 'false');
+        this.updateAriaProperty('ariaHidden', newValue ? 'false' : 'true');
       },
     },
   })
@@ -88,4 +88,9 @@ export default CustomElement
       
     }
   `
+  .on({
+    constructed() {
+      this.updateAriaProperty('ariaHidden', 'true');
+    },
+  })
   .autoRegister('mdw-tooltip');
