@@ -27,6 +27,15 @@ Use feedback components for progress, confirmations, and transient UI.
 </mdw-dialog>
 ```
 
+## Full-screen dialogs
+
+Add `fullscreen` to `mdw-dialog` for Material 3 full-screen dialog presentation:
+
+- `fullscreen` (or `fullscreen="compact"`): full-screen below `600px`, automatically adapting to a centered basic dialog at `600px` and above.
+- `fullscreen="always"`: full-screen at any viewport width.
+
+In full-screen mode, `mdw-dialog` renders a pinned `64px` header with a leading close button (`×`), a `title-large` headline, and the trailing `actions` slot (hiding the default `cancel` button so `confirm` appears in the header). Scrolling the content elevates the header to `surface-container` and adds a full divider. Clicking the leading close button or pressing `Escape` dispatches a cancelable `cancel` event so applications can show an unsaved-changes confirmation dialog before closing.
+
 ## Related demos
 
 - Dialogs: https://clshortfuse.github.io/materialdesignweb/components/dialogs.html

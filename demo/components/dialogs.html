@@ -91,6 +91,33 @@
       ">
         <demo-button aria-haspopup=dialog aria-controls="dialog-slider">Slider example</demo-button>
       </demo-preview-card>
+
+      <demo-preview-card label="Full-screen (adaptive &lt; 600px)" col-span=12 code="
+        <mdw-dialog id=dialog-fullscreen fullscreen headline=&quot;Create event&quot; confirm=&quot;Save&quot;>
+          <mdw-box gap=16>
+            <mdw-input autofocus filled label=&quot;Event title&quot;></mdw-input>
+            <mdw-input filled label=&quot;Location&quot;></mdw-input>
+          </mdw-box>
+        </mdw-dialog>
+      ">
+        <demo-button aria-haspopup=dialog aria-controls="dialog-fullscreen">Full-screen (adaptive)</demo-button>
+        <demo-button aria-haspopup=dialog aria-controls="dialog-fullscreen" data-popup-method=showModal>Full-screen
+          (Native Modal)</demo-button>
+      </demo-preview-card>
+
+      <demo-preview-card label="Full-screen (always) with discard confirmation" col-span=12 code="
+        <mdw-dialog id=dialog-fullscreen-always fullscreen=&quot;always&quot; headline=&quot;New note&quot; confirm=&quot;Save&quot;>
+          <mdw-box gap=16>
+            <mdw-input id=note-title autofocus filled label=&quot;Title&quot;></mdw-input>
+            <mdw-textarea id=note-body filled label=&quot;Note&quot;></mdw-textarea>
+            <demo-dummy-text></demo-dummy-text>
+          </mdw-box>
+        </mdw-dialog>
+      ">
+        <demo-button aria-haspopup=dialog aria-controls="dialog-fullscreen-always">Full-screen (always)</demo-button>
+        <demo-button aria-haspopup=dialog aria-controls="dialog-fullscreen-always" data-popup-method=showModal>Full-screen
+          always (Native Modal)</demo-button>
+      </demo-preview-card>
     </mdw-grid>
     <div id=dialogs>
       <mdw-dialog id=dialog-simple headline="My title">Description</mdw-dialog>
@@ -137,7 +164,49 @@
         </div>
 
       </mdw-dialog>
+      <mdw-dialog id=dialog-fullscreen fullscreen headline="Create event" confirm="Save">
+        <mdw-box gap=16>
+          <mdw-input autofocus filled label="Event title"></mdw-input>
+          <mdw-input filled label="Location"></mdw-input>
+        </mdw-box>
+      </mdw-dialog>
+      <mdw-dialog id=dialog-fullscreen-always fullscreen="always" headline="New note" confirm="Save">
+        <mdw-box gap=16>
+          <mdw-input id=note-title autofocus filled label="Title"></mdw-input>
+          <mdw-textarea id=note-body filled label="Note"></mdw-textarea>
+          <demo-dummy-text></demo-dummy-text>
+        </mdw-box>
+      </mdw-dialog>
+      <mdw-dialog id=dialog-discard headline="Discard draft?" confirm="Discard" cancel="Keep editing">
+        You have unsaved changes.
+      </mdw-dialog>
     </div>
+    <script>
+      const noteDialog = document.getElementById('dialog-fullscreen-always');
+      const discardDialog = document.getElementById('dialog-discard');
+      const noteTitle = document.getElementById('note-title');
+      const noteBody = document.getElementById('note-body');
+      let discardBypass = false;
+      noteDialog.addEventListener('cancel', (event) => {
+        if (discardBypass) return;
+        if (!noteTitle.value && !noteBody.value) return;
+        event.preventDefault();
+        if (noteDialog.native) {
+          discardDialog.showModal(noteDialog);
+        } else {
+          discardDialog.showPopup(noteDialog);
+        }
+      });
+      discardDialog.addEventListener('close', () => {
+        if (discardDialog.returnValue === 'confirm') {
+          noteTitle.value = '';
+          noteBody.value = '';
+          discardBypass = true;
+          noteDialog.close('cancel');
+          discardBypass = false;
+        }
+      });
+    </script>
   </demo-page>
 
 </body>

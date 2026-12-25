@@ -1,6 +1,7 @@
 import './Button.js';
 import './Divider.js';
 import './Icon.js';
+import './IconButton.js';
 import './DialogActions.js';
 
 import CustomElement from '../core/CustomElement.js';
@@ -41,11 +42,13 @@ function listTabbables(root) {
  * @param {Node} root
  * @param {boolean} [autofocus=true]
  * @param {boolean} [forward=true]
+ * @param {Element[]} [focusables]
  * @return {boolean} focused
  */
-function focusOnTree(root, autofocus, forward = true) {
+function focusOnTree(root, autofocus, forward = true, focusables = null) {
+  const isRoot = !focusables;
+  const list = focusables ?? [];
   const treeWalker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT);
-  const focusables = [];
   /** @type {Element} */
   let node;
   while ((node = /** @type {Element} */ (treeWalker.nextNode()))) {
@@ -55,6 +58,8 @@ function focusOnTree(root, autofocus, forward = true) {
     }
     if (node.tagName === 'SLOT') {
       for (const el of (/** @type {HTMLSlotElement} */ (node)).assignedElements({ flatten: true })) {
+        // Fallback nodes inside this root will be visited by the tree walker in DOM order.
+        if (el.getRootNode() === root.getRootNode()) continue;
         if (autofocus && el.hasAttribute('autofocus')) {
           if (attemptFocus(el)) return true;
           continue;
@@ -63,25 +68,26 @@ function focusOnTree(root, autofocus, forward = true) {
         if (el.tabIndex >= 0) {
           // Can focus, add to later in case we find an autofocusable
           if (autofocus || !forward) {
-            focusables.push(node);
-          } else if (attemptFocus(node)) {
+            list.push(el);
+          } else if (attemptFocus(el)) {
             return true;
           }
         }
-        if (focusOnTree(el, autofocus, forward)) return true;
+        if (focusOnTree(el, autofocus, forward, list)) return true;
       }
       // Step through
     }
     // @ts-ignore Valid as long tabIndex isn't negative
     if (node.tabIndex >= 0) {
       if (autofocus || !forward) {
-        focusables.push(node);
+        list.push(node);
       } else if (attemptFocus(node)) {
         return true;
       }
     }
   }
-  for (const el of forward ? focusables : focusables.reverse()) {
+  if (!isRoot) return false;
+  for (const el of forward ? list : list.reverse()) {
     if (attemptFocus(el)) return true;
   }
   return false;
@@ -118,8 +124,28 @@ export default CustomElement
     cancel: { value: 'Cancel' },
     /** Label for the confirm action button. */
     confirm: { value: 'Confirm' },
+    /**
+     * Full-screen dialog mode:
+     * - `null`: basic centered dialog (default)
+     * - `''` / `'compact'`: full-screen below 600px, basic dialog at 600px+
+     * - `'always'`: full-screen at any viewport width
+     */
+    fullscreen: {
+      /** @type {null|''|'compact'|'always'} */
+      value: null,
+    },
+    /** Internal: true when full-screen presentation is currently active. */
+    _fullscreenActive: 'boolean',
+    /** Internal: true when full-screen content has scrolled past the top edge. */
+    _scrolled: 'boolean',
   })
   .define({
+    /** Whether full-screen layout should be active for the current viewport. */
+    _shouldFullscreen() {
+      const { fullscreen } = this;
+      if (fullscreen == null) return false;
+      return fullscreen === 'always' || window.innerWidth < 600;
+    },
     /** Dialogs are not anchored to source */
     _anchor: {
       get() { return null; },
@@ -143,24 +169,31 @@ export default CustomElement
     },
     /** Focus the first autofocusable or focusable element inside the dialog. */
     focus() {
-      focusOnTree(this.shadowRoot, true, true);
+      focusOnTree(this.refs.dialog, true, true);
     },
   })
   .expressions({
-    cancelAutoFocus({ default: d }) { return d === 'cancel'; },
-    confirmAutoFocus({ default: d }) { return d === 'confirm'; },
+    cancelAutoFocus({ default: d, _fullscreenActive }) { return !_fullscreenActive && d === 'cancel'; },
+    confirmAutoFocus({ default: d, _fullscreenActive }) { return !_fullscreenActive && d === 'confirm'; },
+    _showIcon({ icon, _fullscreenActive }) { return Boolean(icon && !_fullscreenActive); },
+    _closeLabel({ cancel }) { return cancel || 'Close'; },
+    _topDividerSize({ dividers, _fullscreenActive, _scrolled }) {
+      return (_fullscreenActive && _scrolled) ? (dividers || 'full') : dividers;
+    },
   })
   .html`
     <div id=dialog-inner>
-      <mdw-icon mdw-if={icon} id=icon class=content ink=secondary aria-hidden=true icon={icon}></mdw-icon>
-      <slot id=headline name=headline on-slotchange={onSlotChange} role=header>{headline}</slot>
-      <slot id=fixed name=fixed class=content on-slotchange={onSlotChange}></slot>
-      <mdw-divider id=divider-top size={dividers}></mdw-divider>
-      <slot id=content name=content></slot>
-      <mdw-divider id=divider-bottom size={dividers}></mdw-divider>
-      <slot id=actions name=actions>
+      <div mdw-if={_fullscreenActive} id=header-bg scrolled={_scrolled} aria-hidden=true></div>
+      <mdw-icon-button mdw-if={_fullscreenActive} id=close icon=close>{_closeLabel}</mdw-icon-button>
+      <mdw-icon mdw-if={_showIcon} id=icon class=content ink=secondary aria-hidden=true icon={icon}></mdw-icon>
+      <slot id=headline name=headline on-slotchange={onSlotChange} role=header fullscreen-active={_fullscreenActive}>{headline}</slot>
+      <slot id=fixed name=fixed class=content on-slotchange={onSlotChange} fullscreen-active={_fullscreenActive}></slot>
+      <mdw-divider id=divider-top size={_topDividerSize} fullscreen-active={_fullscreenActive}></mdw-divider>
+      <slot id=content name=content fullscreen-active={_fullscreenActive}></slot>
+      <mdw-divider id=divider-bottom size={dividers} fullscreen-active={_fullscreenActive}></mdw-divider>
+      <slot id=actions name=actions fullscreen-active={_fullscreenActive}>
         <form method=dialog role=none>
-          <mdw-button id=cancel type=submit value=cancel autofocus={cancelAutoFocus} formnovalidate>{cancel}</mdw-button>
+          <mdw-button id=cancel type=submit value=cancel autofocus={cancelAutoFocus} formnovalidate fullscreen-active={_fullscreenActive}>{cancel}</mdw-button>
           <mdw-button id=confirm type=submit value=confirm autofocus={confirmAutoFocus}>{confirm}</mdw-button>
         </form>
       </slot>
@@ -169,6 +202,8 @@ export default CustomElement
   .recompose(({ refs: { dialog, dialogInner, content, slot } }) => {
     dialog.setAttribute('aria-labelledby', 'headline');
     dialog.setAttribute('aria-describedby', 'slot');
+    dialog.setAttribute('fullscreen-active', '{_fullscreenActive}');
+    slot.setAttribute('fullscreen-active', '{_fullscreenActive}');
 
     // Use content slot as content
     // Use default slot as padded content
@@ -299,6 +334,171 @@ export default CustomElement
       margin-block: 24px;
       padding-inline: 24px;
     }
+
+    /* Full-screen dialog */
+    :host([fullscreen="always"]),
+    #dialog[fullscreen-active]:modal {
+      --mdw-bg: var(--mdw-color__surface);
+      --mdw-shape__size: 0px;
+
+      inset: 0;
+
+      display: grid;
+      align-items: stretch;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      grid-template-rows: minmax(64px, auto) auto auto minmax(0, 1fr);
+      justify-content: stretch;
+
+      block-size: 100%;
+      min-block-size: 100%;
+      max-block-size: none;
+      inline-size: 100%;
+      min-inline-size: 0;
+      max-inline-size: none;
+      padding: 0;
+
+      border-radius: 0;
+    }
+
+    :host([fullscreen="always"]:not([open])) {
+      transform: translateY(48px);
+      transform-origin: center !important;
+    }
+
+    @media (width < 600px) {
+      :host([fullscreen=""]),
+      :host([fullscreen="compact"]) {
+        --mdw-bg: var(--mdw-color__surface);
+        --mdw-shape__size: 0px;
+
+        inset: 0;
+
+        display: grid;
+        align-items: stretch;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        grid-template-rows: minmax(64px, auto) auto auto minmax(0, 1fr);
+        justify-content: stretch;
+
+        block-size: 100%;
+        min-block-size: 100%;
+        max-block-size: none;
+        inline-size: 100%;
+        min-inline-size: 0;
+        max-inline-size: none;
+        padding: 0;
+
+        border-radius: 0;
+      }
+
+      :host([fullscreen=""]:not([open])),
+      :host([fullscreen="compact"]:not([open])) {
+        transform: translateY(48px);
+        transform-origin: center !important;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      :host([fullscreen="always"]) {
+        transform: none;
+
+        transition-duration: 0s;
+      }
+
+      @media (width < 600px) {
+        :host([fullscreen=""]),
+        :host([fullscreen="compact"]) {
+          transform: none;
+
+          transition-duration: 0s;
+        }
+      }
+    }
+
+    #header-bg {
+      grid-column: 1 / -1;
+      grid-row: 1;
+
+      background-color: rgb(var(--mdw-color__surface));
+
+      transition: background-color 150ms;
+    }
+
+    #header-bg[scrolled] {
+      background-color: rgb(var(--mdw-color__surface-container));
+    }
+
+    #close {
+      align-self: center;
+      grid-column: 1;
+      grid-row: 1;
+
+      margin-inline-start: 8px;
+
+      z-index: 1;
+    }
+
+    #headline[fullscreen-active] {
+      align-self: center;
+      grid-column: 2;
+      grid-row: 1;
+
+      min-inline-size: 0;
+      padding-block: 14px;
+      padding-inline: 8px;
+
+      z-index: 1;
+
+      font: var(--mdw-typescale__title-large__font);
+      letter-spacing: var(--mdw-typescale__title-large__letter-spacing);
+    }
+
+    #actions[fullscreen-active] {
+      align-self: center;
+      grid-column: 3;
+      grid-row: 1;
+
+      margin-block: 0;
+      padding-inline: 0 12px;
+
+      z-index: 1;
+    }
+
+    #cancel[fullscreen-active] {
+      display: none;
+    }
+
+    #fixed[fullscreen-active] {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+
+    #divider-top[fullscreen-active] {
+      grid-column: 1 / -1;
+      grid-row: 3;
+
+      padding-block-start: 0;
+    }
+
+    #content[fullscreen-active] {
+      display: flex;
+      flex-direction: column;
+      grid-column: 1 / -1;
+      grid-row: 4;
+      overflow-y: auto;
+
+      min-block-size: 0;
+    }
+
+    #slot[fullscreen-active] {
+      flex: 1 0 auto;
+      overflow-y: visible;
+
+      padding-block: 16px 24px;
+    }
+
+    #divider-bottom[fullscreen-active] {
+      display: none;
+    }
   `
   .events({
     keydown(event) {
@@ -306,7 +506,7 @@ export default CustomElement
         if (!this.native) {
           // Tab trap
           event.preventDefault();
-          const tabbables = listTabbables(this.shadowRoot);
+          const tabbables = listTabbables(this.refs.dialog);
           if (event.shiftKey) {
             tabbables.reverse();
           }
@@ -347,7 +547,7 @@ export default CustomElement
     focusout(event) {
       if (!this.open) return;
       if (this._closing) return;
-      if (this.modal) return;
+      if (this.modal || this._fullscreenActive) return;
       if (event.relatedTarget === this.refs.scrim) return;
 
       // Wait until end of event loop cycle to see if focus really is lost
@@ -372,7 +572,38 @@ export default CustomElement
       this.close(returnValue);
     },
   })
+  .on({
+    fullscreenChanged() {
+      this._fullscreenActive = this._shouldFullscreen;
+      if (this.open) {
+        this.updatePopupPosition();
+      }
+    },
+    openChanged(oldValue, open) {
+      if (!open) {
+        this._scrolled = false;
+        if (this.refs.content) {
+          this.refs.content.scrollTop = 0;
+        }
+      }
+    },
+  })
   .childEvents({
+    close: {
+      '~click'() {
+        const cancelEvent = new Event('cancel', { cancelable: true });
+        if (this.dispatchEvent(cancelEvent)) {
+          this.close('cancel');
+        }
+      },
+    },
+    content: {
+      '~scroll'(event) {
+        if (this._fullscreenActive) {
+          this._scrolled = event.currentTarget.scrollTop > 0;
+        }
+      },
+    },
     dialog: {
       cancel(event) {
         event.stopPropagation();
@@ -396,5 +627,45 @@ export default CustomElement
         this.close();
       },
     },
+  })
+  .extend((Base) => class Dialog extends Base {
+    /** @type {InstanceType<ReturnType<PopupMixin>>['updatePopupPosition']} */
+    updatePopupPosition(anchor) {
+      const wasFullscreen = this._fullscreenActive;
+      const active = this._shouldFullscreen;
+      const wasFocused = this.open
+        && (this.matches(':focus-within') || document.activeElement === this);
+      this._fullscreenActive = active;
+      if (active) {
+        Object.assign(this.style, {
+          top: '',
+          left: '',
+          right: '',
+          bottom: '',
+          width: '',
+          height: '',
+          maxWidth: '',
+          maxHeight: '',
+          transformOrigin: '',
+        });
+        Object.assign(this._dialog.style, {
+          width: '',
+          height: '',
+        });
+      } else {
+        super.updatePopupPosition(anchor);
+      }
+      if (wasFullscreen !== active && wasFocused && !this.matches(':focus-within')) {
+        this.focus();
+      }
+    }
+
+    /** @type {InstanceType<ReturnType<PopupMixin>>['close']} */
+    close(returnValue, returnFocus) {
+      if (returnValue !== undefined) {
+        this._dialog.returnValue = returnValue;
+      }
+      return super.close(returnValue, returnFocus);
+    }
   })
   .autoRegister('mdw-dialog');
