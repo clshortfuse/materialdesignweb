@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Material 3 Dialogs — Full-screen dialog measurements</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="../../../theme.css">
+  <link rel="stylesheet" href="../../comparison.css">
+  <style data-material3-fixture-style>
+    #fixture {
+      position: relative;
+      box-sizing: border-box;
+      inline-size: 512px;
+      block-size: 515px;
+      overflow: hidden;
+      background: rgb(232, 222, 248);
+    }
+    .device {
+      position: absolute;
+      inset-inline-start: 149px;
+      inset-block-start: 33.5px;
+      inline-size: 214px;
+      block-size: 454px;
+      box-sizing: border-box;
+      overflow: hidden;
+      border: 4px solid rgb(175, 170, 185);
+      border-radius: 13px;
+      background: rgb(254, 247, 255);
+    }
+    .status-bar {
+      block-size: 26px;
+      background: rgb(254, 247, 255);
+    }
+    .device iframe {
+      display: block;
+      border: 0;
+      inline-size: 412px;
+      block-size: 840px;
+      transform: scale(0.5);
+      transform-origin: top left;
+    }
+  </style>
+</head>
+<body>
+  <!-- Material source: https://m3.material.io/components/dialogs/specs
+       SHA-256: 6d422c822af4d819eda2dc90307bbfa9c0e79f1f48f6a6e74914063e1cec0f77 -->
+  <main class="review">
+    <h1>Dialogs · Full-screen dialog measurements</h1>
+    <p><a href="https://m3.material.io/components/dialogs/specs">Material 3 Dialogs</a></p>
+    <div data-material3-comparison>
+      <div id="fixture" data-material3-media-id="dialogs-specs-img-001">
+        <div class="device">
+          <div class="status-bar" aria-hidden="true"></div>
+          <iframe data-breakpoint="compact" title="Compact 412px full-screen dialog" src="./screens/fullscreen-dialog.html"></iframe>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

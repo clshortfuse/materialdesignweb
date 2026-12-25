@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Full-screen Dialog Screen</title>
+  <link rel="stylesheet" href="../../../../theme.css">
+  <script src="../../../../demo.min.js"></script>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      block-size: 100%;
+      background: rgb(254, 247, 255);
+      overflow: hidden;
+    }
+    .field-label {
+      color: rgb(var(--mdw-color__on-surface-variant));
+    }
+  </style>
+</head>
+<body>
+  <mdw-dialog id="dialog" fullscreen default="none" headline="Full-screen dialog title" confirm="Save">
+    <mdw-box gap="16">
+      <mdw-input outlined label="Label" type="select-one" value="Input">
+        <mdw-listbox>
+          <mdw-list-option value="Input" selected>Input</mdw-list-option>
+        </mdw-listbox>
+      </mdw-input>
+      <mdw-input outlined placeholder="Event name"></mdw-input>
+      <mdw-divider></mdw-divider>
+      <mdw-box gap="8">
+        <mdw-body size="small" class="field-label">From</mdw-body>
+        <mdw-box row gap="12">
+          <mdw-input flex-1 outlined label="Label" type="select-one" value="Input">
+            <mdw-listbox>
+              <mdw-list-option value="Input" selected>Input</mdw-list-option>
+            </mdw-listbox>
+          </mdw-input>
+          <mdw-input flex-1 outlined label="Label" type="select-one" value="All day">
+            <mdw-listbox>
+              <mdw-list-option value="All day" selected>All day</mdw-list-option>
+            </mdw-listbox>
+          </mdw-input>
+        </mdw-box>
+      </mdw-box>
+      <mdw-box gap="8">
+        <mdw-body size="small" class="field-label">To</mdw-body>
+        <mdw-box row gap="12">
+          <mdw-input flex-1 outlined label="Label" type="select-one" value="All day">
+            <mdw-listbox>
+              <mdw-list-option value="All day" selected>All day</mdw-list-option>
+            </mdw-listbox>
+          </mdw-input>
+          <mdw-input flex-1 outlined label="Label" type="select-one" value="All day">
+            <mdw-listbox>
+              <mdw-list-option value="All day" selected>All day</mdw-list-option>
+            </mdw-listbox>
+          </mdw-input>
+        </mdw-box>
+      </mdw-box>
+      <mdw-checkbox>All day</mdw-checkbox>
+      <mdw-box gap="8">
+        <mdw-body size="small" class="field-label">Timezone</mdw-body>
+        <mdw-input outlined label="Label" type="select-one" value="Input">
+          <mdw-listbox>
+            <mdw-list-option value="Input" selected>Input</mdw-list-option>
+          </mdw-listbox>
+        </mdw-input>
+      </mdw-box>
+    </mdw-box>
+  </mdw-dialog>
+  <script type="module">
+    import { addIconAliases } from '../../../../icon-aliases.js';
+
+    addIconAliases();
+
+    const blurActive = () => {
+      let active = document.activeElement;
+      while (active?.shadowRoot?.activeElement) {
+        active = active.shadowRoot.activeElement;
+      }
+      if (active && active !== document.body) {
+        active.blur?.();
+      }
+    };
+
+    const open = () => {
+      const dialog = document.getElementById('dialog');
+      if (!dialog?.showPopup) return;
+      dialog.useHistory = false;
+      dialog.showPopup(undefined, false);
+      blurActive();
+      requestAnimationFrame(blurActive);
+    };
+    Promise.all([
+      customElements.whenDefined('mdw-dialog'),
+      customElements.whenDefined('mdw-icon-button'),
+      customElements.whenDefined('mdw-input'),
+    ]).then(open);
+  </script>
+</body>
+</html>
