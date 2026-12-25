@@ -28,7 +28,7 @@ export default CustomElement
 
     }
 
-    @media (min-width: 648px) {
+    @media (min-width: 600px) {
       :host {
         grid-template-columns: minmax(auto, 1fr);
 
@@ -36,7 +36,7 @@ export default CustomElement
       }
     }
 
-    @media (min-width: 1248px) {
+    @media (min-width: 1200px) {
       :host {
         grid-template-columns: minmax(auto, 60ch);
         justify-content: flex-start;

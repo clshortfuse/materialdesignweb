@@ -18,11 +18,11 @@ export default CustomElement
 
     /**
      * Pixel threshold for auto-closing the nav bar based on viewport width.
-     * A value of `-1` disables auto-close. Default: 728.
+     * A value of `-1` disables auto-close. Default: 600.
      */
     autoClose: {
       type: 'float',
-      empty: 728,
+      empty: 600,
     },
   })
   .set({

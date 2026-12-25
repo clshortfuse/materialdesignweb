@@ -12,6 +12,20 @@ app bars and side navigation.
 - Menus & lists: `mdw-menu`, `mdw-list`, `mdw-list-tree`,
   `mdw-list-tree-item`, `mdw-listbox`
 
+## Adaptive breakpoints
+
+Shell and floating container defaults follow Material 3 window-size classes:
+
+- **Compact (`< 600px`):** `mdw-nav-bar` open (`auto-close="600"`),
+  `mdw-fab-container` visible (`hide-breakpoint="600"`, `16px` margin),
+  `mdw-snackbar-container` centered (`16px` margin).
+- **Medium / Expanded (`600–1199px`):** `mdw-nav-rail` fixed and open
+  (`auto-open="600"`, `auto-close="1200"`, `fixed-breakpoint="600"`),
+  `mdw-fab-container` hidden, `mdw-snackbar-container` uses `24px` margin.
+- **Large+ (`1200px+`):** `mdw-nav-drawer` fixed and open
+  (`auto-open="1200"`, `fixed-breakpoint="1200"`), `mdw-nav-rail` auto-closed,
+  `mdw-snackbar-container` start-aligned (`60ch`).
+
 ## List trees
 
 Use `mdw-list-tree` with direct `mdw-list-tree-item` children. Nested branches

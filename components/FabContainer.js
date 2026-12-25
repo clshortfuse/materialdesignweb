@@ -11,17 +11,20 @@ export default CustomElement
   .mixin(DelegatesFocusMixin)
   .observe({
     /** Hide the FAB container at this min-width (pixels). */
-    hideBreakpoint: { value: 728 },
+    hideBreakpoint: {
+      type: 'float',
+      empty: 600,
+    },
   })
   .observe({
     /**
      * Computed element styles. Generates a media query that hides the
-     * container when `hideBreakpoint` is set.
+     * container when `hideBreakpoint` is set to a non-default value.
      */
     _styles: {
       ...ELEMENT_STYLE_TYPE,
       get({ hideBreakpoint }) {
-        if (hideBreakpoint) {
+        if (hideBreakpoint > 0 && hideBreakpoint !== 600) {
           return `@media(min-width:${hideBreakpoint}px){:host{display:none}}`;
         }
         return undefined;
@@ -44,9 +47,14 @@ export default CustomElement
 
     }
 
-    @media (min-width: 648px) {
+    @media (min-width: 600px) {
       :host {
         margin: 24px;
+      }
+
+      :host(:not([hide-breakpoint])),
+      :host([hide-breakpoint="600"]) {
+        display: none;
       }
     }
 

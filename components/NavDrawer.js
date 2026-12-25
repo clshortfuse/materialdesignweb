@@ -22,20 +22,20 @@ export default SideSheet
 
     /**
      * Viewport width in pixels at or above which the drawer auto-opens.
-     * Use `-1` to disable auto-open. Default: 1248.
+     * Use `-1` to disable auto-open. Default: 1200.
      */
     autoOpen: {
       type: 'float',
-      empty: 1248,
+      empty: 1200,
     },
 
     /**
      * Fixed layout breakpoint in pixels for permanent/dismissible drawer modes.
-     * Default: 1248.
+     * Default: 1200.
      */
     fixedBreakpoint: {
       type: 'float',
-      empty: 1248,
+      empty: 1200,
     },
   })
   .expressions({
