@@ -93,7 +93,7 @@ export default CustomElement
     </div>
     <slot id=trailing name=trailing></slot>
     <div mdw-if={_companionIf} id=companion aria-hidden=true size={size} color={color} raised={_raised}>
-      <slot id=companion-slot name=companion size={size}>{headline}</span>
+      <slot id=companion-slot name=companion size={size}>{headline}</slot>
     </div>
   `
   .childEvents({
@@ -231,7 +231,7 @@ export default CustomElement
       grid-column: 3;
       grid-row: 1;
 
-      color: var(--mdw-color__on-surface-variant);
+      color: rgb(var(--mdw-color__on-surface-variant));
     }
 
     /* Medium */
@@ -319,12 +319,12 @@ export default CustomElement
       }
     }
 
-    #surface[size="small"] {
+    :host([size="small"]) {
       gap: 4px;
-      grid-template-columns: auto 1fr auto;
+      grid-template-columns: auto minmax(0, 1fr) auto;
     }
 
-    #headline:is([size="medium"],[size="large"]) {
+    :host(:is([size="medium"],[size="large"])) #headline {
       opacity: 0;
 
       will-change: opacity;
