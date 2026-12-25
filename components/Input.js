@@ -792,8 +792,8 @@ export default CustomElement
       if (_hasListbox) return 'combobox';
       return null;
     },
-    populatedState({ value, _badInput, _draftInput, type }) {
-      return !!value || _badInput || !!_draftInput || type === 'datetime-local';
+    populatedState({ value, _badInput, _draftInput, _alwaysPopulatedType }) {
+      return !!value || _badInput || !!_draftInput || _alwaysPopulatedType;
     },
   })
   .recompose(({ refs: { control, trailingIcon, shape, labelText } }) => {

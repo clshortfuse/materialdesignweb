@@ -434,4 +434,41 @@ describe('mdw-input', () => {
       assert.equal(axOption.posInSet, 2);
     }
   });
+
+  it('keeps floating label populated for empty date and time input types', async () => {
+    const types = ['date', 'datetime-local', 'time', 'month', 'week'];
+
+    for (const variant of ['outlined', 'filled']) {
+      for (const type of types) {
+        const element = variant === 'outlined'
+          ? html`<mdw-input outlined label="Schedule" type="${type}"></mdw-input>`
+          : html`<mdw-input filled label="Schedule" type="${type}"></mdw-input>`;
+        await wait();
+
+        assert.isTrue(element.refs.labelText.hasAttribute('populated'), `${variant} ${type} labelText`);
+        assert.isTrue(element.refs.shape.hasAttribute('populated'), `${variant} ${type} shape`);
+        if (variant === 'outlined') {
+          assert.isTrue(element.refs.gap.hasAttribute('populated'), `${variant} ${type} gap`);
+        }
+      }
+    }
+
+    const textInput = html`<mdw-input outlined label="Name" type="text"></mdw-input>`;
+    await wait();
+    assert.isFalse(textInput.refs.labelText.hasAttribute('populated'));
+    assert.isFalse(textInput.refs.shape.hasAttribute('populated'));
+    assert.isFalse(textInput.refs.gap.hasAttribute('populated'));
+
+    textInput.type = 'date';
+    await wait();
+    assert.isTrue(textInput.refs.labelText.hasAttribute('populated'));
+    assert.isTrue(textInput.refs.shape.hasAttribute('populated'));
+    assert.isTrue(textInput.refs.gap.hasAttribute('populated'));
+
+    textInput.type = 'text';
+    await wait();
+    assert.isFalse(textInput.refs.labelText.hasAttribute('populated'));
+    assert.isFalse(textInput.refs.shape.hasAttribute('populated'));
+    assert.isFalse(textInput.refs.gap.hasAttribute('populated'));
+  });
 });

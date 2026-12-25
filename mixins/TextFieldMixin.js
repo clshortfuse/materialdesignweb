@@ -4,6 +4,14 @@ import ShapeMixin from './ShapeMixin.js';
 
 /** @typedef {import('../core/CustomElement.js').default} CustomElement */
 
+const ALWAYS_POPULATED_INPUT_TYPES = new Set([
+  'date',
+  'datetime-local',
+  'month',
+  'time',
+  'week',
+]);
+
 /**
  * Composes a text field with label, supporting text, icons and control wiring.
  * @param {ReturnType<import('./ControlMixin.js').default>} Base
@@ -48,6 +56,9 @@ export default function TextFieldMixin(Base) {
     })
     .observe({
       erroredState({ error, _invalid, _userInteracted }) { return _userInteracted && Boolean(error || _invalid); },
+      _alwaysPopulatedType({ type }) {
+        return ALWAYS_POPULATED_INPUT_TYPES.has(type);
+      },
     })
     .expressions({
       computePlaceholder({ filled, outlined, label, placeholder }) {
@@ -63,8 +74,8 @@ export default function TextFieldMixin(Base) {
         return (error || (erroredState && _validationMessage) || supporting) ?? '';
       },
 
-      populatedState({ value, _badInput }) {
-        return !!value || _badInput;
+      populatedState({ value, _badInput, _alwaysPopulatedType }) {
+        return !!value || _badInput || _alwaysPopulatedType;
       },
       _showLabelText({ label, filled, outlined }) {
         return label && (filled || outlined);
