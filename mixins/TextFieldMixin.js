@@ -51,11 +51,15 @@ export default function TextFieldMixin(Base) {
       supporting: 'string',
       /** Error message text */
       error: 'string',
+      /** When true, displays a character counter in the supporting row (using `maxlength` when set). */
+      counter: 'boolean',
+      /** Maximum allowed characters for the field (`-1` when unset). */
+      maxLength: { attr: 'maxlength', type: 'integer', empty: -1 },
       /** Placeholder text (DOMString) */
       placeholder: { nullParser: String },
     })
     .observe({
-      erroredState({ error, _invalid, _userInteracted }) { return _userInteracted && Boolean(error || _invalid); },
+      erroredState({ error, _invalid, _userInteracted }) { return Boolean(error) || (_userInteracted && _invalid); },
       _alwaysPopulatedType({ type }) {
         return ALWAYS_POPULATED_INPUT_TYPES.has(type);
       },
@@ -66,12 +70,22 @@ export default function TextFieldMixin(Base) {
         return placeholder ?? label;
       },
 
-      shouldShowSupporting({ erroredState, supporting }) {
-        return erroredState || (supporting != null);
+      shouldShowSupporting({ erroredState, supporting, counter }) {
+        return erroredState || (supporting != null) || counter;
       },
 
       computeSupportingText({ error, erroredState, _validationMessage, supporting }) {
         return (error || (erroredState && _validationMessage) || supporting) ?? '';
+      },
+
+      computeCounter({ counter, value, maxLength }) {
+        if (!counter) return '';
+        const length = value ? value.length : 0;
+        return maxLength > 0 ? `${length}/${maxLength}` : `${length}`;
+      },
+
+      _controlAriaInvalid({ erroredState }) {
+        return erroredState ? 'true' : null;
       },
 
       populatedState({ value, _badInput, _alwaysPopulatedType }) {
@@ -111,8 +125,8 @@ export default function TextFieldMixin(Base) {
         disabled={disabledState}
         errored={erroredState}>{label}</div>
       <div mdw-if={shouldShowSupporting} id=supporting disabled={disabledState} errored={erroredState}>
-        {computeSupportingText}
-        <slot id=supporting-slot name=supporting></slot>
+        <span id=supporting-text>{computeSupportingText}<slot id=supporting-slot name=supporting></slot></span>
+        <span mdw-if={counter} id=counter>{computeCounter}</span>
       </div>
       
     `
@@ -121,6 +135,7 @@ export default function TextFieldMixin(Base) {
       control.setAttribute('aria-label', '{label}');
       control.setAttribute('input-suffix', '{inputSuffix}');
       control.setAttribute('errored', '{erroredState}');
+      control.setAttribute('aria-invalid', '{_controlAriaInvalid}');
       control.setAttribute('aria-describedby', 'supporting');
       control.removeAttribute('aria-labelledby');
       control.classList.add('inline');
@@ -705,15 +720,33 @@ export default function TextFieldMixin(Base) {
       }
 
       #supporting {
+        display: flex;
+        gap: 16px;
+        justify-content: space-between;
+
         min-block-size: var(--mdw-typescale__body-small__line-height);
         margin-block-start: 4px;
         margin-inline: 16px;
+
+        color: rgb(var(--mdw-color__on-surface-variant));
 
         font-weight: var(--mdw-typescale__body-small__font-weight); /* Not spec */
         font-size: var(--mdw-typescale__body-small__font-size);
         line-height: var(--mdw-typescale__body-small__line-height);
         font-family: var(--mdw-typescale__body-small__font-family); /* Not spec */
         letter-spacing: var(--mdw-typescale__body-small__letter-spacing); /* Not spec */
+      }
+
+      #supporting-text {
+        flex: 1;
+      }
+
+      #counter {
+        flex: none;
+        margin-inline-start: auto;
+
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
       }
 
       /* Error States */

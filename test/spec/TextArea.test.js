@@ -64,4 +64,34 @@ describe('mdw-textarea', () => {
       assert.isFalse(shape.hasAttribute('populated'));
     });
   });
+
+  describe('validation and counter', () => {
+    it('displays opt-in character counter and updates on input', () => {
+      /** @type {InstanceType<TextArea>} */
+      const element = html`<mdw-textarea outlined label="Notes" maxlength="100" counter></mdw-textarea>`;
+      const control = /** @type {HTMLTextAreaElement} */ (element.shadowRoot.querySelector('#control'));
+      const counter = /** @type {HTMLElement} */ (element.shadowRoot.querySelector('#counter'));
+
+      assert.equal(counter.textContent, '0/100');
+      control.value = 'hello';
+      control.dispatchEvent(new Event('input', { bubbles: true }));
+      assert.equal(counter.textContent, '5/100');
+    });
+
+    it('shows explicit error immediately and native errors on reportValidity', () => {
+      /** @type {InstanceType<TextArea>} */
+      const errored = html`<mdw-textarea outlined label="Notes" error="Required note"></mdw-textarea>`;
+      assert.isTrue(errored.erroredState);
+      assert.equal(errored.refs.control.getAttribute('aria-invalid'), 'true');
+      assert.equal(errored.refs.supportingText.textContent, 'Required note');
+
+      /** @type {InstanceType<TextArea>} */
+      const required = html`<mdw-textarea outlined label="Summary" required></mdw-textarea>`;
+      assert.isFalse(required.erroredState);
+      assert.isFalse(required.reportValidity());
+      assert.isTrue(required.erroredState);
+      assert.equal(required.refs.control.getAttribute('aria-invalid'), 'true');
+      assert.isNotEmpty(required.refs.supportingText.textContent);
+    });
+  });
 });

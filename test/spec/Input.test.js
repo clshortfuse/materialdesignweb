@@ -471,4 +471,91 @@ describe('mdw-input', () => {
     assert.isFalse(textInput.refs.shape.hasAttribute('populated'));
     assert.isFalse(textInput.refs.gap.hasAttribute('populated'));
   });
+
+  it('shows explicit error text, errored state, and aria-invalid immediately without blur', async () => {
+    const element = html`<mdw-input outlined label="VIN" error="Invalid VIN" supporting="17 chars"></mdw-input>`;
+    await wait();
+
+    assert.isTrue(element.erroredState);
+    assert.equal(element.refs.control.getAttribute('aria-invalid'), 'true');
+    assert.isTrue(element.refs.supporting.hasAttribute('errored'));
+    assert.isTrue(element.refs.labelText.hasAttribute('errored'));
+    assert.equal(element.refs.supportingText.textContent, 'Invalid VIN');
+
+    element.error = null;
+    await wait();
+
+    assert.isFalse(element.erroredState);
+    assert.isNull(element.refs.control.getAttribute('aria-invalid'));
+    assert.isFalse(element.refs.supporting.hasAttribute('errored'));
+    assert.equal(element.refs.supportingText.textContent, '17 chars');
+  });
+
+  it('shows native validation errors on reportValidity/blur, updates live on input, and clears on reset', async () => {
+    const form = html`
+      <form>
+        <mdw-input outlined name="code" label="Code" required minlength="4" supporting="Min 4 chars"></mdw-input>
+      </form>
+    `;
+    const element = form.querySelector('mdw-input');
+    const control = element.refs.control;
+    await wait();
+
+    // Untouched invalid input does not show error state yet
+    assert.isFalse(element.erroredState);
+    assert.isNull(control.getAttribute('aria-invalid'));
+
+    // reportValidity() reveals error state and message
+    assert.isFalse(element.reportValidity());
+    await wait();
+    assert.isTrue(element.erroredState);
+    assert.equal(control.getAttribute('aria-invalid'), 'true');
+    assert.isNotEmpty(element.refs.supportingText.textContent);
+
+    // Typing a valid value clears error live
+    control.value = 'ABCD';
+    control.dispatchEvent(new Event('input', { bubbles: true }));
+    await wait();
+    assert.isFalse(element.erroredState);
+    assert.isNull(control.getAttribute('aria-invalid'));
+    assert.equal(element.refs.supportingText.textContent, 'Min 4 chars');
+
+    // Clearing the required input re-enables error live
+    control.value = '';
+    control.dispatchEvent(new Event('input', { bubbles: true }));
+    await wait();
+    assert.isTrue(element.erroredState);
+    assert.equal(control.getAttribute('aria-invalid'), 'true');
+
+    // Form reset clears user-interacted error state
+    form.reset();
+    await wait();
+    assert.isFalse(element.erroredState);
+    assert.isNull(control.getAttribute('aria-invalid'));
+  });
+
+  it('shows opt-in character counter using maxlength when set', async () => {
+    const withoutCounter = html`<mdw-input outlined label="State" maxlength="17"></mdw-input>`;
+    await wait();
+    assert.isNull(withoutCounter.shadowRoot.getElementById('counter'));
+    assert.isNull(withoutCounter.shadowRoot.getElementById('supporting'));
+
+    const withMax = html`<mdw-input outlined label="VIN" maxlength="17" supporting="17 chars" counter></mdw-input>`;
+    await wait();
+    assert.equal(withMax.refs.supportingText.textContent, '17 chars');
+    assert.equal(withMax.refs.counter.textContent, '0/17');
+
+    withMax.refs.control.value = '1HGCM';
+    withMax.refs.control.dispatchEvent(new Event('input', { bubbles: true }));
+    await wait();
+    assert.equal(withMax.refs.counter.textContent, '5/17');
+
+    const withoutMax = html`<mdw-input outlined label="Note" counter></mdw-input>`;
+    await wait();
+    assert.equal(withoutMax.refs.counter.textContent, '0');
+    withoutMax.refs.control.value = 'hello';
+    withoutMax.refs.control.dispatchEvent(new Event('input', { bubbles: true }));
+    await wait();
+    assert.equal(withoutMax.refs.counter.textContent, '5');
+  });
 });

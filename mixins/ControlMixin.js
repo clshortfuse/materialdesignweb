@@ -85,6 +85,7 @@ export default function ControlMixin(Base) {
         return validityState;
       },
       reportValidity() {
+        this._userInteracted = true;
         this.checkValidity();
         /** @type {HTMLControlElement} */ (this.refs.control).reportValidity();
         return this.elementInternals.reportValidity();
@@ -177,14 +178,7 @@ export default function ControlMixin(Base) {
         },
         input({ currentTarget }) {
           const control = /** @type {HTMLControlElement} */ (currentTarget);
-          if (this.validity.valid) {
-            // Track internally
-            control.checkValidity();
-            this._badInput = control.validity.badInput;
-          } else {
-            // Perform check in case user has validated
-            this.checkValidity();
-          }
+          this.checkValidity();
           this._onControlValue(control.value);
         },
         change({ currentTarget }) {

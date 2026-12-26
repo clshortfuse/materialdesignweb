@@ -24,6 +24,27 @@ Use `gap` and `padding` from layout components for spacing.
 </mdw-box>
 ```
 
+## Text field validation, supporting text, and counter
+
+`mdw-input`, `mdw-textarea`, and `mdw-select` share `TextFieldMixin`:
+
+- `supporting` (attribute) or `slot="supporting"`: helper text shown beneath the field (linked via `aria-describedby="supporting"`).
+- `error`: explicit error message that immediately displays the error outline, ink, message, and `aria-invalid="true"`.
+- Native constraint validation (`required`, `minlength`, `maxlength`, `pattern`, `setCustomValidity()`): error styling and `validationMessage` appear after `blur` or `reportValidity()`, update live on input, and clear on form reset.
+- `counter`: opt-in boolean attribute that displays the current character count in the supporting row (`length/maxlength` when `maxlength` is set, or `length` otherwise).
+
+```html
+<mdw-input
+  outlined
+  label="VIN"
+  minlength="17"
+  maxlength="17"
+  supporting="17-character vehicle ID"
+  counter
+  required
+></mdw-input>
+```
+
 ## Related demos
 
 - Buttons: https://clshortfuse.github.io/materialdesignweb/components/buttons.html

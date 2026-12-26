@@ -178,7 +178,10 @@ export default function FormAssociatedMixin(Base) {
     .methods({
       checkValidity() { return this.elementInternals.checkValidity(); },
 
-      reportValidity() { return this.elementInternals.reportValidity(); },
+      reportValidity() {
+        this._userInteracted = true;
+        return this.elementInternals.reportValidity();
+      },
 
       /** Refreshes validity flags owned by this generic form control. */
       _updateFormValidity() {
