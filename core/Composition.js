@@ -1,7 +1,7 @@
 /* eslint-disable sort-class-members/sort-class-members */
 
 import CompositionAdapter from './CompositionAdapter.js';
-import { generateCSSStyleSheets, generateHTMLStyleElements } from './css.js';
+import { generateCSSStyleSheets } from './css.js';
 import { observeFunction } from './observe.js';
 import { createEmptyComment, createEmptyTextNode } from './optimizations.js';
 import { generateFragment, inlineFunctions } from './template.js';
@@ -553,9 +553,6 @@ export default class Composition {
   /** @type {CSSStyleSheet[]} */
   adoptedStyleSheets = [];
 
-  /** @type {DocumentFragment} */
-  stylesFragment;
-
   /**
    * List of IDs used by template elements
    * May be needed to be removed when adding to non-DocumentFragment
@@ -766,15 +763,11 @@ export default class Composition {
 
     if (shadowRoot) {
       options.context ??= shadowRoot.host;
-      if ('adoptedStyleSheets' in shadowRoot) {
-        if (this.adoptedStyleSheets.length) {
-          shadowRoot.adoptedStyleSheets = [
-            ...shadowRoot.adoptedStyleSheets,
-            ...this.adoptedStyleSheets,
-          ];
-        }
-      } else if (this.stylesFragment.hasChildNodes()) {
-        instanceFragment.prepend(this.stylesFragment.cloneNode(true));
+      if (this.adoptedStyleSheets.length) {
+        shadowRoot.adoptedStyleSheets = [
+          ...shadowRoot.adoptedStyleSheets,
+          ...this.adoptedStyleSheets,
+        ];
       }
     } else {
       options.context ??= target;
@@ -1501,16 +1494,9 @@ export default class Composition {
       node = treeWalker.nextNode();
     }
 
-    if ('adoptedStyleSheets' in document) {
-      this.adoptedStyleSheets = [
-        ...generateCSSStyleSheets(this.styles),
-      ];
-    } else {
-      this.stylesFragment = generateFragment();
-      this.stylesFragment.append(
-        ...generateHTMLStyleElements(this.styles),
-      );
-    }
+    this.adoptedStyleSheets = [
+      ...generateCSSStyleSheets(this.styles),
+    ];
 
     this.props = this.actionsByPropsUsed
       ? [...this.actionsByPropsUsed.keys()]

@@ -44,26 +44,12 @@ export function createHTMLStyleElement(content, useCache = true) {
   return /** @type {HTMLStyleElement} */ (style.cloneNode(true));
 }
 
-/** @type {boolean} */
-let _cssStyleSheetConstructable;
-
 /**
  * @param {string} content
  * @param {boolean} [useCache=true]
  */
 export function createCSS(content, useCache = true) {
-  if (_cssStyleSheetConstructable == null) {
-    try {
-      const sheet = createCSSStyleSheet(content, useCache);
-      _cssStyleSheetConstructable = true;
-      return sheet;
-    } catch {
-      _cssStyleSheetConstructable = false;
-    }
-  }
-  return _cssStyleSheetConstructable
-    ? createCSSStyleSheet(content, useCache)
-    : createHTMLStyleElement(content, useCache);
+  return createCSSStyleSheet(content, useCache);
 }
 
 /**

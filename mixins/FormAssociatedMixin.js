@@ -1,7 +1,5 @@
 /* https://html.spec.whatwg.org/multipage/form-control-infrastructure.html */
 
-import { CHROME_VERSION } from '../core/dom.js';
-
 /** @typedef {HTMLElement & {value:string}} HTMLControlElement */
 
 /** @typedef {import('../core/CustomElement.js').default} CustomElement */
@@ -279,11 +277,6 @@ export default function FormAssociatedMixin(Base) {
        */
       formStateRestoreCallback(state, mode) {
         void mode;
-        if (CHROME_VERSION < 115) {
-          // formStateRestoreCallback is broken on Chromium
-          // https://bugs.chromium.org/p/chromium/issues/detail?id=1429585
-          return;
-        }
         if (typeof state !== 'string') {
           console.warn('FormAssociatedMixin: (Restore) Could not restore', state);
           return;

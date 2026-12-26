@@ -1,6 +1,6 @@
-# Browsers that we support
+# Browsers that we support (Baseline 2024)
 
-Firefox >= 125
-Safari >= 17.4
-Chrome >= 125
-Edge >= 125
+Firefox >= 133
+Safari >= 18.2
+Chrome >= 131
+Edge >= 131

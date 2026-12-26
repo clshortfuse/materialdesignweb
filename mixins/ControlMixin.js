@@ -1,7 +1,7 @@
 /* https://html.spec.whatwg.org/multipage/form-control-infrastructure.html */
 
 import { cloneAttributeCallback } from '../core/CustomElement.js';
-import { FIREFOX_VERSION, SAFARI_VERSION } from '../core/dom.js';
+import { SAFARI_VERSION } from '../core/dom.js';
 
 import DelegatesFocusMixin from './DelegatesFocusMixin.js';
 import FormAssociatedMixin from './FormAssociatedMixin.js';
@@ -188,7 +188,7 @@ export default function ControlMixin(Base) {
           this.checkValidity();
         },
       },
-      slot: (FIREFOX_VERSION < 116 || SAFARI_VERSION) ? {
+      slot: SAFARI_VERSION ? {
         slotchange({ currentTarget }) {
           // Firefox and Safari will not apply label from slots.
           // https://bugzilla.mozilla.org/show_bug.cgi?id=1826194

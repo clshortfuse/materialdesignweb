@@ -580,7 +580,6 @@ export default function PopupMixin(Base) {
       display: block;
       overflow: auto;
       -webkit-overflow-scrolling: touch;
-      overscroll-behavior: none;
       overscroll-behavior: contain;
 
       box-sizing: border-box;

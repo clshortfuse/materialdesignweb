@@ -269,7 +269,7 @@ export default CustomElement
 
       #shape {
         --max-rows: none;
-        --line-height: var(--mdw-typescale__body-large__line-height);
+        --line-height: 1lh;
         --expected-height: calc(var(--line-height)
           + var(--control__margin-top)
           + var(--control__padding-top)
@@ -278,12 +278,6 @@ export default CustomElement
         max-block-size: 100%;
         grid-row: 1 / 1;
         padding: 0;
-      }
-
-      @supports(height: 1lh) {
-        #shape {
-          --line-height: 1lh;
-        }
       }
 
       #slot {

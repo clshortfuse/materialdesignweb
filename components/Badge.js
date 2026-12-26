@@ -27,12 +27,12 @@ export default CustomElement
       vertical-align: middle;
     
       box-sizing: border-box;
-      min-block-size: var(--mdw-typescale__label-small__line-height);
-      min-inline-size: var(--mdw-typescale__label-small__line-height);
+      min-block-size: 1lh; /* Clamps to 1:1 */
+      min-inline-size: 1lh; /* Clamps to 1:1 */
 
       /* Ensure 16px min-height while keeping display:block */
       padding-block: calc(8px - var(--mdw-typescale__body-small__line-height) / 2);
-      padding-inline: max(4px, calc(4px + (var(--mdw-density) * 2px)));
+      padding-inline: max(0.25lh, calc(0.25lh + (var(--mdw-density) * 2px)));
     
       background-color: rgb(var(--mdw-bg));
       color: rgb(var(--mdw-ink));
@@ -40,14 +40,6 @@ export default CustomElement
       font: var(--mdw-type__font);
       letter-spacing: var(--mdw-type__letter-spacing);
       text-align: center;
-    }
-    
-    @supports (width: 1lh) {
-      :host {
-        min-block-size: 1lh; /* Clamps to 1:1 */
-        min-inline-size: 1lh; /* Clamps to 1:1 */
-        padding-inline: max(0.25lh, calc(0.25lh + (var(--mdw-density) * 2px)));
-      }
     }
     
     :host(:empty) {

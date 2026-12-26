@@ -255,12 +255,9 @@ export const ELEMENT_ANIMATION_TYPE = {
 };
 
 /**
- * @type {WeakMap<CustomElement, Map<string, HTMLStyleElement|CSSStyleSheet>>}
+ * @type {WeakMap<CustomElement, Map<string, CSSStyleSheet>>}
  */
 const styleReferences = new WeakMap();
-
-/** @type {boolean} */
-let useAdoptedStyleSheets = null;
 
 /** @type {import('./observe.js').ObserverOptions<'string',string, CustomElement>} */
 export const ELEMENT_STYLE_TYPE = {
@@ -282,7 +279,7 @@ export const ELEMENT_STYLE_TYPE = {
   propChangedCallback(name, oldValue, newValue) {
     let mapOfStyles;
 
-    /** @type {HTMLStyleElement|CSSStyleSheet} */
+    /** @type {CSSStyleSheet} */
     let styles;
     if (styleReferences.has(this)) {
       mapOfStyles = styleReferences.get(this);
@@ -296,27 +293,16 @@ export const ELEMENT_STYLE_TYPE = {
       styleReferences.set(this, mapOfStyles);
     }
 
-    useAdoptedStyleSheets ??= 'adoptedStyleSheets' in ShadowRoot.prototype;
     if (!styles) {
-      if (useAdoptedStyleSheets) {
-        styles = new CSSStyleSheet();
-        this.shadowRoot.adoptedStyleSheets = [
-          ...this.shadowRoot.adoptedStyleSheets,
-          styles,
-        ];
-      } else {
-        const styleElement = this.ownerDocument.createElement('style');
-        this.shadowRoot.prepend(styleElement);
-        styles = styleElement;
-      }
+      styles = new CSSStyleSheet();
+      this.shadowRoot.adoptedStyleSheets = [
+        ...this.shadowRoot.adoptedStyleSheets,
+        styles,
+      ];
       mapOfStyles.set(name, styles);
     }
     if (newValue) {
-      if (useAdoptedStyleSheets) {
-        /** @type {CSSStyleSheet} */(styles).replaceSync(newValue);
-      } else if (newValue) {
-        /** @type {HTMLStyleElement} */(styles).textContent = newValue;
-      }
+      styles.replaceSync(newValue);
       styles.disabled = false;
     } else {
       styles.disabled = true;

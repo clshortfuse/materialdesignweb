@@ -97,13 +97,8 @@ export default function TypographyMixin(Base) {
       #before {
         display: inline-block;
 
-        block-size: 1.4ex; /* Estimate */
+        block-size: 1cap;
         padding-block-start: 1em; /* Padding to be cropped by wrapper */
-      }
-      @supports(height:1cap) {
-        #before {
-          block-size: 1cap;
-        }
       }
 
       #before[text-leading] {

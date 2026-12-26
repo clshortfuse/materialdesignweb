@@ -331,13 +331,10 @@ export default CustomElement
 
       overflow-y:auto;
 
-      overscroll-behavior: none;
       overscroll-behavior: contain;
 
       box-sizing: border-box;
-      block-size: 100vh;
       block-size: 100dvh;
-      min-block-size: 100vh;
       min-block-size: 100dvh;
       max-block-size: 100%;
 

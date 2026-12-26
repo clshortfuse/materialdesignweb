@@ -169,7 +169,7 @@ export default CustomElement
           + 'background-color:rgb(var(--mdw-page__bg,var(--mdw-color__surface-container)))}'
           + '#slot{display:flex}'
           + '#two{position:sticky;inset-block-start:0;align-self:start;display:flex;'
-          + 'overflow-y:auto;block-size:100vh;block-size:100dvh;max-block-size:100%}';
+          + 'overflow-y:auto;block-size:100dvh;max-block-size:100%}';
         if (paneTwoBreakpoint != null) {
           if (_isLegacyCustomMultipane) {
             return multipaneCSS;
@@ -555,7 +555,6 @@ export default CustomElement
       align-items: center;
       justify-content: center;
 
-      block-size: 100vh;
       block-size: 100dvh;
       min-block-size: 48px;
       max-block-size: 100%;
@@ -679,7 +678,6 @@ export default CustomElement
         display: flex;
         overflow-y: auto;
 
-        block-size: 100vh;
         block-size: 100dvh;
         max-block-size: 100%;
       }
@@ -743,7 +741,6 @@ export default CustomElement
         display: flex;
         overflow-y: auto;
 
-        block-size: 100vh;
         block-size: 100dvh;
         max-block-size: 100%;
       }
@@ -803,7 +800,6 @@ export default CustomElement
         display: flex;
         overflow-y: auto;
 
-        block-size: 100vh;
         block-size: 100dvh;
         max-block-size: 100%;
       }

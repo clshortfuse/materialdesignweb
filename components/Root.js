@@ -155,7 +155,6 @@ export default CustomElement
         / minmax(0px, auto) minmax(0px, 1fr) minmax(0px, auto);
       overflow-x: clip;
 
-      min-block-size: 100vh;
       min-block-size: 100dvh;
 
       font: var(--mdw-typescale__body-large__font);

@@ -421,7 +421,6 @@ export default CustomElement
 
       overflow-y: clip;
 
-      overscroll-behavior: none;
       overscroll-behavior: contain;
 
       box-sizing: border-box;

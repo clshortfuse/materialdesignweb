@@ -176,10 +176,9 @@ export default class CustomElement extends HTMLElement {
 
   static interpolatesTemplate = true;
 
-  static supportsElementInternals = 'attachInternals' in HTMLElement.prototype;
+  static supportsElementInternals = true;
 
-  static supportsElementInternalsRole = CustomElement.supportsElementInternals
-    && 'role' in ElementInternals.prototype;
+  static supportsElementInternalsRole = true;
 
   static defined = false;
 
@@ -1172,9 +1171,7 @@ export default class CustomElement extends HTMLElement {
   constructor(...args) {
     super();
 
-    if (CustomElement.supportsElementInternals) {
-      this.elementInternals = this.attachInternals();
-    }
+    this.elementInternals = this.attachInternals();
 
     this.attachShadow({ mode: 'open', delegatesFocus: this.delegatesFocus });
 

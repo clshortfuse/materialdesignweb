@@ -42,7 +42,7 @@ export default CustomElement
       box-sizing: border-box;
 
       /* Ensure 24px min-height while keeping display:block */
-      padding-block: calc(12px - var(--mdw-typescale__body-small__line-height) / 2);
+      padding-block: calc(12px - 0.5lh);
       padding-inline: 8px;
 
       pointer-events: none;
@@ -58,12 +58,6 @@ export default CustomElement
       letter-spacing: var(--mdw-typescale__body-small__letter-spacing);
 
       transition: transform 200ms, opacity 200ms;
-    }
-
-    @supports(width: 1lh) {
-      :host {
-        padding-block: calc(12px - 0.5lh);
-      }
     }
 
     :host([open]) {

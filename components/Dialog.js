@@ -250,7 +250,6 @@ export default CustomElement
       justify-content: center;
       overflow: visible;
       -webkit-overflow-scrolling: touch;
-      overscroll-behavior: none;
       overscroll-behavior: contain;
 
       max-block-size: calc(100% - 40px);

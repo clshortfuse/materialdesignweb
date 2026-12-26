@@ -250,7 +250,7 @@ export default CustomElement
        * Shift up = 1lh - 28px
        */
       /* stylelint-disable-next-line declaration-property-value-disallowed-list */
-      margin-block-start: calc(28px - var(--mdw-typescale__headline-small__line-height));
+      margin-block-start: calc(28px - 1lh);
       padding-block-end: 20px;
       padding-inline: 16px;
 
@@ -273,26 +273,13 @@ export default CustomElement
        * Shift up = 2lh - 68px
        */
 
-      min-block-size: calc(2 * var(--mdw-typescale__headline-medium__line-height));
+      min-block-size: 2lh;
       /* stylelint-disable-next-line declaration-property-value-disallowed-list */
-      margin-block-start: calc(68px - (2 * var(--mdw-typescale__headline-medium__line-height)));
+      margin-block-start: calc(68px - 2lh);
 
       font: var(--mdw-typescale__headline-medium__font);
       letter-spacing: var(--mdw-typescale__headline-medium__letter-spacing);
       white-space: normal;
-    }
-
-    @supports(width: 1lh) {
-      #companion {
-        /* stylelint-disable-next-line declaration-property-value-disallowed-list */
-        margin-block-start: calc(28px - 1lh);
-      }
-
-      #companion[size="large"] {
-        min-block-size: 2lh;
-        /* stylelint-disable-next-line declaration-property-value-disallowed-list */
-        margin-block-start: calc(68px - 2lh);
-      }
     }
 
     #companion-slot {
@@ -306,17 +293,9 @@ export default CustomElement
     }
 
     #companion-slot[size="large"] {
-      max-block-size: calc(2 * var(--mdw-typescale__headline-medium__line-height));
-    }
-
-    @supports(-webkit-line-clamp: 2) {
-      #companion-slot[size="large"] {
-        display: -webkit-box;
-        -webkit-box-orient: vertical;
-        -webkit-line-clamp: 2;
-
-        max-block-size: none;
-      }
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
     }
 
     :host([size="small"]) {

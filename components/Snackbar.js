@@ -161,31 +161,19 @@ export default CustomElement
     }
 
     #slot {
-      display: block;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
       overflow-x: hidden;
       overflow-y: hidden;
 
-      max-block-size: calc(var(--mdw-type__line-height) * 2);
+      max-block-size: 2lh;
 
       text-align: start;
       text-overflow: ellipsis;
       text-transform: none;
       white-space: normal;
       word-break: break-word;
-    }
-
-    @supports(width: 1lh) {
-      #slot {
-        max-block-size: 2lh;
-      }
-    }
-
-    @supports(-webkit-line-clamp:1) {
-      #slot {
-        display: -webkit-box;
-        -webkit-box-orient: vertical;
-        -webkit-line-clamp: 2;
-      }
     }
   `
   .autoRegister('mdw-snackbar');

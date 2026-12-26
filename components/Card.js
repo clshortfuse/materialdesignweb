@@ -12,8 +12,6 @@ import StateMixin from '../mixins/StateMixin.js';
 
 import Box from './Box.js';
 
-const SUPPORTS_INERT = 'inert' in HTMLElement.prototype;
-
 /**
  * Cards display content and actions about a single subject.
  * @see https://m3.material.io/components/cards/specs
@@ -57,7 +55,7 @@ export default Box
     },
   })
   .expressions({
-    showBlocker: ({ disabledState, disabled }) => disabledState && (!disabled || !SUPPORTS_INERT),
+    showBlocker: ({ disabledState, disabled }) => disabledState && !disabled,
     showButton: ({ actionable, href }) => Boolean(actionable || href),
   })
   .methods({
@@ -203,13 +201,6 @@ export default Box
       click() {
         if (this.disabledState) return;
         this.dispatchEvent(new Event('action'));
-      },
-    },
-    slot: SUPPORTS_INERT ? {} : {
-      focusin() {
-        if (this.disabledState) {
-          console.warn('Inert not supported. Element should be able to receive focus');
-        }
       },
     },
   })

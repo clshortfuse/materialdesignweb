@@ -198,27 +198,15 @@ export default function StateMixin(Base) {
 
         pointer-events: none;
 
-        opacity: var(--mdw-state__opacity);
+        opacity: 1;
         /* opacity handled by theme engine */
-        background-color: currentColor;
+        background-color: color-mix(in srgb, currentColor calc(100% * var(--mdw-state__opacity)), transparent);
         border-radius: inherit;
 
         transition-delay: 0ms;
         transition-duration: 000ms;
-        transition-property: opacity, color, background-color;
-        will-change: opacity;
-      }
-
-      /** Reduce RAM usage by not creating stack contexts */
-      @supports(background-color: color-mix(in srgb, red calc(100%), red)) {
-        #state {
-          opacity: 1;
-
-          background-color: color-mix(in srgb, currentColor calc(100% * var(--mdw-state__opacity)), transparent);
-
-          transition-property: color, background-color;
-          will-change: color, background-color;
-        }
+        transition-property: color, background-color;
+        will-change: color, background-color;
       }
 
       #state[touched] {

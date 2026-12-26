@@ -20,7 +20,6 @@ export default CustomElement
       display: block;
       overflow: overlay;
 
-      overscroll-behavior: none;
       overscroll-behavior: contain;
       scrollbar-color: transparent transparent;
       scrollbar-width: none;

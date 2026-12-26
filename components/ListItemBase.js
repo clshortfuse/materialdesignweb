@@ -324,7 +324,8 @@ export default CustomElement
     }
 
     #slot, #supporting {
-      display: block;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
       overflow-x: hidden;
       overflow-y: hidden;
 
@@ -335,54 +336,27 @@ export default CustomElement
       word-break: break-word;
     }
 
+    #slot {
+      max-block-size: 1lh;
+      -webkit-line-clamp: 1;
+    }
+
+    #supporting {
+      max-block-size: 2lh;
+      -webkit-line-clamp: 2;
+    }
+
     #supporting[lines="2"] {
-      min-block-size: var(--mdw-typescale__body-medium__line-height);
-      max-block-size: var(--mdw-typescale__body-medium__line-height);
+      min-block-size: 1lh;
+      max-block-size: 1lh;
+      -webkit-line-clamp: 1;
     }
 
     #supporting[lines="3"] {
-      min-block-size: calc(var(--mdw-typescale__body-medium__line-height) * 2);
-      max-block-size: calc(var(--mdw-typescale__body-medium__line-height) * 2);
+      min-block-size: 2lh;
+      max-block-size: 2lh;
 
       white-space: pre-line;
-    }
-
-    @supports(width: 1lh) {
-      #slot {
-        max-block-size: 1lh;
-      }
-
-      #supporting {
-        max-block-size: 2lh;
-      }
-
-      #supporting[lines="2"] {
-        min-block-size: 1lh;
-        max-block-size: 1lh;
-      }
-
-      #supporting[lines="3"] {
-        min-block-size: 2lh;
-        max-block-size: 2lh;
-      }
-    }
-
-    @supports(-webkit-line-clamp:1) {
-      #slot {
-        display: -webkit-box;
-        -webkit-box-orient: vertical;
-        -webkit-line-clamp: 1;
-      }
-
-      #supporting {
-        display: -webkit-box;
-        -webkit-line-clamp: 2;
-        -webkit-box-orient: vertical;
-      }
-
-      #supporting[lines="2"] {
-        -webkit-line-clamp: 1;
-      }
     }
 
     #avatar {

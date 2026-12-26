@@ -189,7 +189,7 @@ export default CustomElement
       align-items: center;
       justify-content: center;
 
-      transform: translateX(calc(var(--mdw-dir, 1) * var(--mdw-switch__value) * (52px - 100%)));
+      transform: translateX(calc(var(--mdw-dir, 1) * var(--mdw-switch__value) * (100cqw - 100%)));
 
       border-radius: inherit;
       aspect-ratio: 1/1;
@@ -197,12 +197,6 @@ export default CustomElement
 
     :dir(rtl) #thumb {
       --mdw-dir: -1;
-    }
-
-    @supports(width: 1cqw) {
-      #thumb {
-        transform: translateX(calc(var(--mdw-dir, 1) * var(--mdw-switch__value) * (100cqw - 100%)));
-      }
     }
 
     #slot {
