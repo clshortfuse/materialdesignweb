@@ -3,6 +3,7 @@ import { assert } from '@esm-bundle/chai';
 import {
   applyMergePatch,
   buildMergePatch,
+  hasMergePatch,
 } from '../../core/jsonMergePatch.js';
 
 describe('jsonMergePatch strategies', () => {
@@ -54,5 +55,14 @@ describe('jsonMergePatch strategies', () => {
     const patch = buildMergePatch(previous, current, 'clone');
     assert.deepEqual(patch, [3, 4]);
     assert.notEqual(patch, current);
+  });
+
+  it('hasMergePatch handles nullish targets and new nested object keys', () => {
+    assert.isTrue(hasMergePatch(null, { a: 1 }));
+    assert.isTrue(hasMergePatch(undefined, { a: { b: 1 } }));
+    assert.isTrue(hasMergePatch({ a: { id: 'a' } }, { c: { id: 'c' } }));
+    assert.isFalse(hasMergePatch({ a: { id: 'a' } }, { a: { id: 'a' } }));
+    assert.isFalse(hasMergePatch({ a: 1 }, { b: null }));
+    assert.isTrue(hasMergePatch({ a: 1 }, { a: null }));
   });
 });

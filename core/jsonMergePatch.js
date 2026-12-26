@@ -274,7 +274,7 @@ export function buildMergePatch(previous, current, arrayStrategy = 'reference') 
 export function hasMergePatchReference(target, patch) {
   if (target === patch) return false;
   if (patch == null || typeof patch !== 'object') return true;
-  if (target != null && typeof target !== 'object') {
+  if (target == null || typeof target !== 'object') {
     return true;
   }
   for (const [key, value] of Object.entries(patch)) {

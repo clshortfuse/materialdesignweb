@@ -2044,5 +2044,9 @@ describe('CustomElement API parity', () => {
       entry.status = entry.id === 'a' ? 'ready' : 'busy';
     }
     assert.deepEqual(getItems(), ['Alpha:ready', 'Beta:busy']);
+
+    el.records = { c: { id: 'c', label: 'Gamma', status: 'done' } };
+    assert.equal(summary.textContent, '1:1');
+    assert.deepEqual(getItems(), ['Gamma:done']);
   });
 });
