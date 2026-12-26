@@ -4,6 +4,7 @@ import '../../loaders/theme.js';
 import Input from '../../components/Input.js';
 import '../../components/Listbox.js';
 import '../../components/ListOption.js';
+import CustomElement from '../../core/CustomElement.js';
 import { SAFARI_VERSION } from '../../core/dom.js';
 import { axTree, iterateMeaningfulAXNodes } from '../plugins/axTree.js';
 import { html, makeFromConstructor, makeFromString, makeFromTagName, sendKeypress, typeKeys } from '../utils.js';
@@ -557,5 +558,47 @@ describe('mdw-input', () => {
     withoutMax.refs.control.dispatchEvent(new Event('input', { bubbles: true }));
     await wait();
     assert.equal(withoutMax.refs.counter.textContent, '5');
+  });
+
+  it('detaches an open select-one mdw-input via mdw-if without throwing NotFoundError', async () => {
+    const tag = 'test-input-mdw-if-detach';
+    if (!customElements.get(tag)) {
+      CustomElement
+        .extend()
+        .observe({
+          show: { type: 'boolean', value: true },
+        })
+        .html`
+          <mdw-input id="input" mdw-if={show} type="select-one" label="Vehicle">
+            <mdw-listbox>
+              <mdw-list-option value="1">Van</mdw-list-option>
+              <mdw-list-option value="2">Sedan</mdw-list-option>
+            </mdw-listbox>
+          </mdw-input>
+        `
+        .register(tag);
+    }
+
+    const host = html`<${tag}></${tag}>`;
+    await wait();
+
+    const input = host.shadowRoot.getElementById('input');
+    input.showListbox();
+    input.refs.control.focus();
+    await wait();
+
+    assert.isTrue(input.nextElementSibling?.localName === 'mdw-popup');
+
+    // Flipping mdw-if false removes focused input whose blur listener removes sharedPopup (its nextSibling)
+    host.show = false;
+    await wait();
+
+    assert.isNull(host.shadowRoot.querySelector('mdw-input'));
+    assert.isNull(host.shadowRoot.querySelector('mdw-popup'));
+
+    // Re-showing restores the input cleanly
+    host.show = true;
+    await wait();
+    assert.isNotNull(host.shadowRoot.querySelector('mdw-input'));
   });
 });

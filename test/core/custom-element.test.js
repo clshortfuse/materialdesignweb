@@ -4,6 +4,7 @@
 
 import { assert } from '@esm-bundle/chai';
 
+import CompositionAdapter from '../../core/CompositionAdapter.js';
 import CustomElement, { cloneAttributeCallback } from '../../core/CustomElement.js';
 
 describe('CustomElement API parity', () => {
@@ -2048,5 +2049,133 @@ describe('CustomElement API parity', () => {
     el.records = { c: { id: 'c', label: 'Gamma', status: 'done' } };
     assert.equal(summary.textContent, '1:1');
     assert.deepEqual(getItems(), ['Gamma:done']);
+  });
+
+  it('detaches focused elements safely when blur or disconnect removes nextSibling', async () => {
+    const childTag = nextTag('sibling-cleaner');
+    const hostTag = nextTag('sibling-cleaner-host');
+
+    class SiblingCleaner extends HTMLElement {
+      constructor() {
+        super();
+        this._onBlur = () => {
+          this._sibling?.remove();
+          this._sibling = null;
+        };
+      }
+
+      connectedCallback() {
+        if (!this.hasAttribute('tabindex')) {
+          this.tabIndex = 0;
+        }
+        const sibling = document.createElement('div');
+        sibling.className = 'attached-sibling';
+        this._sibling = sibling;
+        this.insertAdjacentElement('afterend', sibling);
+        this.addEventListener('blur', this._onBlur);
+      }
+
+      disconnectedCallback() {
+        this.removeEventListener('blur', this._onBlur);
+        this._sibling?.remove();
+        this._sibling = null;
+      }
+    }
+    customElements.define(childTag, SiblingCleaner);
+
+    const Host = CustomElement
+      .extend()
+      .observe({
+        show: { type: 'boolean', value: true },
+        items: { type: 'array', value: [] },
+      })
+      .html`
+        <div class="if-box"><${childTag} mdw-if={show}></${childTag}></div>
+        <ul class="for-box"><li mdw-for="{item of items}" data-id={item.id}><${childTag} mdw-if={item.visible}></${childTag}></li></ul>
+        <div class="node-box">{dynamic}</div>
+      `
+      .register(hostTag);
+
+    container.innerHTML = `<${hostTag}></${hostTag}>`;
+    await customElements.whenDefined(hostTag);
+    /** @type {InstanceType<Host>} */
+    const el = container.querySelector(hostTag);
+    const ifBox = el.shadowRoot.querySelector('.if-box');
+    const forBox = el.shadowRoot.querySelector('.for-box');
+    const nodeBox = el.shadowRoot.querySelector('.node-box');
+
+    // 1. mdw-if toggle true -> false -> true (while focused)
+    assert.equal(ifBox.querySelectorAll(childTag).length, 1);
+    assert.equal(ifBox.querySelectorAll('.attached-sibling').length, 1);
+    ifBox.querySelector(childTag).focus();
+    el.show = false;
+    assert.equal(ifBox.querySelectorAll(childTag).length, 0);
+    assert.equal(ifBox.querySelectorAll('.attached-sibling').length, 0);
+    el.show = true;
+    assert.equal(ifBox.querySelectorAll(childTag).length, 1);
+    assert.equal(ifBox.querySelectorAll('.attached-sibling').length, 1);
+
+    // 2. mdw-if inside mdw-for toggle true -> false -> true (while focused)
+    el.items = [{ id: '1', visible: true }];
+    assert.equal(forBox.querySelectorAll(childTag).length, 1);
+    assert.equal(forBox.querySelectorAll('.attached-sibling').length, 1);
+    forBox.querySelector(childTag).focus();
+    el.items = [{ id: '1', visible: false }];
+    assert.equal(forBox.querySelectorAll(childTag).length, 0);
+    assert.equal(forBox.querySelectorAll('.attached-sibling').length, 0);
+    el.items = [{ id: '1', visible: true }];
+    assert.equal(forBox.querySelectorAll(childTag).length, 1);
+    assert.equal(forBox.querySelectorAll('.attached-sibling').length, 1);
+
+    // 3. Dynamic node replacement via render() (Node -> null, Node -> Node, Node -> Text) while focused
+    const firstDynamic = document.createElement(childTag);
+    el.render({ dynamic: firstDynamic });
+    assert.equal(nodeBox.querySelectorAll(childTag).length, 1);
+    assert.equal(nodeBox.querySelectorAll('.attached-sibling').length, 1);
+    firstDynamic.focus();
+    el.render({ dynamic: null });
+    assert.equal(nodeBox.querySelectorAll(childTag).length, 0);
+    assert.equal(nodeBox.querySelectorAll('.attached-sibling').length, 0);
+
+    const secondDynamic = document.createElement(childTag);
+    el.render({ dynamic: secondDynamic });
+    assert.equal(nodeBox.querySelectorAll('.attached-sibling').length, 1);
+    secondDynamic.focus();
+    const replacement = document.createElement('span');
+    replacement.textContent = 'next';
+    el.render({ dynamic: replacement });
+    assert.equal(nodeBox.querySelectorAll(childTag).length, 0);
+    assert.equal(nodeBox.querySelectorAll('.attached-sibling').length, 0);
+    assert.equal(nodeBox.textContent, 'next');
+
+    const thirdDynamic = document.createElement(childTag);
+    el.render({ dynamic: thirdDynamic });
+    assert.equal(nodeBox.querySelectorAll('.attached-sibling').length, 1);
+    thirdDynamic.focus();
+    el.render({ dynamic: 'text-after' });
+    assert.equal(nodeBox.querySelectorAll(childTag).length, 0);
+    assert.equal(nodeBox.querySelectorAll('.attached-sibling').length, 0);
+    assert.equal(nodeBox.textContent, 'text-after');
+
+    // 4. Direct CompositionAdapter.hide() / .show() while focused
+    const adapterHost = document.createElement('div');
+    const adapterAnchor = document.createComment('');
+    adapterHost.append(adapterAnchor);
+    container.append(adapterHost);
+    const adapterChild = document.createElement(childTag);
+    adapterAnchor.before(adapterChild);
+    const adapter = new CompositionAdapter({ anchorNode: adapterAnchor, composition: null, renderOptions: null });
+    /** @type {import('../../core/CompositionAdapter.js').ItemMetadata} */
+    const metadata = { element: adapterChild, key: 'k', domNode: adapterChild, render: () => {} };
+    adapter.metadata.push(metadata);
+    adapter.keys.push('k');
+    assert.equal(adapterHost.querySelectorAll('.attached-sibling').length, 1);
+    adapterChild.focus();
+    assert.isTrue(adapter.hide(0, metadata));
+    assert.equal(adapterHost.querySelectorAll(childTag).length, 0);
+    assert.equal(adapterHost.querySelectorAll('.attached-sibling').length, 0);
+    assert.isTrue(adapter.show(0, metadata));
+    assert.equal(adapterHost.querySelectorAll(childTag).length, 1);
+    assert.equal(adapterHost.querySelectorAll('.attached-sibling').length, 1);
   });
 });

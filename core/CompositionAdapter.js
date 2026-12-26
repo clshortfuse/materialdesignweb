@@ -375,7 +375,8 @@ export default class CompositionAdapter {
       metadata.comment = comment;
     }
 
-    element.replaceWith(comment);
+    element.parentNode?.insertBefore(comment, element);
+    element.remove();
     metadata.domNode = comment;
     metadata.hidden = true;
     return true;

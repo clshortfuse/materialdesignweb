@@ -206,7 +206,9 @@ function writeDynamicNode({ nodeStates, comments, nodes }, value) {
       comment = createEmptyComment();
       comments[commentIndex] = comment;
     }
-    nodes[nodeIndex].replaceWith(comment);
+    const detachedNode = nodes[nodeIndex];
+    detachedNode.parentNode?.insertBefore(comment, detachedNode);
+    detachedNode.remove();
     // eslint-disable-next-line no-bitwise
     nodeStates[nodeIndex] |= 0b0001; // set hidden bit
     return;
@@ -222,7 +224,10 @@ function writeDynamicNode({ nodeStates, comments, nodes }, value) {
     if (value.nodeType === DOCUMENT_FRAGMENT_NODE) {
       console.warn('Dynamic nodes do not support DocumentFragment yet');
     } else if (node !== value) {
-      node.replaceWith(value);
+      if (!hidden) {
+        node.parentNode?.insertBefore(value, node);
+        node.remove();
+      }
       nodes[nodeIndex] = /** @type {Element} */ (value);
     }
     // eslint-disable-next-line no-bitwise
@@ -232,7 +237,10 @@ function writeDynamicNode({ nodeStates, comments, nodes }, value) {
     console.warn('Dynamic nodes not supported yet');
   } else if (isDynamicNode) {
     const textNode = new Text(value);
-    node.replaceWith(textNode);
+    if (!hidden) {
+      node.parentNode?.insertBefore(textNode, node);
+      node.remove();
+    }
     nodes[nodeIndex] = textNode;
     // eslint-disable-next-line no-bitwise
     nodeStates[nodeIndex] &= ~0b0010; // unset dynamic-node bit
@@ -244,7 +252,7 @@ function writeDynamicNode({ nodeStates, comments, nodes }, value) {
 
   if (hidden) {
     const comment = comments[commentIndex];
-    comment.replaceWith(node);
+    comment.replaceWith(nodes[nodeIndex]);
     // eslint-disable-next-line no-bitwise
     nodeStates[nodeIndex] &= ~0b0001; // unset hidden bit
   }
@@ -273,7 +281,8 @@ function writeDOMElementAttachedState({ nodeStates, nodes, comments }, value) {
     // eslint-disable-next-line no-bitwise
     nodeStates[nodeIndex] &= ~0b0001; // unset hidden bit
   } else {
-    element.replaceWith(comment);
+    element.parentNode?.insertBefore(comment, element);
+    element.remove();
     // eslint-disable-next-line no-bitwise
     nodeStates[nodeIndex] |= 0b0001; // set hidden bit
   }
