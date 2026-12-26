@@ -141,23 +141,29 @@ export default CustomElement
   })
   .html`<slot id=slot></slot>`
   .methods({
+    /** Whether a backdrop scrim should be shown for the current state. */
+    _needsScrim() {
+      return this.open && !this.fixed;
+    },
+    /** Handle scrim clicks; subclasses may override to collapse instead of closing. */
+    _onScrimClick() {
+      this.open = false;
+      if (!this.dispatchEvent(new Event('close', { cancelable: true }))) {
+        // Revert if cancelled
+        this.open = true;
+      }
+    },
     /**
      * Ensure a scrim is present when the sheet is modal (open && !fixed).
      * When `animate` is true, keep the scrim around to run its fade-out.
      */
     checkForScrim(animate = false) {
-      let { open, fixed, _scrim } = this;
-      if (open && !fixed) {
+      let { _scrim } = this;
+      if (this._needsScrim()) {
         if (!this.isConnected) return;
         if (!_scrim) {
           _scrim = new Scrim();
-          _scrim.addEventListener('click', () => {
-            this.open = false;
-            if (!this.dispatchEvent(new Event('close', { cancelable: true }))) {
-              // Revert if cancelled
-              this.open = true;
-            }
-          });
+          _scrim.addEventListener('click', () => this._onScrimClick());
           this._scrim = _scrim;
         }
         this.before(_scrim);

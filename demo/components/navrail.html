@@ -23,7 +23,7 @@
 &lt;/mdw-nav-rail&gt;
 ">
           <div>
-            <mdw-nav-rail style="min-height:400px;max-height:400px" fixed-breakpoint=0 auto-open=0 auto-close=-1>
+            <mdw-nav-rail style="min-height:400px;max-height:400px" fixed-breakpoint=0 auto-open=0 auto-close=-1 auto-expand=-1>
               <mdw-nav-rail-item icon="edit" href="#navrail">Default</mdw-nav-rail-item>
               <mdw-nav-rail-item icon="change_history" href="#navrail"
                 color=primary-container>Primary</mdw-nav-rail-item>
@@ -42,7 +42,7 @@
 ">
           <div>
             <mdw-nav-rail align=start style="min-height:400px;max-height:400px" fixed-breakpoint=0 auto-open=0
-              auto-close=-1>
+              auto-close=-1 auto-expand=-1>
               <mdw-nav-rail-item icon="edit" href="#navrail">Default</mdw-nav-rail-item>
               <mdw-nav-rail-item icon="change_history" href="#navrail"
                 color=primary-container>Primary</mdw-nav-rail-item>
@@ -61,7 +61,7 @@
 ">
           <div>
             <mdw-nav-rail align=end style="min-height:400px;max-height:400px" fixed-breakpoint=0 auto-open=0
-              auto-close=-1>
+              auto-close=-1 auto-expand=-1>
               <mdw-nav-rail-item icon="edit" href="#navrail">Default</mdw-nav-rail-item>
               <mdw-nav-rail-item icon="change_history" href="#navrail"
                 color=primary-container>Primary</mdw-nav-rail-item>
@@ -80,7 +80,7 @@
 &lt;/mdw-nav-rail&gt;
 ">
           <div>
-            <mdw-nav-rail style="min-height:400px;max-height:400px" fixed-breakpoint=0 auto-open=0 auto-close=-1>
+            <mdw-nav-rail style="min-height:400px;max-height:400px" fixed-breakpoint=0 auto-open=0 auto-close=-1 auto-expand=-1>
               <mdw-icon-button slot=start icon="menu">Menu</mdw-icon-button>
               <mdw-nav-rail-item icon="edit" href="#navrail">Default</mdw-nav-rail-item>
               <mdw-nav-rail-item icon="change_history" href="#navrail"
@@ -101,7 +101,7 @@
 ">
           <div>
             <mdw-nav-rail align=start style="min-height:400px;max-height:400px" fixed-breakpoint=0 auto-open=0
-              auto-close=-1>
+              auto-close=-1 auto-expand=-1>
               <mdw-icon-button slot=start icon="menu">Menu</mdw-icon-button>
               <mdw-nav-rail-item icon="change_history" href="#navrail" badge>Default</mdw-nav-rail-item>
               <mdw-nav-rail-item icon="change_history" href="#navrail" badge=1
@@ -114,7 +114,7 @@
 
         <demo-preview-card label="Menu + Fab" col-span=12 code="
 &lt;mdw-nav-rail&gt;
-  &lt;mdw-icon-button nav-top icon=&quot;menu&quot;&gt;Menu&lt;/mdw-icon-button&gt;
+  &lt;mdw-icon-button slot=&quot;start&quot; icon=&quot;menu&quot;&gt;Menu&lt;/mdw-icon-button&gt;
   &lt;mdw-fab slot=&quot;start&quot; icon=&quot;add&quot; elevation=&quot;0&quot;&gt;Add&lt;/mdw-fab&gt;
   &lt;mdw-nav-rail-item icon=&quot;edit&quot; href=&quot;#navrail&quot;&gt;Default&lt;/mdw-nav-rail-item&gt;
   &lt;mdw-nav-rail-item icon=&quot;change_history&quot; href=&quot;#navrail&quot; color=&quot;primary-container&quot;&gt;Primary&lt;/mdw-nav-rail-item&gt;
@@ -122,8 +122,8 @@
 &lt;/mdw-nav-rail&gt;
 ">
           <div>
-            <mdw-nav-rail style="min-height:400px;max-height:400px" fixed-breakpoint=0 auto-open=0 auto-close=-1>
-              <mdw-icon-button nav-top icon="menu">Menu</mdw-icon-button>
+            <mdw-nav-rail style="min-height:400px;max-height:400px" fixed-breakpoint=0 auto-open=0 auto-close=-1 auto-expand=-1>
+              <mdw-icon-button slot=start icon="menu">Menu</mdw-icon-button>
               <mdw-fab slot=start icon="add" elevation=0>Add</mdw-fab>
               <mdw-nav-rail-item icon="edit" href="#navrail">Default</mdw-nav-rail-item>
               <mdw-nav-rail-item icon="change_history" href="#navrail"
@@ -145,7 +145,7 @@
 ">
           <div>
             <mdw-nav-rail align=end style="min-height:400px;max-height:400px" fixed-breakpoint=0 auto-open=0
-              auto-close=-1>
+              auto-close=-1 auto-expand=-1>
               <mdw-icon-button slot=start icon="menu">Menu</mdw-icon-button>
               <mdw-fab slot=start icon="add" elevation=0>Add</mdw-fab>
               <mdw-nav-rail-item icon="change_history" href="#navrail" badge aria-label="Default"></mdw-nav-rail-item>
@@ -153,6 +153,34 @@
                 aria-label="Primary"></mdw-nav-rail-item>
               <mdw-nav-rail-item icon="change_history" href="#navrail" badge="999+" color=tertiary-container
                 aria-label="Tertiary"></mdw-nav-rail-item>
+            </mdw-nav-rail>
+          </div>
+        </demo-preview-card>
+
+        <demo-preview-card label="Expandable (Standard &amp; Modal)" col-span=12 code="
+&lt;mdw-nav-rail modal&gt;
+  &lt;mdw-icon-button slot=&quot;start&quot; icon=&quot;menu&quot; aria-label=&quot;Toggle navigation&quot;&gt;&lt;/mdw-icon-button&gt;
+  &lt;mdw-fab slot=&quot;start&quot; icon=&quot;edit&quot; elevation=&quot;0&quot;&gt;Compose&lt;/mdw-fab&gt;
+  &lt;mdw-nav-rail-item icon=&quot;inbox&quot; href=&quot;#navrail&quot; active badge=&quot;24&quot;&gt;Inbox&lt;/mdw-nav-rail-item&gt;
+  &lt;mdw-nav-rail-item icon=&quot;send&quot; href=&quot;#navrail&quot;&gt;Outbox&lt;/mdw-nav-rail-item&gt;
+&lt;/mdw-nav-rail&gt;
+">
+          <div style="display:flex;gap:24px;min-height:400px;position:relative">
+            <mdw-nav-rail id="expandable-standard" style="min-height:400px;max-height:400px" fixed-breakpoint=0
+              auto-open=0 auto-close=-1 auto-expand=-1>
+              <mdw-icon-button slot=start icon="menu" aria-label="Toggle standard rail"
+                onclick="document.getElementById('expandable-standard').expanded = !document.getElementById('expandable-standard').expanded"></mdw-icon-button>
+              <mdw-fab slot=start icon="edit" elevation=0>Compose</mdw-fab>
+              <mdw-nav-rail-item icon="inbox" href="#navrail" active badge="24">Inbox</mdw-nav-rail-item>
+              <mdw-nav-rail-item icon="send" href="#navrail">Outbox</mdw-nav-rail-item>
+            </mdw-nav-rail>
+            <mdw-nav-rail id="expandable-modal" modal style="min-height:400px;max-height:400px" fixed-breakpoint=0
+              auto-open=0 auto-close=-1 auto-expand=-1>
+              <mdw-icon-button slot=start icon="menu" aria-label="Toggle modal rail"
+                onclick="document.getElementById('expandable-modal').expanded = !document.getElementById('expandable-modal').expanded"></mdw-icon-button>
+              <mdw-fab slot=start icon="edit" elevation=0>Compose</mdw-fab>
+              <mdw-nav-rail-item icon="inbox" href="#navrail" active badge="24">Inbox</mdw-nav-rail-item>
+              <mdw-nav-rail-item icon="send" href="#navrail">Outbox</mdw-nav-rail-item>
             </mdw-nav-rail>
           </div>
         </demo-preview-card>

@@ -133,6 +133,7 @@ describe('mdw-root', () => {
     assert.isTrue(bar.open, '599 bar.open');
     assert.isFalse(rail.open, '599 rail.open');
     assert.isFalse(rail.fixed, '599 rail.fixed');
+    assert.isFalse(rail.expanded, '599 rail.expanded');
     assert.isFalse(drawer.open, '599 drawer.open');
     assert.isFalse(drawer.fixed, '599 drawer.fixed');
     assert.notEqual(win.getComputedStyle(fab).display, 'none', '599 fab display');
@@ -144,6 +145,7 @@ describe('mdw-root', () => {
     assert.isFalse(bar.open, '600 bar.open');
     assert.isTrue(rail.open, '600 rail.open');
     assert.isTrue(rail.fixed, '600 rail.fixed');
+    assert.isFalse(rail.expanded, '600 rail.expanded');
     assert.isFalse(drawer.open, '600 drawer.open');
     assert.isFalse(drawer.fixed, '600 drawer.fixed');
     assert.equal(win.getComputedStyle(fab).display, 'none', '600 fab display');
@@ -154,13 +156,15 @@ describe('mdw-root', () => {
     assert.isFalse(bar.open, '1199 bar.open');
     assert.isTrue(rail.open, '1199 rail.open');
     assert.isTrue(rail.fixed, '1199 rail.fixed');
+    assert.isFalse(rail.expanded, '1199 rail.expanded');
     assert.isFalse(drawer.open, '1199 drawer.open');
     assert.isFalse(drawer.fixed, '1199 drawer.fixed');
 
     await setWidth(1200);
     assert.isFalse(bar.open, '1200 bar.open');
-    assert.isFalse(rail.open, '1200 rail.open');
+    assert.isTrue(rail.open, '1200 rail.open');
     assert.isTrue(rail.fixed, '1200 rail.fixed');
+    assert.isTrue(rail.expanded, '1200 rail.expanded');
     assert.isTrue(drawer.open, '1200 drawer.open');
     assert.isTrue(drawer.fixed, '1200 drawer.fixed');
     assert.equal(win.getComputedStyle(snack).justifyContent, 'flex-start', '1200 snack justify');
