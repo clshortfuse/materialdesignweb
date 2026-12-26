@@ -601,4 +601,136 @@ describe('mdw-input', () => {
     await wait();
     assert.isNotNull(host.shadowRoot.querySelector('mdw-input'));
   });
+
+  it('syncs select-one label when mdw-for populates options asynchronously', async () => {
+    const tag = 'test-input-async-select-options';
+    if (!customElements.get(tag)) {
+      CustomElement
+        .extend()
+        .observe({
+          items: { type: 'array', value: [] },
+        })
+        .html`
+          <mdw-input id="input" type="select-one" label="Vehicle" value="3">
+            <mdw-listbox id="listbox">
+              <mdw-list-option mdw-for="{item of items}" value={item.id}>{item.name}</mdw-list-option>
+            </mdw-listbox>
+          </mdw-input>
+        `
+        .register(tag);
+    }
+
+    const host = html`<${tag}></${tag}>`;
+    await wait();
+
+    const input = host.shadowRoot.getElementById('input');
+    const listbox = host.shadowRoot.getElementById('listbox');
+    assert.equal(input.value, '3');
+    assert.equal(input._listboxSize, 0);
+
+    // Populate options asynchronously without re-setting input.value
+    host.items = [
+      { id: '1', name: 'Van' },
+      { id: '3', name: 'Truck' },
+    ];
+    await wait();
+
+    assert.equal(input.value, '3');
+    assert.equal(listbox.value, '3');
+    assert.equal(input.refs.control.value, 'Truck');
+    assert.equal(input._listboxSize, 2);
+  });
+
+  it('syncs multiple chips and selects options when options are appended asynchronously', async () => {
+    const input = html`
+      <mdw-input type="text" multiple label="Vehicles" value="1,3">
+        <mdw-listbox id="listbox"></mdw-listbox>
+      </mdw-input>
+    `;
+    await wait();
+
+    const listbox = input.querySelector('#listbox');
+    const chipTexts = () => [...input.refs.chips.children].map((chip) => chip.textContent);
+    assert.deepEqual(chipTexts(), ['1', '3']);
+
+    const van = document.createElement('mdw-list-option');
+    van.setAttribute('value', '1');
+    van.textContent = 'Van';
+    const truck = document.createElement('mdw-list-option');
+    truck.setAttribute('value', '3');
+    truck.textContent = 'Truck';
+    listbox.append(van, truck);
+    await wait();
+
+    assert.deepEqual(chipTexts(), ['Van', 'Truck']);
+    assert.isTrue(van.selected);
+    assert.isTrue(truck.selected);
+    assert.equal(input._listboxSize, 2);
+  });
+
+  it('updates select-one label on in-place option label, text, and value mutations', async () => {
+    const input = html`
+      <mdw-input type="select-one" label="Vehicle" value="3">
+        <mdw-listbox>
+          <mdw-list-option id="opt-1" value="1">Van</mdw-list-option>
+          <mdw-list-option id="opt-3" value="3">Truck</mdw-list-option>
+        </mdw-listbox>
+      </mdw-input>
+    `;
+    await wait();
+
+    const opt1 = input.querySelector('#opt-1');
+    const opt3 = input.querySelector('#opt-3');
+    assert.equal(input.refs.control.value, 'Truck');
+
+    opt3.label = 'Box Truck';
+    await wait();
+    assert.equal(input.refs.control.value, 'Box Truck');
+
+    opt3.removeAttribute('label');
+    opt3.setAttribute('text', 'Flatbed');
+    await wait();
+    assert.equal(input.refs.control.value, 'Flatbed');
+
+    opt3.setAttribute('value', '9');
+    opt1.setAttribute('value', '3');
+    await wait();
+    assert.equal(input.refs.control.value, 'Van');
+  });
+
+  it('closes empty listbox cleanly on click and unbinds listeners when listbox is removed', async () => {
+    const input = html`
+      <mdw-input type="select-one" label="Vehicle">
+        <mdw-listbox id="listbox"></mdw-listbox>
+      </mdw-input>
+    `;
+    await wait();
+
+    const listbox = input.querySelector('#listbox');
+    input.showListbox();
+    await wait();
+    assert.isTrue(input._expanded);
+
+    // Clicking empty listbox should invoke onListboxClick (not onListboxChange which throws on missing option)
+    listbox.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    await wait();
+    assert.isFalse(input._expanded);
+
+    // Detach listbox and confirm all 3 listeners were removed
+    listbox.remove();
+    await wait();
+
+    const opt = document.createElement('mdw-list-option');
+    opt.setAttribute('value', '1');
+    opt.textContent = 'Van';
+    listbox.append(opt);
+    listbox.dispatchEvent(new Event('mdw-listbox:optionschange'));
+    listbox.dispatchEvent(new Event('change'));
+    listbox.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    await wait();
+
+    assert.equal(input.value, '');
+    assert.equal(input.refs.control.value, '');
+    assert.equal(input._listboxSize, 0);
+  });
 });

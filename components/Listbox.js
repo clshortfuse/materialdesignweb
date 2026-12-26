@@ -135,6 +135,7 @@ function syncOptionTopology(listbox) {
   listbox._indexedOptions = indexedOptions;
   listbox._indexedOptionsArray = indexedOptionsArray;
   commitListboxState(listbox, selectedOptions, selectedIndexes);
+  listbox.dispatchEvent(new Event('mdw-listbox:optionschange'));
 }
 
 /** @param {HTMLElement & Record<string, any>} listbox @return {boolean} */
@@ -488,6 +489,7 @@ export default List
         }
       }
       syncListboxState(this);
+      this.dispatchEvent(new Event('mdw-listbox:optionschange'));
     },
     'mdw-list-option:disconnected'(event) {
       if (event.target !== this || this._handlingSelectedness) return;

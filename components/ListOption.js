@@ -180,10 +180,11 @@ export default ListItemBase
       this.classList.toggle('mdw-list-option__selected', current);
       notifyListOptionChanged(this);
     },
+    _labelChanged() {
+      notifyListOptionChanged(this);
+    },
     _textChanged() {
-      if (this._value == null) {
-        notifyListOptionChanged(this);
-      }
+      notifyListOptionChanged(this);
     },
     _valueChanged() {
       notifyListOptionChanged(this);

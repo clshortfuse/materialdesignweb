@@ -145,7 +145,10 @@ export default CustomElement
     /** @type {EventListener} */
     _onListboxClickListener: null,
     /** @type {EventListener} */
+    _onListboxOptionsChangeListener: null,
+    /** @type {EventListener} */
     _onPopupFocusoutListener: null,
+    _syncingListbox: false,
     _suggestionText: '',
     _suggestionValue: '',
   })
@@ -461,7 +464,6 @@ export default CustomElement
         element ??= /** @type {InstanceType<import('./InputChip.js').default>} */ (this.refs.chips.appendChild(document.createElement('mdw-input-chip')));
         element.closeButton = true;
         element.textContent = foundOption?.label || currentValue;
-        element.textContent = foundOption?.label || currentValue;
         element.disabled = this.disabled;
         element.readOnly = this.readOnly;
         // eslint-disable-next-line unicorn/prefer-add-event-listener
@@ -483,22 +485,33 @@ export default CustomElement
         }
       }
     },
+    onListboxOptionsChange() {
+      if (this._syncingListbox || !this._listbox) return;
+      this._listboxSize = this._listbox.length;
+      this.populateInputFromListbox();
+    },
     populateInputFromListbox() {
-      if (this.multiple) {
-        this.refreshMultiple();
-        return;
-      }
-      if (!this._isSelect) return;
-      if (!this._listbox) return;
+      if (this._syncingListbox) return;
+      this._syncingListbox = true;
+      try {
+        if (this.multiple) {
+          this.refreshMultiple();
+          return;
+        }
+        if (!this._isSelect) return;
+        if (!this._listbox) return;
 
-      this._listbox.value = this._value;
-      const [option] = this._listbox.selectedOptions;
-      if (option) {
-        this._input.value = option.label;
-        this._draftInput = option.label;
-      } else if (!this._value) {
-        this._input.value = '';
-        this._draftInput = '';
+        this._listbox.value = this._value;
+        const [option] = this._listbox.selectedOptions;
+        if (option) {
+          this._input.value = option.label;
+          this._draftInput = option.label;
+        } else if (!this._value) {
+          this._input.value = '';
+          this._draftInput = '';
+        }
+      } finally {
+        this._syncingListbox = false;
       }
     },
     /** @param {CloseEvent & {currentTarget: HTMLElement}} event */
@@ -678,19 +691,22 @@ export default CustomElement
           // Unbind and release
           _listbox.removeEventListener('change', this._onListboxChangeListener);
           _listbox.removeEventListener('click', this._onListboxClickListener);
+          _listbox.removeEventListener('mdw-listbox:optionschange', this._onListboxOptionsChangeListener);
           _listbox._handleFormReset = true;
         }
         this._listbox = listbox;
         if (listbox) {
           this._listboxSize = listbox.length;
           // Bind and store
+          listbox.multiple = this.multiple;
           if (!this.multiple) {
             listbox.required = true; // Don't allow unclick
           }
 
           listbox._handleFormReset = false;
           listbox.addEventListener('change', this._onListboxChangeListener);
-          listbox.addEventListener('click', this._onListboxChangeListener);
+          listbox.addEventListener('click', this._onListboxClickListener);
+          listbox.addEventListener('mdw-listbox:optionschange', this._onListboxOptionsChangeListener);
           this.populateInputFromListbox();
         }
       },
@@ -880,6 +896,7 @@ export default CustomElement
     constructed() {
       this._onListboxChangeListener = this.onListboxChange.bind(this);
       this._onListboxClickListener = this.onListboxClick.bind(this);
+      this._onListboxOptionsChangeListener = this.onListboxOptionsChange.bind(this);
       this._onPopupFocusoutListener = this.onPopupFocusout.bind(this);
       document.addEventListener('DOMContentLoaded', () => this.populateInputFromListbox(), { once: true });
     },
